@@ -10,7 +10,7 @@ from pathlib import Path
 
 import torch
 import torch.nn.functional as F
-from transformers import AutoModelForCausalLM, AutoTokenizer
+from transformers import AddedToken, AutoModelForCausalLM, AutoTokenizer
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -62,6 +62,14 @@ def find_token_span(text: str, token: str) -> tuple[int, int]:
     if start < 0:
         raise ValueError(f"Token {surface!r} not found in {text!r}")
     return start, start + len(surface)
+
+
+def added_token_surfaces(tokens: list[str]) -> list[str]:
+    return [token.strip() for token in tokens]
+
+
+def tokenizer_added_tokens(tokens: list[str]) -> list[AddedToken]:
+    return [AddedToken(surface, single_word=True, normalized=False) for surface in added_token_surfaces(tokens)]
 
 
 def positions_after_span(offsets: list[tuple[int, int]], span_end: int) -> list[int]:
@@ -120,16 +128,27 @@ def initial_embeddings(model, base_tokenizer, tokens: list[str], method: str, se
     return torch.stack(rows).to(dtype=torch.float32)
 
 
-def inputs_with_new_embeddings(model, input_ids: torch.Tensor, new_embeddings: torch.Tensor, id_to_row: dict[int, int]) -> torch.Tensor:
+def inputs_with_new_embeddings(
+    model,
+    input_ids: torch.Tensor,
+    new_embeddings: torch.Tensor,
+    id_to_row: dict[int, int],
+    require_new_token: bool = True,
+) -> torch.Tensor:
     safe_ids = input_ids.clone()
     for token_id in id_to_row:
         safe_ids = torch.where(safe_ids == token_id, torch.zeros_like(safe_ids), safe_ids)
     base = model.get_input_embeddings()(safe_ids).detach()
     embeds = base.clone()
+    used_new_token = False
     for token_id, row in id_to_row.items():
         mask = input_ids == token_id
         if mask.any():
-            embeds[mask] = new_embeddings[row].to(dtype=embeds.dtype)
+            used_new_token = True
+            replacement = new_embeddings[row].to(dtype=embeds.dtype).view(1, 1, -1).expand_as(embeds)
+            embeds = torch.where(mask.unsqueeze(-1), replacement, embeds)
+    if require_new_token and not used_new_token:
+        raise RuntimeError("Student input contains no added-token ids; check tokenizer added-token configuration.")
     return embeds
 
 
@@ -160,11 +179,20 @@ def ntp_loss(model, example: EncodedExample, new_embeddings: torch.Tensor, id_to
     return F.cross_entropy(logits.reshape(-1, logits.shape[-1]), labels.reshape(-1))
 
 
-def save_artifact(path: Path, tokens: list[str], token_ids: list[int], embeddings: torch.Tensor, args: argparse.Namespace, losses: list[float]) -> None:
+def save_artifact(
+    path: Path,
+    tokens: list[str],
+    added_tokens: list[str],
+    token_ids: list[int],
+    embeddings: torch.Tensor,
+    args: argparse.Namespace,
+    losses: list[float],
+) -> None:
     path.mkdir(parents=True, exist_ok=True)
     torch.save(
         {
             "tokens": tokens,
+            "added_tokens": added_tokens,
             "token_ids": token_ids,
             "embeddings": embeddings.detach().cpu().float(),
             "method": args.method,
@@ -186,15 +214,20 @@ def main() -> None:
 
     records = load_token_contexts(args.data)
     tokens = [record["token"] for record in records]
+    added_tokens = added_token_surfaces(tokens)
     train_rows = flatten_contexts(records, "train")
     if args.max_examples > 0:
         train_rows = train_rows[: args.max_examples]
 
     base_tokenizer = AutoTokenizer.from_pretrained(args.model, local_files_only=True, use_fast=True)
     new_tokenizer = AutoTokenizer.from_pretrained(args.model, local_files_only=True, use_fast=True)
-    added = new_tokenizer.add_tokens(tokens, special_tokens=False)
+    added = new_tokenizer.add_tokens(tokenizer_added_tokens(tokens), special_tokens=False)
     if added != len(tokens):
-        raise RuntimeError(f"Expected to add {len(tokens)} tokens, added {added}; choose tokens absent from the vocabulary.")
+        print(
+            f"warning: tokenizer added {added}/{len(tokens)} target surfaces; "
+            "pre-existing single-token surfaces will still receive learned replacement embeddings.",
+            flush=True,
+        )
 
     model = AutoModelForCausalLM.from_pretrained(args.model, local_files_only=True, torch_dtype=dtype).to(device)
     model.eval()
@@ -205,12 +238,14 @@ def main() -> None:
     for param in model.parameters():
         param.requires_grad_(False)
 
-    token_ids = new_tokenizer.convert_tokens_to_ids(tokens)
+    token_ids = new_tokenizer.convert_tokens_to_ids(added_tokens)
+    if len(set(token_ids)) != len(token_ids):
+        raise RuntimeError(f"Target token ids are not unique: {dict(zip(added_tokens, token_ids))}")
     id_to_row = {token_id: idx for idx, token_id in enumerate(token_ids)}
     init = initial_embeddings(model, base_tokenizer, tokens, args.method, args.seed).to(device)
 
     if args.method in {"mean", "random"}:
-        save_artifact(Path(args.out), tokens, token_ids, init, args, [])
+        save_artifact(Path(args.out), tokens, added_tokens, token_ids, init, args, [])
         return
 
     examples = encode_examples(base_tokenizer, new_tokenizer, train_rows, device)
@@ -243,7 +278,7 @@ def main() -> None:
             losses.append(float(loss.detach().cpu()))
         print(f"epoch={epoch + 1} loss={sum(losses[-len(examples):]) / len(examples):.6f}", flush=True)
 
-    save_artifact(Path(args.out), tokens, token_ids, new_embeddings, args, losses)
+    save_artifact(Path(args.out), tokens, added_tokens, token_ids, new_embeddings, args, losses)
 
 
 if __name__ == "__main__":

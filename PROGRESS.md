@@ -24,6 +24,7 @@
 - Full paper-scale medical QA evaluation is too large for the first pass. The initial gym uses a scaled hidden-state-fidelity benchmark that directly evaluates the paper's optimization target.
 - Job `a87f5701-42e` failed before model execution because direct script execution did not include `/home/user` on `sys.path`, causing `ModuleNotFoundError: No module named 'data'`. Fixed by inserting the workspace root in Python entrypoints and exporting `PYTHONPATH` in scripts.
 - Job `e7771bed-863` loaded the model and created mean/random baseline artifacts, then failed in NTP preprocessing because target-token span lookup was case-sensitive for capitalized contexts. Fixed method and evaluator span matching to be case-insensitive while preserving original character offsets.
+- Job `b4a01b07-34e` got past span matching and failed during NTP backpropagation because leading-space added-token entries were not present in the student tokenization, leaving the loss disconnected from the trainable embeddings. Fixed tokenizer entries to use stripped single-word surfaces, saved those surfaces in artifacts, and normalized capitalized target occurrences in the tracked benchmark.
 
 ## Deviations from Paper
 

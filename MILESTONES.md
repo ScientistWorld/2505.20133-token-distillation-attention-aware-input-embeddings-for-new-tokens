@@ -27,5 +27,9 @@
 - Second GPU job loaded the model and created mean/random baseline artifacts.
 - Job failed before NTP and Token Distillation because token span matching was case-sensitive for sentence-initial target tokens; patched method and evaluator matching.
 
+### [2026-06-14 03:52] - none
+- Third GPU job got past span matching and failed during NTP backpropagation.
+- Diagnosis: leading-space added tokens were not appearing in student tokenization, so the loss had no gradient path to the learned embeddings; patched tokenizer entries and benchmark casing.
+
 ## Stop Justification
 - Not stopped; next GPU test job will retry the full pipeline.

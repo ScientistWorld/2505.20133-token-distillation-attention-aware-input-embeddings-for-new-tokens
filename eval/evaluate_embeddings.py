@@ -7,7 +7,7 @@ from pathlib import Path
 
 import torch
 import torch.nn.functional as F
-from transformers import AutoModelForCausalLM, AutoTokenizer
+from transformers import AddedToken, AutoModelForCausalLM, AutoTokenizer
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -31,6 +31,10 @@ def find_token_span(text: str, token: str) -> tuple[int, int]:
     if start < 0:
         raise ValueError(f"Token {surface!r} not found in {text!r}")
     return start, start + len(surface)
+
+
+def tokenizer_added_tokens(tokens: list[str]) -> list[AddedToken]:
+    return [AddedToken(token, single_word=True, normalized=False) for token in tokens]
 
 
 def positions_after_span(offsets: list[tuple[int, int]], span_end: int) -> list[int]:
@@ -82,11 +86,12 @@ def token_count_reduction(base_tokenizer, new_tokenizer, rows: list[dict]) -> fl
 def evaluate_artifact(model, base_tokenizer, records: list[dict], artifact_path: Path, target_layer: str, device: torch.device) -> dict[str, float]:
     artifact = torch.load(artifact_path / "new_embeddings.pt", map_location="cpu")
     tokens = artifact["tokens"]
+    added_tokens = artifact.get("added_tokens", [token.strip() for token in tokens])
     new_tokenizer = AutoTokenizer.from_pretrained(artifact["model"], local_files_only=True, use_fast=True)
-    new_tokenizer.add_tokens(tokens, special_tokens=False)
+    new_tokenizer.add_tokens(tokenizer_added_tokens(added_tokens), special_tokens=False)
     rows = flatten_contexts(records, "heldout")
     embeddings = artifact["embeddings"].to(device=device, dtype=torch.float32)
-    token_ids = new_tokenizer.convert_tokens_to_ids(tokens)
+    token_ids = new_tokenizer.convert_tokens_to_ids(added_tokens)
     id_to_row = {token_id: idx for idx, token_id in enumerate(token_ids)}
 
     mse_values = []

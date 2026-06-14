@@ -52,12 +52,12 @@
     {
       "token": " immunohistochemistry",
       "train": [
-        "Immunohistochemistry for cytokeratin supported an epithelial tumor origin.",
+        "The immunohistochemistry assay for cytokeratin supported an epithelial tumor origin.",
         "The pathology report used immunohistochemistry to classify the lymphoma.",
         "Positive immunohistochemistry staining for synaptophysin suggested neuroendocrine differentiation."
       ],
       "heldout": [
-        "Immunohistochemistry can distinguish metastatic melanoma from poorly differentiated carcinoma.",
+        "The immunohistochemistry panel can distinguish metastatic melanoma from poorly differentiated carcinoma.",
         "Loss of mismatch repair proteins on immunohistochemistry may suggest Lynch syndrome."
       ]
     },
@@ -89,7 +89,7 @@
       "token": " neutrophil",
       "train": [
         "A mature neutrophil contains segmented nuclei and cytoplasmic granules.",
-        "Neutrophil chemotaxis is impaired in leukocyte adhesion deficiency.",
+        "Defective neutrophil chemotaxis is seen in leukocyte adhesion deficiency.",
         "Severe bacterial infection often produces neutrophil predominance."
       ],
       "heldout": [
@@ -100,24 +100,24 @@
     {
       "token": " furosemide",
       "train": [
-        "Furosemide inhibits sodium reabsorption in the thick ascending limb.",
+        "Oral furosemide inhibits sodium reabsorption in the thick ascending limb.",
         "Loop diuretics such as furosemide can cause hypokalemia.",
         "Intravenous furosemide was given for pulmonary edema."
       ],
       "heldout": [
         "Ototoxicity is a dose related adverse effect of furosemide.",
-        "Furosemide increases urinary calcium excretion unlike thiazide diuretics."
+        "Chronic furosemide increases urinary calcium excretion unlike thiazide diuretics."
       ]
     },
     {
       "token": " haloperidol",
       "train": [
-        "Haloperidol blocks dopamine receptors and can treat acute agitation.",
+        "Intramuscular haloperidol blocks dopamine receptors and can treat acute agitation.",
         "Extrapyramidal symptoms are a known adverse effect of haloperidol.",
         "The emergency physician administered haloperidol for severe delirium."
       ],
       "heldout": [
-        "Haloperidol may prolong the QT interval in susceptible patients.",
+        "High dose haloperidol may prolong the QT interval in susceptible patients.",
         "Neuroleptic malignant syndrome can occur after haloperidol exposure."
       ]
     },
@@ -138,7 +138,7 @@
       "train": [
         "Serum amylase may rise during acute pancreatitis.",
         "Salivary glands produce amylase for carbohydrate digestion.",
-        "Amylase elevation is not specific for pancreatic disease."
+        "Mild amylase elevation is not specific for pancreatic disease."
       ],
       "heldout": [
         "Lipase remains elevated longer than amylase after pancreatitis begins.",
