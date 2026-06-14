@@ -27,6 +27,34 @@
           "new_token_count": 12.0
         }
       }
+    },
+    "french_hidden_state_fidelity_qwen3_1_7b": {
+      "results": {
+        "token_distillation": {
+          "heldout_hidden_mse": 0.22600156255066395,
+          "heldout_hidden_cosine": 0.9799088835716248,
+          "token_count_reduction_pct": 8.571428571428571,
+          "new_token_count": 12.0
+        },
+        "subtoken_mean": {
+          "heldout_hidden_mse": 0.7728502719352642,
+          "heldout_hidden_cosine": 0.9264551301797231,
+          "token_count_reduction_pct": 8.571428571428571,
+          "new_token_count": 12.0
+        },
+        "random": {
+          "heldout_hidden_mse": 0.9147681351751089,
+          "heldout_hidden_cosine": 0.9137600163618723,
+          "token_count_reduction_pct": 8.571428571428571,
+          "new_token_count": 12.0
+        },
+        "ntp_new_embeddings_only": {
+          "heldout_hidden_mse": 0.8690026377638181,
+          "heldout_hidden_cosine": 0.9188351407647133,
+          "token_count_reduction_pct": 8.571428571428571,
+          "new_token_count": 12.0
+        }
+      }
     }
   }
 }
