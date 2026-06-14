@@ -20,5 +20,13 @@ print("cuda_available", torch.cuda.is_available())
 print("device_count", torch.cuda.device_count())
 PY
 
-bash scripts/reproduce.sh
+# This iteration only needs the missing downstream evidence. The checkpoint
+# artifacts already exist from prior runs, so keep the test job short by
+# evaluating them instead of retraining the full reproduction pipeline.
+CHECKPOINT_ROOT=checkpoints/biomedical \
+DATA_PATH=data/biomedical_contexts.json \
+EXPERIMENT_NAME=biomedical_hidden_state_fidelity_qwen3_1_7b \
+EVALUATE_MMLU=1 \
+bash scripts/evaluate.sh
+
 python validate.py --reference-only

@@ -33,6 +33,7 @@
 - Continuation audit found that those scaled hidden-state anchors were not clearly labeled as non-paper values in `reference.json`. Fixed the descriptions so future agents can distinguish paper-reported targets from scaled benchmark anchors.
 - A parallel review on 2026-06-14 found that hidden-state fidelity is only a proxy for the paper's downstream core claim. The current milestone was corrected back to `method_runs`, and a downstream MMLU medical evaluation was added for the next job.
 - Before submitting the downstream job, fixed the new MMLU evaluator to score only answer continuations. This avoids invalid LM-head lookups for added prompt-only token ids while still measuring task answer likelihood.
+- The downstream job action was not consumed after two turns and no new logs or score artifacts appeared. Narrowed `scripts/run.sh` for the next submission to reuse existing biomedical checkpoints and run only the missing downstream evaluation, leaving `scripts/reproduce.sh` as the full end-to-end reproduction path.
 
 ## Deviations from Paper
 
