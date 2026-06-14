@@ -3,26 +3,26 @@
     "biomedical_hidden_state_fidelity_qwen3_1_7b": {
       "results": {
         "token_distillation": {
-          "heldout_hidden_mse": 0.18136226614781967,
-          "heldout_hidden_cosine": 0.9861827145020167,
+          "heldout_hidden_mse": 0.1812737378447006,
+          "heldout_hidden_cosine": 0.9861772085229555,
           "token_count_reduction_pct": 7.7134986225895315,
           "new_token_count": 12.0
         },
         "subtoken_mean": {
-          "heldout_hidden_mse": 0.5085623043899735,
-          "heldout_hidden_cosine": 0.9615212976932526,
+          "heldout_hidden_mse": 0.5085898802305261,
+          "heldout_hidden_cosine": 0.9614939267436663,
           "token_count_reduction_pct": 7.7134986225895315,
           "new_token_count": 12.0
         },
         "random": {
-          "heldout_hidden_mse": 0.964138804624478,
-          "heldout_hidden_cosine": 0.9294560874501864,
+          "heldout_hidden_mse": 0.9624706084529558,
+          "heldout_hidden_cosine": 0.9296366224686304,
           "token_count_reduction_pct": 7.7134986225895315,
           "new_token_count": 12.0
         },
         "ntp_new_embeddings_only": {
-          "heldout_hidden_mse": 0.5189260579645634,
-          "heldout_hidden_cosine": 0.9612337201833725,
+          "heldout_hidden_mse": 0.5158301157255968,
+          "heldout_hidden_cosine": 0.961410865187645,
           "token_count_reduction_pct": 7.7134986225895315,
           "new_token_count": 12.0
         }
@@ -52,6 +52,50 @@
           "heldout_hidden_mse": 0.8690026377638181,
           "heldout_hidden_cosine": 0.9188351407647133,
           "token_count_reduction_pct": 8.571428571428571,
+          "new_token_count": 12.0
+        }
+      }
+    },
+    "mmlu_medical_token_mc_qwen3_1_7b": {
+      "results": {
+        "original_tokenization": {
+          "accuracy_pct": 41.666666666666664,
+          "mean_gold_logprob": -3.2255672358623997,
+          "mean_gold_margin": -0.33333330723568605,
+          "question_count": 24.0,
+          "token_count_reduction_pct": 0.0,
+          "new_token_count": 0.0
+        },
+        "token_distillation": {
+          "accuracy_pct": 41.666666666666664,
+          "mean_gold_logprob": -3.0712855505219827,
+          "mean_gold_margin": -0.04166669660541326,
+          "question_count": 24.0,
+          "token_count_reduction_pct": 0.671623890621252,
+          "new_token_count": 12.0
+        },
+        "subtoken_mean": {
+          "accuracy_pct": 41.666666666666664,
+          "mean_gold_logprob": -3.0485506855960316,
+          "mean_gold_margin": -0.48958329641027376,
+          "question_count": 24.0,
+          "token_count_reduction_pct": 0.671623890621252,
+          "new_token_count": 12.0
+        },
+        "random": {
+          "accuracy_pct": 37.5,
+          "mean_gold_logprob": -3.098835463718084,
+          "mean_gold_margin": -0.5364583220264952,
+          "question_count": 24.0,
+          "token_count_reduction_pct": 0.671623890621252,
+          "new_token_count": 12.0
+        },
+        "ntp_new_embeddings_only": {
+          "accuracy_pct": 41.666666666666664,
+          "mean_gold_logprob": -3.2268902340705004,
+          "mean_gold_margin": -0.3958333680323752,
+          "question_count": 24.0,
+          "token_count_reduction_pct": 0.671623890621252,
           "new_token_count": 12.0
         }
       }
