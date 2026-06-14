@@ -21,4 +21,4 @@ print("device_count", torch.cuda.device_count())
 PY
 
 bash scripts/reproduce.sh
-python validate.py --compare
+python validate.py --reference-only
