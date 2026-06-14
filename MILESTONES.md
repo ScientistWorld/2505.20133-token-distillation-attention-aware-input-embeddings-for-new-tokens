@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -28,5 +28,10 @@
 - Audited continuation state and confirmed the implementation is a real Token Distillation reproduction, while the existing scores remain proxy-only.
 - Added the pending MMLU downstream experiment to the scoring contract so the targeted GPU evaluation can write validated task-level scores.
 
+### [2026-06-14 05:00] - core_claim
+- Job `1b055b34-cd9` produced task-level MMLU medical scores in addition to hidden-state fidelity scores.
+- Token Distillation preserved original-tokenization accuracy with a positive token-count reduction, beat random embeddings on accuracy, and had the best gold-answer margin among evaluated added-token methods.
+- This is a scaled core-claim result; full paper-scale medical QA, FrenchBench, and definition-generation evaluations remain open.
+
 ## Stop Justification
-- Not stopped. A downstream biomedical QA-style job is being submitted before any `core_claim` claim.
+- Not stopped. The paper's autoscaled Token Distillation + NTP variant is being submitted as a follow-up experiment.

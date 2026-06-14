@@ -3,6 +3,6 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
 gpus: 1
-test: false
-milestone: method_runs
-notes: "2026-06-14 04:50 UTC: Run the targeted evaluation-only GPU job on the normal queue using existing biomedical checkpoints to produce the missing scaled MMLU medical downstream scores; scoring metadata now includes the MMLU experiment, but core_claim is not claimed until those scores exist and are inspected."
+test: true
+milestone: core_claim
+notes: "2026-06-14 05:10 UTC: Train and evaluate the paper's autoscaled Token Distillation + NTP variant on the biomedical scaled setup; write exploratory scores to tmp/alpha_ntp_scores.json while preserving the validated core_claim scores.json."

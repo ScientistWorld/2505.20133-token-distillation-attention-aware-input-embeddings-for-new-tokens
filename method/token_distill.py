@@ -32,7 +32,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--model", default="data/downloads/Qwen3-1.7B")
     parser.add_argument("--data", default="data/biomedical_contexts.json")
     parser.add_argument("--out", default="checkpoints/token_distillation")
-    parser.add_argument("--method", choices=["token_distillation", "mean", "random", "ntp"], default="token_distillation")
+    parser.add_argument(
+        "--method",
+        choices=["token_distillation", "token_distillation_ntp", "token_distillation_alpha_ntp", "mean", "random", "ntp"],
+        default="token_distillation",
+    )
     parser.add_argument("--epochs", type=int, default=16)
     parser.add_argument("--lr", type=float, default=5e-3)
     parser.add_argument("--warmup-ratio", type=float, default=0.5)
@@ -268,8 +272,16 @@ def main() -> None:
             optimizer.zero_grad(set_to_none=True)
             if args.method == "token_distillation":
                 loss = distill_loss(model, example, new_embeddings, id_to_row, args.target_layer)
-            else:
+            elif args.method == "ntp":
                 loss = ntp_loss(model, example, new_embeddings, id_to_row)
+            else:
+                td = distill_loss(model, example, new_embeddings, id_to_row, args.target_layer)
+                ntp = ntp_loss(model, example, new_embeddings, id_to_row)
+                if args.method == "token_distillation_alpha_ntp":
+                    alpha = (td.detach() / ntp.detach().clamp_min(1e-8)).clamp(max=10.0)
+                    loss = td + alpha * ntp
+                else:
+                    loss = td + ntp
             if not torch.isfinite(loss):
                 raise RuntimeError(f"Non-finite loss at step {step}: {loss.item()}")
             loss.backward()

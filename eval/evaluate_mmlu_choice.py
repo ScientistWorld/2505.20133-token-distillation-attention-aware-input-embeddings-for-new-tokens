@@ -202,6 +202,8 @@ def main() -> None:
         "mean": "subtoken_mean",
         "random": "random",
         "ntp": "ntp_new_embeddings_only",
+        "token_distillation_ntp": "token_distillation_ntp",
+        "token_distillation_alpha_ntp": "token_distillation_alpha_ntp",
     }
     for raw_path in args.artifacts:
         path = Path(raw_path)
