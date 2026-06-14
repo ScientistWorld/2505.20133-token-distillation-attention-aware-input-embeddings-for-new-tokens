@@ -24,5 +24,9 @@
 - Fixed the downstream evaluator to score only answer continuations and prepared a targeted evaluation-only GPU job using existing biomedical checkpoints.
 - Repeated `action: submit` states have not been consumed by the external runner; no downstream MMLU score artifact or job log exists yet, so `core_claim` is not claimed.
 
+### [2026-06-14 04:50] - method_runs
+- Audited continuation state and confirmed the implementation is a real Token Distillation reproduction, while the existing scores remain proxy-only.
+- Added the pending MMLU downstream experiment to the scoring contract so the targeted GPU evaluation can write validated task-level scores.
+
 ## Stop Justification
 - Not stopped. A downstream biomedical QA-style job is being submitted before any `core_claim` claim.

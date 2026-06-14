@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Run the targeted evaluation-only GPU job on the normal queue using existing biomedical checkpoints to produce the missing scaled MMLU medical downstream scores; core_claim is not claimed until those scores exist and are inspected."
+notes: "2026-06-14 04:50 UTC: Run the targeted evaluation-only GPU job on the normal queue using existing biomedical checkpoints to produce the missing scaled MMLU medical downstream scores; scoring metadata now includes the MMLU experiment, but core_claim is not claimed until those scores exist and are inspected."

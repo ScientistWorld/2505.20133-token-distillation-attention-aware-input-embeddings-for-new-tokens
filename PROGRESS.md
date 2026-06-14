@@ -35,6 +35,7 @@
 - Before submitting the downstream job, fixed the new MMLU evaluator to score only answer continuations. This avoids invalid LM-head lookups for added prompt-only token ids while still measuring task answer likelihood.
 - The downstream job action was not consumed after two turns and no new logs or score artifacts appeared. Narrowed `scripts/run.sh` for the next submission to reuse existing biomedical checkpoints and run only the missing downstream evaluation, leaving `scripts/reproduce.sh` as the full end-to-end reproduction path.
 - Normal-queue submission action was also not consumed as of 2026-06-14 04:31 UTC: `action.yaml` still says `submit`, `logs/` contains only container/setup logs, and `scoring/scores.json` still lacks the MMLU downstream experiment. The reproduction remains at `method_runs` until the external job runner executes `scripts/run.sh` and produces task-level scores.
+- Continuation audit on 2026-06-14 found that `scripts/reproduce.sh` can produce `mmlu_medical_token_mc_qwen3_1_7b`, but that experiment was not yet represented in `reference.json`, `TARGETS.md`, or `EXPERIMENTS.md`. Added the downstream experiment to the scoring contract, cleaned scaffold comments from scoring docs, added the missing constraints checklist, and verified `python validate.py --reference-only`, `python validate.py --compare`, shell syntax, and Python bytecode compilation all pass.
 
 ## Deviations from Paper
 
@@ -42,3 +43,4 @@
 - Token scale: paper uses thousands of tokens; this reproduction uses 12 biomedical whole-word tokens to keep the first experiment short.
 - Data scale: paper retrieves from large PubMed/FineWeb samples; this reproduction uses tracked biomedical contexts with held-out examples.
 - Evaluation scale: paper reports downstream QA accuracy and LLM judge scores; this reproduction evaluates held-out hidden-state fidelity, which is the direct Token Distillation objective, plus token-count reduction.
+- Downstream task scale: the next submitted job uses a tracked MMLU-style medical subset as a compact local proxy for the paper's full Open Medical-LLM biomedical evaluation. The paper's Table 1 biomedical macro-average values are recorded as accuracy reference anchors for comparable initialization methods, while log-probability, margin, question-count, and token-count metrics are measured only by this reproduction's evaluator.

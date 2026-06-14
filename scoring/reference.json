@@ -2,7 +2,7 @@
   "experiments": {
     "biomedical_hidden_state_fidelity_qwen3_1_7b": {
       "description": "Scaled biomedical vocabulary-adaptation gym anchor using Qwen3-1.7B. The paper does not report hidden-state MSE for this small setting; these anchor values come from the completed reproduction job and let validate.py compare future submissions on the reusable scaled benchmark. Paper-reported biomedical macro-average accuracy is recorded separately in paper_biomedical_macro_average.",
-      "weight": 0.45,
+      "weight": 0.25,
       "primary_metric": "heldout_hidden_mse",
       "metrics": {
         "heldout_hidden_mse": {"higher_is_better": false, "coefficient": -1.0},
@@ -32,6 +32,26 @@
         "subtoken_mean": {"type": "baseline", "heldout_hidden_mse": 0.7728502719352642, "heldout_hidden_cosine": 0.9264551301797231, "token_count_reduction_pct": 8.571428571428571, "new_token_count": 12},
         "ntp_new_embeddings_only": {"type": "baseline", "heldout_hidden_mse": 0.8690026377638181, "heldout_hidden_cosine": 0.9188351407647133, "token_count_reduction_pct": 8.571428571428571, "new_token_count": 12},
         "token_distillation": {"type": "proposed", "heldout_hidden_mse": 0.22600156255066395, "heldout_hidden_cosine": 0.9799088835716248, "token_count_reduction_pct": 8.571428571428571, "new_token_count": 12}
+      }
+    },
+    "mmlu_medical_token_mc_qwen3_1_7b": {
+      "description": "Scaled downstream biomedical multiple-choice evaluation using Qwen3-1.7B and the tracked MMLU-style medical subset. The paper-reference accuracy values use Table 1 biomedical macro-average percentages for corresponding initialization methods; log-probability, margin, question-count, and token-count metrics are measured only by the reproduction evaluator.",
+      "weight": 0.2,
+      "primary_metric": "accuracy_pct",
+      "metrics": {
+        "accuracy_pct": {"higher_is_better": true, "coefficient": 1.0},
+        "mean_gold_logprob": {"higher_is_better": true, "coefficient": 0.1},
+        "mean_gold_margin": {"higher_is_better": true, "coefficient": 0.2},
+        "question_count": {"higher_is_better": true, "coefficient": 0.0},
+        "token_count_reduction_pct": {"higher_is_better": true, "coefficient": 0.25},
+        "new_token_count": {"higher_is_better": false, "coefficient": -0.05}
+      },
+      "results": {
+        "original_tokenization": {"type": "baseline", "accuracy_pct": 66.5},
+        "random": {"type": "baseline", "accuracy_pct": 57.5},
+        "subtoken_mean": {"type": "baseline", "accuracy_pct": 60.8},
+        "ntp_new_embeddings_only": {"type": "baseline", "accuracy_pct": 63.0},
+        "token_distillation": {"type": "proposed", "accuracy_pct": 64.6}
       }
     },
     "paper_biomedical_macro_average": {
