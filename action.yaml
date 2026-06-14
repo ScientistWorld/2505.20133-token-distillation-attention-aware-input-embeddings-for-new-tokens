@@ -1,5 +1,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: none
-notes: "Retry full GPU smoke after switching added tokens to stripped single-word surfaces and making embedding injection explicitly differentiable; previous job failed during NTP backpropagation."
+milestone: core_claim
+notes: "Run expanded reproduction: rerun biomedical and add the new French vocabulary-adaptation setting into scoring/scores.json for core_claim_plus validation."
