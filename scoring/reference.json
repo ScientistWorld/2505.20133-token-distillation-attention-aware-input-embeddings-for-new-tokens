@@ -2,7 +2,24 @@
   "experiments": {
     "biomedical_hidden_state_fidelity_qwen3_1_7b": {
       "description": "Scaled biomedical vocabulary-adaptation reproduction using Qwen3-1.7B. The paper reports biomedical benchmark macro-average accuracy; this gym evaluates the same embedding-initialization claim with held-out teacher/student hidden-state fidelity and token-count reduction.",
-      "weight": 0.55,
+      "weight": 0.45,
+      "primary_metric": "heldout_hidden_mse",
+      "metrics": {
+        "heldout_hidden_mse": {"higher_is_better": false, "coefficient": -1.0},
+        "heldout_hidden_cosine": {"higher_is_better": true, "coefficient": 0.6},
+        "token_count_reduction_pct": {"higher_is_better": true, "coefficient": 0.25},
+        "new_token_count": {"higher_is_better": false, "coefficient": -0.05}
+      },
+      "results": {
+        "random": {"type": "baseline", "heldout_hidden_mse": 1.0, "heldout_hidden_cosine": 0.0, "token_count_reduction_pct": 0.0, "new_token_count": 12},
+        "subtoken_mean": {"type": "baseline", "heldout_hidden_mse": 1.0, "heldout_hidden_cosine": 0.0, "token_count_reduction_pct": 0.0, "new_token_count": 12},
+        "ntp_new_embeddings_only": {"type": "baseline", "heldout_hidden_mse": 1.0, "heldout_hidden_cosine": 0.0, "token_count_reduction_pct": 0.0, "new_token_count": 12},
+        "token_distillation": {"type": "proposed", "heldout_hidden_mse": 1.0, "heldout_hidden_cosine": 0.0, "token_count_reduction_pct": 0.0, "new_token_count": 12}
+      }
+    },
+    "french_hidden_state_fidelity_qwen3_1_7b": {
+      "description": "Scaled French vocabulary-adaptation reproduction using Qwen3-1.7B. This mirrors the paper's French compression setting with held-out teacher/student hidden-state fidelity and token-count reduction.",
+      "weight": 0.1,
       "primary_metric": "heldout_hidden_mse",
       "metrics": {
         "heldout_hidden_mse": {"higher_is_better": false, "coefficient": -1.0},

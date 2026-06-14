@@ -20,6 +20,7 @@ export PYTHONPATH=/home/user:${PYTHONPATH:-}
 
 MODEL_PATH="${MODEL_PATH:-data/downloads/Qwen3-1.7B}"
 DATA_PATH="${DATA_PATH:-data/biomedical_contexts.json}"
+CHECKPOINT_ROOT="${CHECKPOINT_ROOT:-checkpoints}"
 NTP_EPOCHS="${NTP_EPOCHS:-16}"
 LR="${LR:-0.005}"
 
@@ -27,5 +28,6 @@ python baseline/init_baselines.py \
   --model "$MODEL_PATH" \
   --data "$DATA_PATH" \
   --baselines mean random ntp \
+  --out-root "$CHECKPOINT_ROOT" \
   --ntp-epochs "$NTP_EPOCHS" \
   --lr "$LR"

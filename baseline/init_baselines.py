@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import subprocess
 import sys
+from pathlib import Path
 
 
 def main() -> None:
@@ -12,6 +13,7 @@ def main() -> None:
     parser.add_argument("--baselines", nargs="+", default=["mean", "random", "ntp"])
     parser.add_argument("--ntp-epochs", type=int, default=16)
     parser.add_argument("--lr", type=float, default=5e-3)
+    parser.add_argument("--out-root", default="checkpoints")
     args = parser.parse_args()
     for name in args.baselines:
         cmd = [
@@ -24,7 +26,7 @@ def main() -> None:
             "--method",
             name,
             "--out",
-            f"checkpoints/{name}",
+            str(Path(args.out_root) / name),
             "--lr",
             str(args.lr),
         ]

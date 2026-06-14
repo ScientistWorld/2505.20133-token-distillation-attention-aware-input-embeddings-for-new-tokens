@@ -29,9 +29,13 @@ mkdir -p scoring
 
 MODEL_PATH="${MODEL_PATH:-data/downloads/Qwen3-1.7B}"
 DATA_PATH="${DATA_PATH:-data/biomedical_contexts.json}"
+CHECKPOINT_ROOT="${CHECKPOINT_ROOT:-checkpoints}"
+EXPERIMENT_NAME="${EXPERIMENT_NAME:-biomedical_hidden_state_fidelity_qwen3_1_7b}"
+SCORES_PATH="${SCORES_PATH:-scoring/scores.json}"
 
 python eval/evaluate_embeddings.py \
   --model "$MODEL_PATH" \
   --data "$DATA_PATH" \
-  --artifacts checkpoints/token_distillation checkpoints/mean checkpoints/random checkpoints/ntp \
-  --out scoring/scores.json
+  --artifacts "$CHECKPOINT_ROOT/token_distillation" "$CHECKPOINT_ROOT/mean" "$CHECKPOINT_ROOT/random" "$CHECKPOINT_ROOT/ntp" \
+  --experiment "$EXPERIMENT_NAME" \
+  --out "$SCORES_PATH"

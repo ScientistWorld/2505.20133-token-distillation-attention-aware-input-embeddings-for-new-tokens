@@ -6,18 +6,19 @@
 - Implemented the paper's core algorithm: frozen transformer, added tokenizer entries, trainable new input embeddings, and MSE distillation against original-tokenization hidden states.
 - Added random, subtoken-mean, and NTP embedding baselines.
 - Added independent evaluator for held-out hidden-state fidelity and token-count reduction.
+- Completed the scaled biomedical reproduction: Token Distillation improves held-out hidden-state fidelity over all implemented baselines while keeping the same added-token count and token-count reduction.
 
 ## Results
 
-- No reproduced GPU results yet. The latest job initialized CUDA and wrote mean/random baseline artifacts, but failed before NTP and Token Distillation completed.
+- Job `029c2536-763` completed the end-to-end biomedical pipeline. Token Distillation achieved held-out hidden MSE 0.181 and cosine 0.986, compared with subtoken mean MSE 0.509/cosine 0.962, NTP MSE 0.519/cosine 0.961, and random MSE 0.964/cosine 0.929. All methods used 12 target tokens and achieved 7.713% token-count reduction on held-out contexts.
 - Paper Table 1 reports biomedical macro-average accuracy: subtoken mean 60.8, NTP new embeddings only 63.0, Token Distillation 64.6.
 - Paper Table 4 reports Qwen3-8B French compression: subtoken mean 69.2 at 20% fewer tokens, NTP 79.1 at 20% fewer tokens, Token Distillation 81.5 at 20% fewer tokens.
 
 ## Remaining
 
-- Run the reproduction job on a GPU node.
-- Inspect `scoring/scores.json` and compare Token Distillation against baselines.
-- If the method does not beat simple baselines on held-out fidelity, tune learning rate/epochs and resubmit.
+- Run the expanded two-setting reproduction job on a GPU node.
+- Inspect `scoring/scores.json` and compare the French setting against baselines.
+- If the French setting does not show the claimed effect, tune learning rate/epochs or inspect target-token segmentation and resubmit.
 
 ## Issues
 

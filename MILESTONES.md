@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -31,5 +31,9 @@
 - Third GPU job got past span matching and failed during NTP backpropagation.
 - Diagnosis: leading-space added tokens were not appearing in student tokenization, so the loss had no gradient path to the learned embeddings; patched tokenizer entries and benchmark casing.
 
+### [2026-06-14 04:00] - core_claim
+- Fourth GPU job completed baselines, Token Distillation, evaluation, and score validation on the scaled biomedical setting.
+- Token Distillation substantially improved held-out hidden-state fidelity over random, subtoken-mean, and NTP baselines while preserving the same added-token count and token-count reduction.
+
 ## Stop Justification
-- Not stopped; next GPU test job will retry the full pipeline.
+- Not stopped; next GPU test job will attempt an additional French vocabulary-adaptation setting.

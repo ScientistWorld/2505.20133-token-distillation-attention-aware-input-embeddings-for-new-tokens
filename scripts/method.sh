@@ -13,7 +13,8 @@ export PYTHONPATH=/home/user:${PYTHONPATH:-}
 
 MODEL_PATH="${MODEL_PATH:-data/downloads/Qwen3-1.7B}"
 DATA_PATH="${DATA_PATH:-data/biomedical_contexts.json}"
-OUT_DIR="${OUT_DIR:-checkpoints/token_distillation}"
+CHECKPOINT_ROOT="${CHECKPOINT_ROOT:-checkpoints}"
+OUT_DIR="${OUT_DIR:-$CHECKPOINT_ROOT/token_distillation}"
 EPOCHS="${EPOCHS:-16}"
 LR="${LR:-0.005}"
 

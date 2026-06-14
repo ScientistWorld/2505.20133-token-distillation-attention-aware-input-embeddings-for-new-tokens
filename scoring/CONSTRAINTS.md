@@ -82,6 +82,7 @@ Scientist agents must hold fixed:
 
 - the base model family and checkpoint path used by the experiment, unless adding a clearly named new experiment,
 - the held-out contexts in `data/biomedical_contexts.json`,
+- the held-out contexts in `data/french_contexts.json`,
 - the set of target tokens for the existing benchmark,
 - evaluation through `scripts/evaluate.sh`,
 - no imports from `method/` inside `eval/`.

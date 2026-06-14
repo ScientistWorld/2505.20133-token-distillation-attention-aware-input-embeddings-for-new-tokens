@@ -19,6 +19,30 @@ set -euo pipefail
 cd /home/user
 export PYTHONPATH=/home/user:${PYTHONPATH:-}
 
+rm -f scoring/scores.json
+
+CHECKPOINT_ROOT=checkpoints/biomedical \
+DATA_PATH=data/biomedical_contexts.json \
+EXPERIMENT_NAME=biomedical_hidden_state_fidelity_qwen3_1_7b \
 bash scripts/baseline.sh
+CHECKPOINT_ROOT=checkpoints/biomedical \
+DATA_PATH=data/biomedical_contexts.json \
+EXPERIMENT_NAME=biomedical_hidden_state_fidelity_qwen3_1_7b \
 bash scripts/method.sh
+CHECKPOINT_ROOT=checkpoints/biomedical \
+DATA_PATH=data/biomedical_contexts.json \
+EXPERIMENT_NAME=biomedical_hidden_state_fidelity_qwen3_1_7b \
+bash scripts/evaluate.sh
+
+CHECKPOINT_ROOT=checkpoints/french \
+DATA_PATH=data/french_contexts.json \
+EXPERIMENT_NAME=french_hidden_state_fidelity_qwen3_1_7b \
+bash scripts/baseline.sh
+CHECKPOINT_ROOT=checkpoints/french \
+DATA_PATH=data/french_contexts.json \
+EXPERIMENT_NAME=french_hidden_state_fidelity_qwen3_1_7b \
+bash scripts/method.sh
+CHECKPOINT_ROOT=checkpoints/french \
+DATA_PATH=data/french_contexts.json \
+EXPERIMENT_NAME=french_hidden_state_fidelity_qwen3_1_7b \
 bash scripts/evaluate.sh

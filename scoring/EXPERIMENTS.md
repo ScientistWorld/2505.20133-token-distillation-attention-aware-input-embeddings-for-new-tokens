@@ -64,3 +64,9 @@ Delete this comment block and fill in your actual experiments below.
 This experiment checks whether added biomedical tokens can shorten tokenized inputs while preserving the frozen model's behavior on held-out contexts. It compares the proposed initialization against simple baselines using the same token list and model.
 
 The experiment is intentionally scaled down from the paper's full medical QA benchmark so it can run as a reusable gym within the available compute budget.
+
+## french_hidden_state_fidelity_qwen3_1_7b
+
+This experiment checks whether added French medical and clinical terms can shorten tokenized inputs while preserving the frozen model's behavior on held-out French contexts. It tests the same vocabulary-adaptation claim under a language setting related to the paper's compression experiments.
+
+The experiment is intentionally compact and uses tracked contexts so future agents can iterate quickly while still preserving a non-English evaluation surface.

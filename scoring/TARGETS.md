@@ -50,11 +50,11 @@ Delete this comment block and fill in your actual targets below.
 <!-- This should EXACTLY corresponds to the structure in your scores.json. -->
 # Targets
 
-Optimize `biomedical_hidden_state_fidelity_qwen3_1_7b`.
+Optimize `biomedical_hidden_state_fidelity_qwen3_1_7b` and `french_hidden_state_fidelity_qwen3_1_7b`.
 
 Primary target:
 
-- Reduce `heldout_hidden_mse` between original-tokenization teacher hidden states and new-token student hidden states.
+- Reduce `heldout_hidden_mse` between original-tokenization teacher hidden states and new-token student hidden states in each listed experiment.
 
 Secondary targets:
 

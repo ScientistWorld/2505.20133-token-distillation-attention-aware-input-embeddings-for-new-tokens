@@ -154,9 +154,15 @@ def main() -> None:
         method_name = method_name_map.get(artifact["method"], artifact["method"])
         results[method_name] = evaluate_artifact(model, base_tokenizer, records, path, args.target_layer, device)
 
-    payload = {"experiments": {args.experiment: {"results": results}}}
-    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-    with Path(args.out).open("w", encoding="utf-8") as f:
+    out_path = Path(args.out)
+    if out_path.exists():
+        with out_path.open("r", encoding="utf-8") as f:
+            payload = json.load(f)
+    else:
+        payload = {"experiments": {}}
+    payload.setdefault("experiments", {})[args.experiment] = {"results": results}
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with out_path.open("w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2)
     print(json.dumps(payload, indent=2))
 
