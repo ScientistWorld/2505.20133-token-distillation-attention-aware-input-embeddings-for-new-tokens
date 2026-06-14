@@ -27,7 +27,7 @@ def parse_args() -> argparse.Namespace:
 
 def find_token_span(text: str, token: str) -> tuple[int, int]:
     surface = token.lstrip()
-    start = text.find(surface)
+    start = text.lower().find(surface.lower())
     if start < 0:
         raise ValueError(f"Token {surface!r} not found in {text!r}")
     return start, start + len(surface)

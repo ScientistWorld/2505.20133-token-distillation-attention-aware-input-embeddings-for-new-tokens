@@ -23,5 +23,9 @@
 - First GPU job reached the compute node and confirmed CUDA availability.
 - Job failed before method execution due to a Python import path issue; patched entrypoints and scripts.
 
+### [2026-06-14 03:46] - none
+- Second GPU job loaded the model and created mean/random baseline artifacts.
+- Job failed before NTP and Token Distillation because token span matching was case-sensitive for sentence-initial target tokens; patched method and evaluator matching.
+
 ## Stop Justification
-- Not stopped; first job pending.
+- Not stopped; next GPU test job will retry the full pipeline.

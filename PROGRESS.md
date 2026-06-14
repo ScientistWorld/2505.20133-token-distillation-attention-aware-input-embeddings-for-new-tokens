@@ -9,7 +9,7 @@
 
 ## Results
 
-- No reproduced GPU results yet. The first submitted job will run baselines, Token Distillation, and evaluation.
+- No reproduced GPU results yet. The latest job initialized CUDA and wrote mean/random baseline artifacts, but failed before NTP and Token Distillation completed.
 - Paper Table 1 reports biomedical macro-average accuracy: subtoken mean 60.8, NTP new embeddings only 63.0, Token Distillation 64.6.
 - Paper Table 4 reports Qwen3-8B French compression: subtoken mean 69.2 at 20% fewer tokens, NTP 79.1 at 20% fewer tokens, Token Distillation 81.5 at 20% fewer tokens.
 
@@ -23,6 +23,7 @@
 
 - Full paper-scale medical QA evaluation is too large for the first pass. The initial gym uses a scaled hidden-state-fidelity benchmark that directly evaluates the paper's optimization target.
 - Job `a87f5701-42e` failed before model execution because direct script execution did not include `/home/user` on `sys.path`, causing `ModuleNotFoundError: No module named 'data'`. Fixed by inserting the workspace root in Python entrypoints and exporting `PYTHONPATH` in scripts.
+- Job `e7771bed-863` loaded the model and created mean/random baseline artifacts, then failed in NTP preprocessing because target-token span lookup was case-sensitive for capitalized contexts. Fixed method and evaluator span matching to be case-insensitive while preserving original character offsets.
 
 ## Deviations from Paper
 
