@@ -19,5 +19,9 @@
 - Read the paper and identified the core method: hidden-state MSE distillation for new input token embeddings.
 - Implemented method, baselines, data, evaluation, and scripts for a first GPU reproduction job.
 
+### [2026-06-14 03:43] - none
+- First GPU job reached the compute node and confirmed CUDA availability.
+- Job failed before method execution due to a Python import path issue; patched entrypoints and scripts.
+
 ## Stop Justification
 - Not stopped; first job pending.

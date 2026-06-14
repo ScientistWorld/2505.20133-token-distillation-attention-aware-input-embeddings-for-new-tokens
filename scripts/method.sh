@@ -9,6 +9,7 @@
 set -euo pipefail
 
 cd /home/user
+export PYTHONPATH=/home/user:${PYTHONPATH:-}
 
 MODEL_PATH="${MODEL_PATH:-data/downloads/Qwen3-1.7B}"
 DATA_PATH="${DATA_PATH:-data/biomedical_contexts.json}"

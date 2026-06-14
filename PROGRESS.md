@@ -22,6 +22,7 @@
 ## Issues
 
 - Full paper-scale medical QA evaluation is too large for the first pass. The initial gym uses a scaled hidden-state-fidelity benchmark that directly evaluates the paper's optimization target.
+- Job `a87f5701-42e` failed before model execution because direct script execution did not include `/home/user` on `sys.path`, causing `ModuleNotFoundError: No module named 'data'`. Fixed by inserting the workspace root in Python entrypoints and exporting `PYTHONPATH` in scripts.
 
 ## Deviations from Paper
 
