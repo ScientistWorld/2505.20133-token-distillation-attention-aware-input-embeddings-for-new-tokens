@@ -170,4 +170,4 @@ The next submitted job adds a compact downstream check based on real MMLU medica
 **Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.

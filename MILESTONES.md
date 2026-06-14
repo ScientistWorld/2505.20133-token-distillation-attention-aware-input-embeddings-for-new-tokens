@@ -34,4 +34,4 @@
 - This is a scaled core-claim result; full paper-scale medical QA, FrenchBench, and definition-generation evaluations remain open.
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.
