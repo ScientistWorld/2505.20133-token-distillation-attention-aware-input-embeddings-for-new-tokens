@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "First GPU smoke run for the scaled Token Distillation reproduction: run baselines, train new embeddings, evaluate held-out hidden-state fidelity, and validate scoring."
+notes: "Retry GPU smoke after fixing Python import paths; should run baselines, Token Distillation, evaluator, and validate scores."
