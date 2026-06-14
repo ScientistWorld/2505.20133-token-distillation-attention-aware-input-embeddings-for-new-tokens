@@ -1,5 +1,3 @@
-action: submit
-gpus: 1
-test: true
-milestone: core_claim
-notes: "Run expanded reproduction: rerun biomedical and add the new French vocabulary-adaptation setting into scoring/scores.json for core_claim_plus validation."
+action: done
+milestone: core_claim_plus
+notes: "Reproduced the core Token Distillation claim on biomedical and French scaled settings; method, baselines, evaluator, scripts, environment, and scores are packaged."

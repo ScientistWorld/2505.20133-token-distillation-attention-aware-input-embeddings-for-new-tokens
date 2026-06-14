@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -35,5 +35,9 @@
 - Fourth GPU job completed baselines, Token Distillation, evaluation, and score validation on the scaled biomedical setting.
 - Token Distillation substantially improved held-out hidden-state fidelity over random, subtoken-mean, and NTP baselines while preserving the same added-token count and token-count reduction.
 
+### [2026-06-14 04:09] - core_claim_plus
+- Fifth GPU job completed the expanded biomedical plus French pipeline and passed score validation.
+- Token Distillation also improved held-out hidden-state fidelity over all implemented baselines on the French setting while preserving the same added-token count and token-count reduction.
+
 ## Stop Justification
-- Not stopped; next GPU test job will attempt an additional French vocabulary-adaptation setting.
+- Stopping at `core_claim_plus`: the reusable environment now runs the paper's actual method and validates the central claim on two compact settings. Further progress would require substantially scaling datasets and downstream task evaluations beyond the current lightweight gym.
