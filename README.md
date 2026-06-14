@@ -1,73 +1,27 @@
 # Overview
 
-- **Paper ID:** <!-- e.g. 1706.03762 -->
-- **Title:** <!-- e.g. Attention Is All You Need -->
-- **Domain:** <!-- e.g. Computer Vision / Object Detection -->
-- **TL;DR:** <!-- One sentence: what this paper does and why it matters -->
+**Paper ID:** 2505.20133
 
-## Short Summary
+**Title:** Token Distillation: Attention-Aware Input Embeddings for New Tokens
 
-<!-- 3-5 sentences covering the problem, approach, and main findings -->
+**Domain:** Language model tokenizer and vocabulary adaptation
 
-## Key Results
+Token Distillation initializes embeddings for new tokenizer entries by matching a frozen language model's hidden states under the original subtokenization. The goal is to gain shorter tokenized sequences for domain or language terms without losing the behavior the model already had when reading those terms as multiple subtokens.
 
-<!-- 2-3 bullet points: main findings or numbers in bullet points -->
-# Overview
-
-Token Distillation initializes embeddings for new tokenizer entries by matching a frozen language model's hidden states under the original subtokenization. The goal is to gain shorter tokenized sequences for domain terms without losing the behavior the model already had when reading those terms as multiple subtokens.
-
-This workspace packages a scaled biomedical reproduction. It trains new input embeddings for Qwen3-1.7B on short biomedical contexts, compares against random, subtoken-mean, and next-token-prediction baselines, and evaluates held-out hidden-state fidelity plus token-count reduction.
+This workspace packages a scaled biomedical and French reproduction. It trains new input embeddings for Qwen3-1.7B on short contexts, compares against random, subtoken-mean, and next-token-prediction baselines, and evaluates held-out hidden-state fidelity plus token-count reduction.
 
 ---
 
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
+Pretrained language models use fixed tokenizers. Domain-specific or language-specific words that are missing from the original vocabulary are split into multiple subtokens, which increases sequence length and can degrade model behavior after vocabulary adaptation.
 
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
+The task in this environment is to add new whole-word tokens to a frozen causal language model and initialize their input embeddings. A valid submission receives a pretrained tokenizer and model, a fixed list of new token strings, and short contexts containing those strings. It must produce embedding vectors for the new tokens so that model behavior with the new single-token representation remains close to the original model behavior with the old multi-subtoken representation, while reducing token counts on contexts where the new terms occur.
 
-## Research Question
-
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
-
-## Why It Matters
-
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
-
-## Success Criteria
-
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
-# Problem Definition
-
-Pretrained language models use a fixed tokenizer. Domain words that are not single tokens are split into multiple subtokens, which increases sequence length and can degrade behavior when a vocabulary is adapted after pretraining.
-
-The task in this environment is to add biomedical whole-word tokens to a frozen causal language model and initialize their input embeddings. A method receives:
-
-- a pretrained tokenizer and causal language model,
-- a list of new biomedical token strings that are absent from the original vocabulary,
-- short contexts containing those strings.
-
-It must produce embedding vectors for the new tokens so that model behavior with the new single-token representation remains close to the original model behavior with the old multi-subtoken representation, while reducing token counts on contexts where the new terms occur.
-
-The problem definition is method-agnostic: any approach may write compatible embedding artifacts under `checkpoints/<method>/new_embeddings.pt`, but evaluation must use the same held-out contexts and the same frozen base model.
+The problem definition is method-agnostic: any approach may write compatible embedding artifacts under `checkpoints/<method>/new_embeddings.pt`, but evaluation must use the same held-out contexts and frozen base model.
 
 ---
 
-# Paper's Method
-
-How the paper approaches the problem, i.e. the paper's core contributions.
-
-## Key Contribution
-
-<!-- What is the paper's main contribution? -->
-
-## Approach
-
-<!-- How does the paper solve the problem? Key ideas, architecture, algorithm. -->
-
-## Main Claims
-
-<!-- What are the paper's central claims? Which are primary vs. secondary? -->
 # Method
 
 The paper proposes Token Distillation for initializing embeddings of newly added tokens.
@@ -77,44 +31,30 @@ For each new token string, the original tokenizer represents the string as multi
 1. Run the original model on the original subtokenized sequence and save teacher hidden states.
 2. Tokenize the same text with a tokenizer that includes the new token as a single token.
 3. Inject the trainable new embedding at the new-token position while all original token embeddings and transformer weights remain frozen.
-4. Optimize the new embedding to minimize mean squared error between teacher and student hidden states at aligned positions that occur after the target token.
+4. Optimize the new embedding to minimize mean squared error between teacher and student hidden states at aligned positions after the target token.
 
 The paper initializes Token Distillation from the mean of the original subtoken embeddings, uses AdamW without weight decay, and optimizes on retrieved contexts containing each target token. This reproduction implements that computation directly in `method/token_distill.py`. It also includes the paper's subtoken-mean, random, and next-token-prediction embedding baselines.
 
 ## Deviations
 
-The paper's main biomedical experiments used 3B-8B models, about 2600 new tokens, PubMed retrieval, and downstream medical QA accuracy. This reproduction uses Qwen3-1.7B, 12 biomedical tokens, and a small tracked context set to fit the available budget. The algorithm is unchanged: only scale and data source are reduced.
+The paper's main biomedical experiments used 3B-8B models, about 2,600 new tokens, PubMed retrieval, and downstream medical QA accuracy. This reproduction uses Qwen3-1.7B, 12 biomedical tokens, 12 French tokens, and small tracked context sets to fit the available budget. The algorithm is unchanged; only scale and data source are reduced.
 
 ---
 
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
-## Metrics
-
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
-
-## Baselines and Targets
-
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
-
-## Evaluation Protocol
-
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
-# Evaluation
-
 The reusable evaluator is `scripts/evaluate.sh`. It calls only code in `eval/` and reads embedding artifacts from `checkpoints/`; it does not import or rerun the paper method.
 
-The scaled core benchmark is `biomedical_hidden_state_fidelity_qwen3_1_7b`:
+The scaled benchmark includes two experiments:
 
-- Base model: Qwen3-1.7B, used as a smaller member of the Qwen3 family evaluated in the paper.
-- Data: held-out biomedical contexts in `data/biomedical_contexts.json`.
-- Primary metric: mean squared error between hidden states from the original subtokenized sequence and hidden states from the new-token sequence at aligned post-token positions. Lower is better.
-- Benefit metric: hidden-state cosine similarity. Higher is better.
-- Constraint metrics: token-count reduction percentage and number of added tokens. These capture the paper's efficiency motivation and prevent improvements that discard compression.
+- `biomedical_hidden_state_fidelity_qwen3_1_7b`
+- `french_hidden_state_fidelity_qwen3_1_7b`
 
-The paper's large-scale reference protocol used 5-shot lm-evaluation-harness evaluation on Open Medical-LLM tasks and FrenchBench. Those paper numbers are recorded in `scoring/reference.json`; this environment uses a smaller hidden-state-fidelity benchmark so the actual Token Distillation objective can be evaluated within the available GPU budget.
+Both experiments use Qwen3-1.7B, a smaller member of the Qwen3 family used in the paper's French compression study. Held-out contexts live in `data/biomedical_contexts.json` and `data/french_contexts.json`.
+
+The primary metric is mean squared error between hidden states from the original subtokenized sequence and hidden states from the new-token sequence at aligned post-token positions. Lower is better. The main benefit metric is hidden-state cosine similarity; higher is better. Constraint metrics are token-count reduction percentage and number of added tokens, which capture the paper's efficiency motivation and prevent improvements that simply fall back to the original tokenizer.
+
+The paper's large-scale reference protocol used 5-shot `lm-evaluation-harness` evaluation on Open Medical-LLM tasks and FrenchBench. Those reported paper numbers are recorded in `scoring/reference.json`; this environment uses a smaller hidden-state-fidelity benchmark so the actual embedding-initialization objective can be evaluated within the available GPU budget.
 
 ---
 
@@ -154,12 +94,39 @@ The paper's large-scale reference protocol used 5-shot lm-evaluation-harness eva
 
 </details>
 
+### Iteration 2: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 4m | **GPU**: 0.0h
+- **Jobs**: 5 total (2 completed, 3 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-14 03:30] - method_runs
+- Implemented Token Distillation with frozen transformer weights, added tokenizer entries, trainable new input embeddings, and hidden-state MSE against original-tokenization teacher states.
+- Added random, subtoken-mean, and next-token-prediction baselines.
+
+### [2026-06-14 04:40] - core_claim
+- Completed the scaled biomedical benchmark.
+- Token Distillation improved held-out hidden-state MSE and cosine similarity over all implemented baselines while preserving the same token-count reduction and added-token count.
+
+### [2026-06-14 05:10] - core_claim_plus
+- Completed an additional scaled French benchmark with the same evaluation protocol.
+- Token Distillation again improved held-out hidden-state fidelity over random, subtoken-mean, and next-token-prediction baselines.
+
+### [2026-06-14 06:00] - core_claim_plus
+- Continuation audit confirmed the method implementation is the paper's hidden-state Token Distillation algorithm, not a surrogate.
+- Fixed scoring descriptions to label scaled hidden-state reference values as gym anchors from completed jobs rather than paper-reported metrics.
+- Re-ran `python validate.py --compare`; all structural checks pass.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.

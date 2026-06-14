@@ -22,4 +22,4 @@
 - Re-ran `python validate.py --compare`; all structural checks pass.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`; full paper-scale downstream QA and FrenchBench evaluation would require substantially larger model, token, and dataset scale.
+- Completed at milestone `core_claim_plus`.
