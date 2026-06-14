@@ -103,13 +103,14 @@ def continuation_logprob(
         inputs_embeds = build_inputs(model, input_ids, new_embeddings, id_to_row)
         outputs = model(inputs_embeds=inputs_embeds, use_cache=False)
 
-    logits = outputs.logits[:, :-1, :].float()
-    labels = input_ids[:, 1:]
+    # Only score the answer continuation. Artifact tokenizers may contain new
+    # prompt-only input tokens whose ids are outside the frozen LM head
+    # vocabulary, so gathering log-probs for every prompt label would be invalid.
+    logits = outputs.logits[:, len(prompt_ids) - 1 : len(prompt_ids) - 1 + len(continuation_ids), :].float()
+    continuation_labels = torch.tensor([continuation_ids], dtype=torch.long, device=device)
     log_probs = F.log_softmax(logits, dim=-1)
-    token_log_probs = log_probs.gather(-1, labels.unsqueeze(-1)).squeeze(-1)
-    start = max(0, len(prompt_ids) - 1)
-    end = start + len(continuation_ids)
-    return float(token_log_probs[0, start:end].sum().detach().cpu())
+    token_log_probs = log_probs.gather(-1, continuation_labels.unsqueeze(-1)).squeeze(-1)
+    return float(token_log_probs[0].sum().detach().cpu())
 
 
 def score_examples(
