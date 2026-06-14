@@ -15,7 +15,9 @@
 
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-06-14 03:35] - none
+- Read the paper and identified the core method: hidden-state MSE distillation for new input token embeddings.
+- Implemented method, baselines, data, evaluation, and scripts for a first GPU reproduction job.
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped; first job pending.

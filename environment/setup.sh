@@ -16,4 +16,10 @@
 
 set -e
 
-# uv pip install --system <packages>
+uv pip install --system \
+  "torch>=2.4" \
+  "transformers>=4.52" \
+  "accelerate>=0.33" \
+  "huggingface_hub>=0.24" \
+  "safetensors>=0.4" \
+  "sentencepiece>=0.2"

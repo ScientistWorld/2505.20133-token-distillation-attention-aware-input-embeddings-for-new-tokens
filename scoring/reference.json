@@ -1,0 +1,52 @@
+{
+  "experiments": {
+    "biomedical_hidden_state_fidelity_qwen3_1_7b": {
+      "description": "Scaled biomedical vocabulary-adaptation reproduction using Qwen3-1.7B. The paper reports biomedical benchmark macro-average accuracy; this gym evaluates the same embedding-initialization claim with held-out teacher/student hidden-state fidelity and token-count reduction.",
+      "weight": 0.55,
+      "primary_metric": "heldout_hidden_mse",
+      "metrics": {
+        "heldout_hidden_mse": {"higher_is_better": false, "coefficient": -1.0},
+        "heldout_hidden_cosine": {"higher_is_better": true, "coefficient": 0.6},
+        "token_count_reduction_pct": {"higher_is_better": true, "coefficient": 0.25},
+        "new_token_count": {"higher_is_better": false, "coefficient": -0.05}
+      },
+      "results": {
+        "random": {"type": "baseline", "heldout_hidden_mse": 1.0, "heldout_hidden_cosine": 0.0, "token_count_reduction_pct": 0.0, "new_token_count": 12},
+        "subtoken_mean": {"type": "baseline", "heldout_hidden_mse": 1.0, "heldout_hidden_cosine": 0.0, "token_count_reduction_pct": 0.0, "new_token_count": 12},
+        "ntp_new_embeddings_only": {"type": "baseline", "heldout_hidden_mse": 1.0, "heldout_hidden_cosine": 0.0, "token_count_reduction_pct": 0.0, "new_token_count": 12},
+        "token_distillation": {"type": "proposed", "heldout_hidden_mse": 1.0, "heldout_hidden_cosine": 0.0, "token_count_reduction_pct": 0.0, "new_token_count": 12}
+      }
+    },
+    "paper_biomedical_macro_average": {
+      "description": "Paper Table 1: biomedical Open Medical-LLM macro-average accuracy across eight 3B-8B open-weight models after adding about 2600 biomedical whole-word tokens.",
+      "weight": 0.3,
+      "primary_metric": "macro_accuracy_pct",
+      "metrics": {
+        "macro_accuracy_pct": {"higher_is_better": true, "coefficient": 1.0},
+        "snippets_per_token": {"higher_is_better": false, "coefficient": -0.1}
+      },
+      "results": {
+        "random": {"type": "baseline", "macro_accuracy_pct": 57.5, "snippets_per_token": 25},
+        "subtoken_mean": {"type": "baseline", "macro_accuracy_pct": 60.8, "snippets_per_token": 0},
+        "ntp_new_embeddings_only": {"type": "baseline", "macro_accuracy_pct": 63.0, "snippets_per_token": 25},
+        "token_distillation": {"type": "proposed", "macro_accuracy_pct": 64.6, "snippets_per_token": 25}
+      }
+    },
+    "paper_french_compression_qwen3_8b": {
+      "description": "Paper Table 4: Qwen3-8B FrenchBench accuracy after adding 5000 compression-oriented French tokens; constraint is reduced token count.",
+      "weight": 0.15,
+      "primary_metric": "accuracy_pct",
+      "metrics": {
+        "accuracy_pct": {"higher_is_better": true, "coefficient": 1.0},
+        "token_count_reduction_pct": {"higher_is_better": true, "coefficient": 0.4},
+        "snippets_per_token": {"higher_is_better": false, "coefficient": -0.1}
+      },
+      "results": {
+        "original_tokenization": {"type": "baseline", "accuracy_pct": 81.7, "token_count_reduction_pct": 0, "snippets_per_token": 0},
+        "subtoken_mean": {"type": "baseline", "accuracy_pct": 69.2, "token_count_reduction_pct": 20, "snippets_per_token": 0},
+        "ntp_new_embeddings_only": {"type": "baseline", "accuracy_pct": 79.1, "token_count_reduction_pct": 20, "snippets_per_token": 100},
+        "token_distillation": {"type": "proposed", "accuracy_pct": 81.5, "token_count_reduction_pct": 20, "snippets_per_token": 100}
+      }
+    }
+  }
+}

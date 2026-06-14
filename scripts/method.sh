@@ -6,9 +6,20 @@
 # Usage:
 #   bash scripts/method.sh
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+MODEL_PATH="${MODEL_PATH:-data/downloads/Qwen3-1.7B}"
+DATA_PATH="${DATA_PATH:-data/biomedical_contexts.json}"
+OUT_DIR="${OUT_DIR:-checkpoints/token_distillation}"
+EPOCHS="${EPOCHS:-16}"
+LR="${LR:-0.005}"
+
+python method/token_distill.py \
+  --model "$MODEL_PATH" \
+  --data "$DATA_PATH" \
+  --method token_distillation \
+  --out "$OUT_DIR" \
+  --epochs "$EPOCHS" \
+  --lr "$LR"

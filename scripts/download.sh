@@ -9,22 +9,23 @@
 #
 # Update the storage estimate below as you add downloads.
 #
-# Estimated total download size: TODO GB
-# Estimated disk usage after extraction: TODO GB
+# Estimated total download size: 4 GB
+# Estimated disk usage after extraction: 4 GB
 #
-# During reproduction, prefer downloading to shared directories
-# (shared/datasets/, shared/models/) so other papers can reuse them.
-# You do not need to run this script during reproduction — it exists
-# for future portability. Write it to download to workspace-local
-# paths (data/, checkpoints/) instead of the shared directories
-# so a future user with just the workspace can run this script and get everything they need.
+# This script downloads to workspace-local paths so a future user with only
+# this repository can run it and get every required external artifact.
 
-set -e
+set -euo pipefail
 
-cd "$(dirname "$0")"
+cd /home/user
 
-# TODO: implement downloads
-# Examples:
-#   wget -nc https://example.com/dataset.tar.gz -P data/
-#   python -c "from huggingface_hub import snapshot_download; snapshot_download('model/name', local_dir='checkpoints/')"
-#   huggingface-cli download Qwen/Qwen3-1.7B --local-dir /checkpoints/Qwen3-1.7B
+mkdir -p data/downloads
+
+# Verified on 2026-06-14:
+#   https://huggingface.co/Qwen/Qwen3-1.7B/resolve/main/config.json
+# returned a successful final response for commit 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e.
+if [ ! -e data/downloads/Qwen3-1.7B ]; then
+  huggingface-cli download Qwen/Qwen3-1.7B \
+    --local-dir data/downloads/Qwen3-1.7B \
+    --local-dir-use-symlinks False
+fi

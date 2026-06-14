@@ -2,36 +2,30 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Paper analysis completed for Token Distillation.
+- Implemented the paper's core algorithm: frozen transformer, added tokenizer entries, trainable new input embeddings, and MSE distillation against original-tokenization hidden states.
+- Added random, subtoken-mean, and NTP embedding baselines.
+- Added independent evaluator for held-out hidden-state fidelity and token-count reduction.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+- No reproduced GPU results yet. The first submitted job will run baselines, Token Distillation, and evaluation.
+- Paper Table 1 reports biomedical macro-average accuracy: subtoken mean 60.8, NTP new embeddings only 63.0, Token Distillation 64.6.
+- Paper Table 4 reports Qwen3-8B French compression: subtoken mean 69.2 at 20% fewer tokens, NTP 79.1 at 20% fewer tokens, Token Distillation 81.5 at 20% fewer tokens.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the reproduction job on a GPU node.
+- Inspect `scoring/scores.json` and compare Token Distillation against baselines.
+- If the method does not beat simple baselines on held-out fidelity, tune learning rate/epochs and resubmit.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- Full paper-scale medical QA evaluation is too large for the first pass. The initial gym uses a scaled hidden-state-fidelity benchmark that directly evaluates the paper's optimization target.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- Model scale: paper uses 3B-8B models; this reproduction uses Qwen3-1.7B from the same broader model family as the paper's Qwen3-8B experiment because it is already available locally and fits the budget.
+- Token scale: paper uses thousands of tokens; this reproduction uses 12 biomedical whole-word tokens to keep the first experiment short.
+- Data scale: paper retrieves from large PubMed/FineWeb samples; this reproduction uses tracked biomedical contexts with held-out examples.
+- Evaluation scale: paper reports downstream QA accuracy and LLM judge scores; this reproduction first evaluates held-out hidden-state fidelity, which is the direct Token Distillation objective, plus token-count reduction.

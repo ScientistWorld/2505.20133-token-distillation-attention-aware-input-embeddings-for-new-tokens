@@ -48,3 +48,16 @@ Delete this comment block and fill in your actual targets below.
 <!-- This is high-level. IT IS ABOUT CONCEPT, NOT NUMBERS. DO NOT INCLUDE ANY ACTUAL VALUES FROM THE PAPER OR YOUR EXPERIMENTS HERE. -->
 
 <!-- This should EXACTLY corresponds to the structure in your scores.json. -->
+# Targets
+
+Optimize `biomedical_hidden_state_fidelity_qwen3_1_7b`.
+
+Primary target:
+
+- Reduce `heldout_hidden_mse` between original-tokenization teacher hidden states and new-token student hidden states.
+
+Secondary targets:
+
+- Increase `heldout_hidden_cosine`.
+- Preserve `token_count_reduction_pct`; methods should not remove added tokens or fall back to original tokenization.
+- Keep `new_token_count` fixed at the benchmark token list size unless explicitly adding a separate experiment.

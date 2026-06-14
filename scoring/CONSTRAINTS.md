@@ -76,3 +76,14 @@ Example checklist (for the sentiment analysis example above):
 ONLY WRITE ABOUT WHAT TO RESTRICT. NEVER WRITE ABOUT WHAT REMAINS OPEN.
 
 -->
+# Constraints
+
+Scientist agents must hold fixed:
+
+- the base model family and checkpoint path used by the experiment, unless adding a clearly named new experiment,
+- the held-out contexts in `data/biomedical_contexts.json`,
+- the set of target tokens for the existing benchmark,
+- evaluation through `scripts/evaluate.sh`,
+- no imports from `method/` inside `eval/`.
+
+Improvements must come from better embedding initialization or optimization within the vocabulary-adaptation problem. They must not hardcode held-out hidden states, alter held-out data, or change evaluator alignment logic.

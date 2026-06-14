@@ -20,11 +20,17 @@
 #
 # Called from run.sh after training, or independently.
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+MODEL_PATH="${MODEL_PATH:-data/downloads/Qwen3-1.7B}"
+DATA_PATH="${DATA_PATH:-data/biomedical_contexts.json}"
+
+python eval/evaluate_embeddings.py \
+  --model "$MODEL_PATH" \
+  --data "$DATA_PATH" \
+  --artifacts checkpoints/token_distillation checkpoints/mean checkpoints/random checkpoints/ntp \
+  --out scoring/scores.json

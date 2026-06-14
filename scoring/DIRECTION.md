@@ -92,3 +92,8 @@ sequence-processing component. ...
 
 Delete this comment block and fill in your actual direction below.
 -->
+# Direction
+
+Work within post-hoc tokenizer and vocabulary adaptation for pretrained causal language models. Valid improvements include alternative initial embeddings, better distillation targets, objective combinations, layer selection, optimization schedules, or context selection.
+
+Do not switch to unrelated paradigms such as fine-tuning all transformer weights for the existing benchmark, replacing the language model, or training a separate predictor whose only purpose is to mimic the evaluator outputs.

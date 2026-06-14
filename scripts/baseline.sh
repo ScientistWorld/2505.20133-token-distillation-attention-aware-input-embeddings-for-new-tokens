@@ -13,8 +13,18 @@
 # Usage:
 #   bash scripts/baseline.sh <name>
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
-# TODO: run baseline
+MODEL_PATH="${MODEL_PATH:-data/downloads/Qwen3-1.7B}"
+DATA_PATH="${DATA_PATH:-data/biomedical_contexts.json}"
+NTP_EPOCHS="${NTP_EPOCHS:-16}"
+LR="${LR:-0.005}"
+
+python baseline/init_baselines.py \
+  --model "$MODEL_PATH" \
+  --data "$DATA_PATH" \
+  --baselines mean random ntp \
+  --ntp-epochs "$NTP_EPOCHS" \
+  --lr "$LR"
