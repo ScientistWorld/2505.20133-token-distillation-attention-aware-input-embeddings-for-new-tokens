@@ -16,5 +16,10 @@
 - Completed an additional scaled French benchmark with the same evaluation protocol.
 - Token Distillation again improved held-out hidden-state fidelity over random, subtoken-mean, and next-token-prediction baselines.
 
+### [2026-06-14 06:00] - core_claim_plus
+- Continuation audit confirmed the method implementation is the paper's hidden-state Token Distillation algorithm, not a surrogate.
+- Fixed scoring descriptions to label scaled hidden-state reference values as gym anchors from completed jobs rather than paper-reported metrics.
+- Re-ran `python validate.py --compare`; all structural checks pass.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`; full paper-scale downstream QA and FrenchBench evaluation would require substantially larger model, token, and dataset scale.

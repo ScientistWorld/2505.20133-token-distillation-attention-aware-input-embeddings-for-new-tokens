@@ -5,4 +5,4 @@ action: done
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Reproduced Token Distillation at scaled benchmark size. The actual hidden-state distillation algorithm runs end-to-end and beats random, subtoken-mean, and NTP baselines on biomedical and French held-out hidden-state fidelity while preserving token-count reduction."
+notes: "Continuation audit restored core_claim_plus. The implementation is the actual Token Distillation hidden-state MSE algorithm, eval is independent and artifact-based, validation passes, and scoring descriptions now distinguish paper targets from scaled gym anchors."

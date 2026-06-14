@@ -28,6 +28,7 @@
 - Job `e7771bed-863` loaded the model and created mean/random baseline artifacts, then failed in NTP preprocessing because target-token span lookup was case-sensitive for capitalized contexts. Fixed method and evaluator span matching to be case-insensitive while preserving original character offsets.
 - Job `b4a01b07-34e` got past span matching and failed during NTP backpropagation because leading-space added-token entries were not present in the student tokenization, leaving the loss disconnected from the trainable embeddings. Fixed tokenizer entries to use stripped single-word surfaces, saved those surfaces in artifacts, and normalized capitalized target occurrences in the tracked benchmark.
 - Validation attempt after completion failed because the scaled gym experiments still had placeholder `reference.json` values for hidden-state MSE. Replaced those placeholders with the completed reproduction anchors from `scoring/scores.json`; `python validate.py` and `python validate.py --compare` now pass.
+- Continuation audit found that those scaled hidden-state anchors were not clearly labeled as non-paper values in `reference.json`. Fixed the descriptions so future agents can distinguish paper-reported targets from scaled benchmark anchors.
 
 ## Deviations from Paper
 
