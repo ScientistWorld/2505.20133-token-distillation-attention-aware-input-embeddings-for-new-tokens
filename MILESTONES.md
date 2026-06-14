@@ -40,4 +40,4 @@
 - Token Distillation also improved held-out hidden-state fidelity over all implemented baselines on the French setting while preserving the same added-token count and token-count reduction.
 
 ## Stop Justification
-- Stopping at `core_claim_plus`: the reusable environment now runs the paper's actual method and validates the central claim on two compact settings. Further progress would require substantially scaling datasets and downstream task evaluations beyond the current lightweight gym.
+- Completed at milestone `core_claim_plus`.
