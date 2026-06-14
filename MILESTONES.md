@@ -34,4 +34,4 @@
 - This is a scaled core-claim result; full paper-scale medical QA, FrenchBench, and definition-generation evaluations remain open.
 
 ## Stop Justification
-- Not stopped. The paper's autoscaled Token Distillation + NTP variant is being submitted as a follow-up experiment.
+- Completed at milestone `core_claim`.
