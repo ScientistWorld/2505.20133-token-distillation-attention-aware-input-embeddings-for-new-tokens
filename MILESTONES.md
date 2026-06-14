@@ -20,5 +20,9 @@
 - Added a real MMLU medical multiple-choice subset containing the benchmark biomedical target terms.
 - Added an evaluator for answer-letter likelihood using the learned embeddings in the prompt, so the next job can test a scaled downstream version of the paper's biomedical QA claim.
 
+### [2026-06-14 04:31] - method_runs
+- Fixed the downstream evaluator to score only answer continuations and prepared a targeted evaluation-only GPU job using existing biomedical checkpoints.
+- Repeated `action: submit` states have not been consumed by the external runner; no downstream MMLU score artifact or job log exists yet, so `core_claim` is not claimed.
+
 ## Stop Justification
 - Not stopped. A downstream biomedical QA-style job is being submitted before any `core_claim` claim.

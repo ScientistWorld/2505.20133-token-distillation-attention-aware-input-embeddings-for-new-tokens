@@ -34,6 +34,7 @@
 - A parallel review on 2026-06-14 found that hidden-state fidelity is only a proxy for the paper's downstream core claim. The current milestone was corrected back to `method_runs`, and a downstream MMLU medical evaluation was added for the next job.
 - Before submitting the downstream job, fixed the new MMLU evaluator to score only answer continuations. This avoids invalid LM-head lookups for added prompt-only token ids while still measuring task answer likelihood.
 - The downstream job action was not consumed after two turns and no new logs or score artifacts appeared. Narrowed `scripts/run.sh` for the next submission to reuse existing biomedical checkpoints and run only the missing downstream evaluation, leaving `scripts/reproduce.sh` as the full end-to-end reproduction path.
+- Normal-queue submission action was also not consumed as of 2026-06-14 04:31 UTC: `action.yaml` still says `submit`, `logs/` contains only container/setup logs, and `scoring/scores.json` still lacks the MMLU downstream experiment. The reproduction remains at `method_runs` until the external job runner executes `scripts/run.sh` and produces task-level scores.
 
 ## Deviations from Paper
 
