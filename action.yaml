@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "Retry GPU smoke after fixing Python import paths; should run baselines, Token Distillation, evaluator, and validate scores."
+notes: "Retry full GPU smoke after case-insensitive target-token span matching; previous job reached model load and mean/random artifacts but failed before NTP and Token Distillation."
