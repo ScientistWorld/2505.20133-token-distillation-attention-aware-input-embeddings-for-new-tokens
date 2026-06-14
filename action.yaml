@@ -1,3 +1,3 @@
 action: done
 milestone: core_claim_plus
-notes: "Reproduced the core Token Distillation claim on biomedical and French scaled settings; method, baselines, evaluator, scripts, environment, and scores are packaged."
+notes: "Validation fixed and passing; reproduced the core Token Distillation claim on biomedical and French scaled settings with method, baselines, evaluator, scripts, environment, and scores packaged."
