@@ -38,5 +38,10 @@
 - Plain Token Distillation nearly preserved original-tokenization NLL while reducing prompt tokens by 13.659%, and the autoscaled TD+NTP variant slightly improved mean NLL.
 - Subtoken-mean, random, and NTP baselines were substantially worse on the same continuations, making the scaled core claim more discriminative than the compact MMLU subset alone.
 
+### [2026-06-19 20:46] - core_claim_plus
+- Job `937ef733-250` added a held-out French continuation-likelihood evaluation as a non-English behavior-preservation setting.
+- Token Distillation nearly preserved original-tokenization NLL while reducing prompt tokens by 21.127%.
+- Subtoken-mean, random, and NTP baselines had larger continuation-likelihood degradation under the same added-token constraint.
+
 ## Current Status
-- Reproduction is at `core_claim_plus`; a follow-up non-English continuation-likelihood check is being submitted to broaden the additional-setting evidence.
+- Reproduction is complete at `core_claim_plus`. Full paper-scale medical QA, FrenchBench, and definition-generation evaluations remain outside this compact gym.

@@ -23,3 +23,9 @@ The experiment is a proxy for the paper's downstream biomedical evaluations beca
 This experiment checks whether added French medical and clinical terms can shorten tokenized inputs while preserving the frozen model's behavior on held-out French contexts. It tests the same vocabulary-adaptation claim under a language setting related to the paper's compression experiments.
 
 The experiment is intentionally compact and uses tracked contexts so future agents can iterate quickly while still preserving a non-English evaluation surface.
+
+## french_continuation_qwen3_1_7b
+
+This experiment tests whether adapted French terms preserve local continuation likelihood when those terms appear directly in the prompt. It adds a behavior-level non-English check alongside the hidden-state fidelity proxy.
+
+The experiment measures whether the shorter tokenization keeps predictions close to original tokenization while using the same target-token list and held-out French contexts.

@@ -54,4 +54,6 @@ bash scripts/method.sh
 CHECKPOINT_ROOT=checkpoints/french \
 DATA_PATH=data/french_contexts.json \
 EXPERIMENT_NAME=french_hidden_state_fidelity_qwen3_1_7b \
+EVALUATE_CONTINUATION=1 \
+CONTINUATION_EXPERIMENT_NAME=french_continuation_qwen3_1_7b \
 bash scripts/evaluate.sh

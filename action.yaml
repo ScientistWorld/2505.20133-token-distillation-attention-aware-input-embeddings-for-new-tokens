@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
-test: true
+action: done
+gpus: 0
+test: false
 milestone: core_claim_plus
-notes: "Run a held-out French continuation-likelihood evaluation using existing artifacts to expand the behavior-preservation evidence beyond biomedical."
+notes: "Reproduced the core claim and additional biomedical/French behavior-preservation settings with validated reusable scoring and scripts."

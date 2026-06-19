@@ -2,7 +2,7 @@
   "experiments": {
     "biomedical_hidden_state_fidelity_qwen3_1_7b": {
       "description": "Scaled biomedical vocabulary-adaptation gym anchor using Qwen3-1.7B. The paper does not report hidden-state MSE for this small setting; these anchor values come from the completed reproduction job and let validate.py compare future submissions on the reusable scaled benchmark. Paper-reported biomedical macro-average accuracy is recorded separately in paper_biomedical_macro_average.",
-      "weight": 0.22,
+      "weight": 0.2,
       "primary_metric": "heldout_hidden_mse",
       "metrics": {
         "heldout_hidden_mse": {
@@ -149,7 +149,7 @@
     },
     "french_hidden_state_fidelity_qwen3_1_7b": {
       "description": "Scaled French vocabulary-adaptation gym anchor using Qwen3-1.7B. The paper does not report hidden-state MSE for this small setting; these anchor values come from the completed reproduction job and let validate.py compare future submissions on the reusable scaled benchmark. Paper-reported Qwen3-8B French compression accuracy is recorded separately in paper_french_compression_qwen3_8b.",
-      "weight": 0.1,
+      "weight": 0.09,
       "primary_metric": "heldout_hidden_mse",
       "metrics": {
         "heldout_hidden_mse": {
@@ -200,9 +200,87 @@
         }
       }
     },
+    "french_continuation_qwen3_1_7b": {
+      "description": "Scaled French continuation-likelihood gym anchor using Qwen3-1.7B. The paper does not report this exact metric; these anchor values come from job 937ef733-250 and test whether added French whole-word tokens preserve continuation behavior while reducing prompt length.",
+      "weight": 0.1,
+      "primary_metric": "mean_continuation_nll",
+      "metrics": {
+        "mean_continuation_nll": {
+          "higher_is_better": false,
+          "coefficient": -1.0
+        },
+        "mean_logprob_gap_vs_original": {
+          "higher_is_better": false,
+          "coefficient": -0.5
+        },
+        "mean_continuation_logprob_per_token": {
+          "higher_is_better": true,
+          "coefficient": 0.5
+        },
+        "example_count": {
+          "higher_is_better": true,
+          "coefficient": 0.0
+        },
+        "token_count_reduction_pct": {
+          "higher_is_better": true,
+          "coefficient": 0.25
+        },
+        "new_token_count": {
+          "higher_is_better": false,
+          "coefficient": -0.05
+        }
+      },
+      "results": {
+        "original_tokenization": {
+          "type": "baseline",
+          "mean_continuation_nll": 3.776143948237101,
+          "mean_logprob_gap_vs_original": 0.0,
+          "mean_continuation_logprob_per_token": -3.776143948237101,
+          "example_count": 24.0,
+          "token_count_reduction_pct": 0.0,
+          "new_token_count": 0.0
+        },
+        "token_distillation": {
+          "type": "proposed",
+          "mean_continuation_nll": 3.7832592961228926,
+          "mean_logprob_gap_vs_original": 0.17899325430199153,
+          "mean_continuation_logprob_per_token": -3.7832592961228926,
+          "example_count": 24.0,
+          "token_count_reduction_pct": 21.12676056338028,
+          "new_token_count": 12.0
+        },
+        "subtoken_mean": {
+          "type": "baseline",
+          "mean_continuation_nll": 4.573278062137557,
+          "mean_logprob_gap_vs_original": 1.0749845949871388,
+          "mean_continuation_logprob_per_token": -4.573278062137557,
+          "example_count": 24.0,
+          "token_count_reduction_pct": 21.12676056338028,
+          "new_token_count": 12.0
+        },
+        "random": {
+          "type": "baseline",
+          "mean_continuation_nll": 4.579793574878709,
+          "mean_logprob_gap_vs_original": 1.1378060241849026,
+          "mean_continuation_logprob_per_token": -4.579793574878709,
+          "example_count": 24.0,
+          "token_count_reduction_pct": 21.12676056338028,
+          "new_token_count": 12.0
+        },
+        "ntp_new_embeddings_only": {
+          "type": "baseline",
+          "mean_continuation_nll": 3.8082749951523516,
+          "mean_logprob_gap_vs_original": 0.648849674432441,
+          "mean_continuation_logprob_per_token": -3.8082749951523516,
+          "example_count": 24.0,
+          "token_count_reduction_pct": 21.12676056338028,
+          "new_token_count": 12.0
+        }
+      }
+    },
     "mmlu_medical_token_mc_qwen3_1_7b": {
       "description": "Scaled downstream biomedical multiple-choice evaluation using Qwen3-1.7B and the tracked MMLU-style medical subset. The paper-reference accuracy values use Table 1 biomedical macro-average percentages for corresponding initialization methods; log-probability, margin, question-count, and token-count metrics are measured only by the reproduction evaluator.",
-      "weight": 0.15,
+      "weight": 0.13,
       "primary_metric": "accuracy_pct",
       "metrics": {
         "accuracy_pct": {
@@ -259,7 +337,7 @@
     },
     "paper_biomedical_macro_average": {
       "description": "Paper Table 1: biomedical Open Medical-LLM macro-average accuracy across eight 3B-8B open-weight models after adding about 2600 biomedical whole-word tokens.",
-      "weight": 0.25,
+      "weight": 0.22,
       "primary_metric": "macro_accuracy_pct",
       "metrics": {
         "macro_accuracy_pct": {
@@ -301,7 +379,7 @@
     },
     "paper_french_compression_qwen3_8b": {
       "description": "Paper Table 4: Qwen3-8B FrenchBench accuracy after adding 5000 compression-oriented French tokens; constraint is reduced token count.",
-      "weight": 0.1,
+      "weight": 0.08,
       "primary_metric": "accuracy_pct",
       "metrics": {
         "accuracy_pct": {
