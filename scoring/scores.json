@@ -25,6 +25,12 @@
           "heldout_hidden_cosine": 0.961410865187645,
           "token_count_reduction_pct": 7.7134986225895315,
           "new_token_count": 12.0
+        },
+        "token_distillation_alpha_ntp": {
+          "heldout_hidden_mse": 0.18092871371967098,
+          "heldout_hidden_cosine": 0.9862013285358747,
+          "token_count_reduction_pct": 7.7134986225895315,
+          "new_token_count": 12.0
         }
       }
     },
@@ -94,6 +100,14 @@
           "accuracy_pct": 41.666666666666664,
           "mean_gold_logprob": -3.2268902340705004,
           "mean_gold_margin": -0.3958333680323752,
+          "question_count": 24.0,
+          "token_count_reduction_pct": 0.671623890621252,
+          "new_token_count": 12.0
+        },
+        "token_distillation_alpha_ntp": {
+          "accuracy_pct": 41.666666666666664,
+          "mean_gold_logprob": -3.155825908021143,
+          "mean_gold_margin": -0.08854166230776173,
           "question_count": 24.0,
           "token_count_reduction_pct": 0.671623890621252,
           "new_token_count": 12.0

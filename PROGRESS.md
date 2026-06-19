@@ -9,6 +9,7 @@
 - Completed scaled biomedical and French hidden-state-fidelity proxy runs: Token Distillation improves held-out hidden-state fidelity over all implemented baselines while keeping the same added-token count and token-count reduction.
 - Added a downstream MMLU medical multiple-choice subset and answer-letter likelihood evaluator to test a scaled task-level version of the paper's biomedical QA claim.
 - Completed the scaled MMLU medical downstream evaluation: Token Distillation preserves original-tokenization accuracy while using the added-token tokenizer, beats random embeddings on accuracy, and gives the best gold-answer margin among the evaluated added-token methods.
+- Completed the paper's autoscaled Token Distillation + NTP variant on the scaled biomedical setup and added it to the reusable scoring outputs.
 
 ## Results
 
@@ -18,10 +19,10 @@
 - Paper Table 1 reports biomedical macro-average accuracy: subtoken mean 60.8, NTP new embeddings only 63.0, Token Distillation 64.6.
 - Paper Table 4 reports Qwen3-8B French compression: subtoken mean 69.2 at 20% fewer tokens, NTP 79.1 at 20% fewer tokens, Token Distillation 81.5 at 20% fewer tokens.
 - Job `1b055b34-cd9` completed the downstream MMLU medical subset evaluation. Token Distillation matched original tokenization, subtoken mean, and NTP at 41.667% accuracy, exceeded random embeddings at 37.5%, and had the best mean gold-answer margin (-0.042 versus original -0.333, subtoken mean -0.490, random -0.536, and NTP -0.396). All added-token methods used 12 target tokens and reduced prompt token count by 0.672% on this long-question subset.
+- Job `6913382b-646` completed the autoscaled Token Distillation + NTP variant. It slightly improved held-out biomedical hidden-state fidelity over plain Token Distillation (MSE 0.1809 vs. 0.1813, cosine 0.98620 vs. 0.98618) while keeping the same 7.713% context token reduction. On the MMLU subset it matched the 41.667% accuracy of plain Token Distillation but had a weaker gold-answer margin (-0.089 vs. -0.042), so plain Token Distillation remains the strongest downstream reproduced method.
 
 ## Remaining
 
-- Inspect the paper's autoscaled Token Distillation + NTP variant on the same scaled biomedical benchmark. If it improves downstream accuracy or margin without harming hidden-state fidelity, promote it into the official scoring contract.
 - Full paper-scale downstream medical QA, FrenchBench accuracy, and LLM-judge definition generation remain unreproduced.
 
 ## Issues
@@ -38,6 +39,8 @@
 - Normal-queue submission action was also not consumed as of 2026-06-14 04:31 UTC: `action.yaml` still says `submit`, `logs/` contains only container/setup logs, and `scoring/scores.json` still lacks the MMLU downstream experiment. The reproduction remains at `method_runs` until the external job runner executes `scripts/run.sh` and produces task-level scores.
 - Continuation audit on 2026-06-14 found that `scripts/reproduce.sh` can produce `mmlu_medical_token_mc_qwen3_1_7b`, but that experiment was not yet represented in `reference.json`, `TARGETS.md`, or `EXPERIMENTS.md`. Added the downstream experiment to the scoring contract, cleaned scaffold comments from scoring docs, added the missing constraints checklist, and verified `python validate.py --reference-only`, `python validate.py --compare`, shell syntax, and Python bytecode compilation all pass.
 - Job `1b055b34-cd9` produced the missing downstream score artifact and passed validation. The MMLU subset is small and accuracy has ties, so this is a scaled `core_claim` result rather than a paper-scale reproduction. The next job tests the paper's autoscaled TD+NTP objective as an additional method-consistent improvement path.
+- Job `6913382b-646` ran that additional method-consistent autoscaled objective successfully. Its completed scores are now reflected in `scoring/scores.json`, and `scripts/reproduce.sh` can regenerate them.
+- A parallel audit flagged that the small MMLU subset has weak primary-metric separation and only 0.672% token-count reduction. The next submitted job adds a held-out biomedical continuation-likelihood evaluation that uses the same artifacts but puts the adapted token directly in the prompt, so behavior preservation and prompt compression are more sensitive.
 
 ## Deviations from Paper
 

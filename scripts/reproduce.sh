@@ -29,9 +29,16 @@ CHECKPOINT_ROOT=checkpoints/biomedical \
 DATA_PATH=data/biomedical_contexts.json \
 EXPERIMENT_NAME=biomedical_hidden_state_fidelity_qwen3_1_7b \
 bash scripts/method.sh
+METHOD=token_distillation_alpha_ntp \
+CHECKPOINT_ROOT=checkpoints/biomedical \
+OUT_DIR=checkpoints/biomedical/token_distillation_alpha_ntp \
+DATA_PATH=data/biomedical_contexts.json \
+EXPERIMENT_NAME=biomedical_hidden_state_fidelity_qwen3_1_7b \
+bash scripts/method.sh
 CHECKPOINT_ROOT=checkpoints/biomedical \
 DATA_PATH=data/biomedical_contexts.json \
 EXPERIMENT_NAME=biomedical_hidden_state_fidelity_qwen3_1_7b \
+EXTRA_ARTIFACTS="checkpoints/biomedical/token_distillation_alpha_ntp" \
 EVALUATE_MMLU=1 \
 bash scripts/evaluate.sh
 

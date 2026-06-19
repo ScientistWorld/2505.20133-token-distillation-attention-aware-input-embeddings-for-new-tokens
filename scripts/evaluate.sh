@@ -33,6 +33,7 @@ CHECKPOINT_ROOT="${CHECKPOINT_ROOT:-checkpoints}"
 EXPERIMENT_NAME="${EXPERIMENT_NAME:-biomedical_hidden_state_fidelity_qwen3_1_7b}"
 SCORES_PATH="${SCORES_PATH:-scoring/scores.json}"
 EVALUATE_MMLU="${EVALUATE_MMLU:-0}"
+EVALUATE_CONTINUATION="${EVALUATE_CONTINUATION:-0}"
 EXTRA_ARTIFACTS="${EXTRA_ARTIFACTS:-}"
 
 ARTIFACTS=(
@@ -59,5 +60,14 @@ if [ "$EVALUATE_MMLU" = "1" ]; then
     --questions data/mmlu_medical_token_questions.json \
     --artifacts "${ARTIFACTS[@]}" \
     --experiment mmlu_medical_token_mc_qwen3_1_7b \
+    --out "$SCORES_PATH"
+fi
+
+if [ "$EVALUATE_CONTINUATION" = "1" ]; then
+  python eval/evaluate_continuation.py \
+    --model "$MODEL_PATH" \
+    --data "$DATA_PATH" \
+    --artifacts "${ARTIFACTS[@]}" \
+    --experiment biomedical_continuation_qwen3_1_7b \
     --out "$SCORES_PATH"
 fi

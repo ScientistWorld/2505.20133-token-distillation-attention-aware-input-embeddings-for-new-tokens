@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: core_claim
-notes: "2026-06-14 05:10 UTC: Train and evaluate the paper's autoscaled Token Distillation + NTP variant on the biomedical scaled setup; write exploratory scores to tmp/alpha_ntp_scores.json while preserving the validated core_claim scores.json."
+notes: "Run a stronger held-out biomedical continuation-likelihood evaluation using existing artifacts to address the weak discriminative power of the small MMLU subset."

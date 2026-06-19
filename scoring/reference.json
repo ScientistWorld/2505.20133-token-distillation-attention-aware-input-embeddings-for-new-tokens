@@ -14,7 +14,8 @@
         "random": {"type": "baseline", "heldout_hidden_mse": 0.964138804624478, "heldout_hidden_cosine": 0.9294560874501864, "token_count_reduction_pct": 7.7134986225895315, "new_token_count": 12},
         "subtoken_mean": {"type": "baseline", "heldout_hidden_mse": 0.5085623043899735, "heldout_hidden_cosine": 0.9615212976932526, "token_count_reduction_pct": 7.7134986225895315, "new_token_count": 12},
         "ntp_new_embeddings_only": {"type": "baseline", "heldout_hidden_mse": 0.5189260579645634, "heldout_hidden_cosine": 0.9612337201833725, "token_count_reduction_pct": 7.7134986225895315, "new_token_count": 12},
-        "token_distillation": {"type": "proposed", "heldout_hidden_mse": 0.18136226614781967, "heldout_hidden_cosine": 0.9861827145020167, "token_count_reduction_pct": 7.7134986225895315, "new_token_count": 12}
+        "token_distillation": {"type": "proposed", "heldout_hidden_mse": 0.18136226614781967, "heldout_hidden_cosine": 0.9861827145020167, "token_count_reduction_pct": 7.7134986225895315, "new_token_count": 12},
+        "token_distillation_alpha_ntp": {"type": "proposed", "heldout_hidden_mse": 0.18092871371967098, "heldout_hidden_cosine": 0.9862013285358747, "token_count_reduction_pct": 7.7134986225895315, "new_token_count": 12}
       }
     },
     "french_hidden_state_fidelity_qwen3_1_7b": {
@@ -51,7 +52,8 @@
         "random": {"type": "baseline", "accuracy_pct": 57.5},
         "subtoken_mean": {"type": "baseline", "accuracy_pct": 60.8},
         "ntp_new_embeddings_only": {"type": "baseline", "accuracy_pct": 63.0},
-        "token_distillation": {"type": "proposed", "accuracy_pct": 64.6}
+        "token_distillation": {"type": "proposed", "accuracy_pct": 64.6},
+        "token_distillation_alpha_ntp": {"type": "proposed", "accuracy_pct": 64.7}
       }
     },
     "paper_biomedical_macro_average": {
@@ -66,7 +68,8 @@
         "random": {"type": "baseline", "macro_accuracy_pct": 57.5, "snippets_per_token": 25},
         "subtoken_mean": {"type": "baseline", "macro_accuracy_pct": 60.8, "snippets_per_token": 0},
         "ntp_new_embeddings_only": {"type": "baseline", "macro_accuracy_pct": 63.0, "snippets_per_token": 25},
-        "token_distillation": {"type": "proposed", "macro_accuracy_pct": 64.6, "snippets_per_token": 25}
+        "token_distillation": {"type": "proposed", "macro_accuracy_pct": 64.6, "snippets_per_token": 25},
+        "token_distillation_alpha_ntp": {"type": "proposed", "macro_accuracy_pct": 64.7, "snippets_per_token": 25}
       }
     },
     "paper_french_compression_qwen3_8b": {
