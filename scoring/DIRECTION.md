@@ -6,7 +6,7 @@ This benchmark concerns post-hoc vocabulary adaptation for pretrained causal lan
 
 ## Core Contribution Scope
 
-Future work should improve how new token embeddings are initialized or optimized for a frozen model. Valid directions include alternative distillation targets, layer choices, context selection, objective combinations, schedules, or regularization for the added embeddings.
+Future work should improve how new token embeddings are initialized or optimized for a frozen model. Valid directions include alternative behavior-preservation targets, context selection, objective combinations, schedules, or regularization for the added embeddings.
 
 ## Out of Bounds
 

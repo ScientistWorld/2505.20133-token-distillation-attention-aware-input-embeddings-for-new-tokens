@@ -2,6 +2,7 @@
   "experiments": {
     "biomedical_hidden_state_fidelity_qwen3_1_7b": {
       "description": "Scaled biomedical vocabulary-adaptation gym anchor using Qwen3-1.7B. The paper does not report hidden-state MSE for this small setting; these anchor values come from the completed reproduction job and let validate.py compare future submissions on the reusable scaled benchmark. Paper-reported biomedical macro-average accuracy is recorded separately in paper_biomedical_macro_average.",
+      "notes": "Reference values for this experiment are scaled gym anchors produced by the reproduction, not published paper table values.",
       "weight": 0.2,
       "primary_metric": "heldout_hidden_cosine",
       "metrics": {
@@ -66,6 +67,7 @@
     },
     "biomedical_continuation_qwen3_1_7b": {
       "description": "Scaled biomedical continuation-likelihood gym anchor using Qwen3-1.7B. The paper does not report this exact metric; these anchor values come from job 00de41df-508 and test whether added whole-word biomedical tokens preserve next-token behavior while reducing prompt length.",
+      "notes": "Reference values for this experiment are scaled gym anchors produced by the reproduction, not published paper table values.",
       "weight": 0.18,
       "primary_metric": "mean_continuation_nll",
       "metrics": {
@@ -159,6 +161,7 @@
     },
     "french_hidden_state_fidelity_qwen3_1_7b": {
       "description": "Scaled French vocabulary-adaptation gym anchor using Qwen3-1.7B. The paper does not report hidden-state MSE for this small setting; these anchor values come from the completed reproduction job and let validate.py compare future submissions on the reusable scaled benchmark. Paper-reported Qwen3-8B French compression accuracy is recorded separately in paper_french_compression_qwen3_8b.",
+      "notes": "Reference values for this experiment are scaled gym anchors produced by the reproduction, not published paper table values.",
       "weight": 0.09,
       "primary_metric": "heldout_hidden_cosine",
       "metrics": {
@@ -216,6 +219,7 @@
     },
     "french_continuation_qwen3_1_7b": {
       "description": "Scaled French continuation-likelihood gym anchor using Qwen3-1.7B. The paper does not report this exact metric; these anchor values come from job 937ef733-250 and test whether added French whole-word tokens preserve continuation behavior while reducing prompt length.",
+      "notes": "Reference values for this experiment are scaled gym anchors produced by the reproduction, not published paper table values.",
       "weight": 0.1,
       "primary_metric": "mean_continuation_nll",
       "metrics": {
@@ -300,6 +304,7 @@
     },
     "mmlu_medical_token_mc_qwen3_1_7b": {
       "description": "Scaled downstream biomedical multiple-choice evaluation using Qwen3-1.7B and the tracked MMLU-style medical subset. Accuracy, gold-answer likelihood, and token-count metrics are measured by the reproduction evaluator; the primary metric rewards prompt-token reduction only when accuracy is preserved relative to original tokenization on the same slice.",
+      "notes": "Paper Table 1 reports large-scale biomedical macro-average accuracy; this compact local subset is a scaled gym proxy with its own measured scores.",
       "weight": 0.13,
       "primary_metric": "accuracy_preserving_token_reduction_pct",
       "metrics": {

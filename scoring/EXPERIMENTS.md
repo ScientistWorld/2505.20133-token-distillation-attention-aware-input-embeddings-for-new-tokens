@@ -14,7 +14,7 @@ The experiment is scaled down from the paper's full Open Medical-LLM evaluation 
 
 ## biomedical_hidden_state_fidelity_qwen3_1_7b
 
-This experiment checks whether added biomedical tokens can shorten tokenized inputs while preserving the frozen model's behavior on held-out contexts. It compares the proposed initialization against simple baselines using the same token list and model.
+This experiment checks whether added biomedical tokens can shorten tokenized inputs while preserving the frozen model's behavior on held-out contexts. It compares submitted embedding artifacts against simple reference baselines using the same token list and model.
 
 The experiment is a proxy for the paper's downstream biomedical evaluations because it measures whether the model state after the new tokens remains close to the state induced by the original subtokenization.
 
