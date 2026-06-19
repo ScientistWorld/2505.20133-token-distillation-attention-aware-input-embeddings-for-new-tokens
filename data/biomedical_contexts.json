@@ -1,5 +1,5 @@
 {
-  "description": "Small biomedical vocabulary-adaptation benchmark for Token Distillation. Each target token has short training contexts and held-out contexts containing the same surface form.",
+  "description": "Small biomedical vocabulary-adaptation benchmark. Each target token has short training contexts and held-out contexts containing the same surface form.",
   "tokens": [
     {
       "token": " gangrene",

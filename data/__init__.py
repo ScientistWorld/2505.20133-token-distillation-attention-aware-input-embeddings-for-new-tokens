@@ -1,1 +1,1 @@
-"""Data package for the Token Distillation reproduction."""
+"""Data package for the compact vocabulary-adaptation benchmark."""

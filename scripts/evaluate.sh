@@ -2,8 +2,8 @@
 # Evaluation script — the standard way to evaluate work in this environment.
 #
 # This script must be SELF-CONTAINED using only code in eval/.
-# Do NOT import from method/ — evaluate.sh must work even when the
-# paper's method code is hidden from a scientist agent.
+# Do NOT import from method/ — evaluate.sh must work even when a
+# submitted solution uses completely different code.
 #
 # Design it so that anyone following the same output format can run
 # this script to evaluate their results.
@@ -37,15 +37,24 @@ EVALUATE_CONTINUATION="${EVALUATE_CONTINUATION:-0}"
 CONTINUATION_EXPERIMENT_NAME="${CONTINUATION_EXPERIMENT_NAME:-biomedical_continuation_qwen3_1_7b}"
 EXTRA_ARTIFACTS="${EXTRA_ARTIFACTS:-}"
 
-ARTIFACTS=(
-  "$CHECKPOINT_ROOT/token_distillation"
-  "$CHECKPOINT_ROOT/mean"
-  "$CHECKPOINT_ROOT/random"
-  "$CHECKPOINT_ROOT/ntp"
-)
+ARTIFACTS=()
+if [ -e "$CHECKPOINT_ROOT/new_embeddings.pt" ]; then
+  ARTIFACTS+=("$CHECKPOINT_ROOT")
+fi
+shopt -s nullglob
+for artifact_dir in "$CHECKPOINT_ROOT"/*; do
+  if [ -e "$artifact_dir/new_embeddings.pt" ]; then
+    ARTIFACTS+=("$artifact_dir")
+  fi
+done
+shopt -u nullglob
 if [ -n "$EXTRA_ARTIFACTS" ]; then
   read -r -a EXTRA_ARTIFACT_ARRAY <<< "$EXTRA_ARTIFACTS"
   ARTIFACTS+=("${EXTRA_ARTIFACT_ARRAY[@]}")
+fi
+if [ "${#ARTIFACTS[@]}" -eq 0 ]; then
+  echo "No artifact directories containing new_embeddings.pt found under $CHECKPOINT_ROOT" >&2
+  exit 1
 fi
 
 python eval/evaluate_embeddings.py \

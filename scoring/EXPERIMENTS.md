@@ -4,19 +4,19 @@
 
 This experiment tests whether adapted biomedical tokens preserve local continuation likelihood on held-out contexts where the target term appears in the prompt. It is a compact behavior-level check that the shorter tokenization still leaves the model in a similar predictive state.
 
-The experiment complements the multiple-choice subset because each example places a benchmark token directly before the scored continuation, making behavior preservation more sensitive to the added-token embeddings.
+The experiment complements the multiple-choice subset because each example places a benchmark token directly before the scored continuation, making behavior preservation more sensitive to the submitted compact-token representation.
 
 ## mmlu_medical_token_mc_qwen3_1_7b
 
-This experiment tests whether the adapted vocabulary preserves downstream medical multiple-choice answering on questions that contain the benchmark biomedical terms. It is a compact task-level check of the paper's central claim: new whole-word tokens should reduce tokenization cost without damaging the model's answer behavior.
+This experiment tests whether the adapted vocabulary preserves downstream medical multiple-choice answering on questions that contain the benchmark biomedical terms. It is a compact task-level check that new whole-word tokens should reduce tokenization cost without damaging the model's answer behavior.
 
-The experiment is scaled down from the paper's full Open Medical-LLM evaluation so it can run as part of this reusable gym.
+The experiment is scaled down from the full Open Medical-LLM evaluation so it can run as part of this reusable gym.
 
 ## biomedical_hidden_state_fidelity_qwen3_1_7b
 
-This experiment checks whether added biomedical tokens can shorten tokenized inputs while preserving the frozen model's behavior on held-out contexts. It compares submitted embedding artifacts against simple reference baselines using the same token list and model.
+This experiment checks whether added biomedical tokens can shorten tokenized inputs while preserving the frozen model's behavior on held-out contexts. It compares submitted artifacts against simple reference baselines using the same token list and model.
 
-The experiment is a proxy for the paper's downstream biomedical evaluations because it measures whether the model state after the new tokens remains close to the state induced by the original subtokenization.
+The experiment is a proxy for downstream biomedical evaluations because it measures whether compact-token prompts keep the model state close to the state induced by the original tokenizer.
 
 ## french_hidden_state_fidelity_qwen3_1_7b
 

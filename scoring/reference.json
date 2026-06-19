@@ -3,7 +3,7 @@
     "biomedical_hidden_state_fidelity_qwen3_1_7b": {
       "description": "Scaled biomedical vocabulary-adaptation gym anchor using Qwen3-1.7B. The paper does not report hidden-state MSE for this small setting; these anchor values come from the completed reproduction job and let validate.py compare future submissions on the reusable scaled benchmark. Paper-reported biomedical macro-average accuracy is recorded separately in paper_biomedical_macro_average.",
       "notes": "Reference values for this experiment are scaled gym anchors produced by the reproduction, not published paper table values.",
-      "weight": 0.2,
+      "weight": 0.15,
       "primary_metric": "heldout_hidden_cosine",
       "metrics": {
         "heldout_hidden_mse": {
@@ -68,7 +68,7 @@
     "biomedical_continuation_qwen3_1_7b": {
       "description": "Scaled biomedical continuation-likelihood gym anchor using Qwen3-1.7B. The paper does not report this exact metric; these anchor values come from job 00de41df-508 and test whether added whole-word biomedical tokens preserve next-token behavior while reducing prompt length.",
       "notes": "Reference values for this experiment are scaled gym anchors produced by the reproduction, not published paper table values.",
-      "weight": 0.18,
+      "weight": 0.23,
       "primary_metric": "mean_continuation_nll",
       "metrics": {
         "mean_continuation_nll": {

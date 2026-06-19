@@ -1,5 +1,5 @@
 {
-  "description": "Real MMLU medical multiple-choice questions containing the biomedical target terms used by the scaled Token Distillation benchmark. The subset was derived from the public MMLU CSV release and is committed so evaluation does not depend on shared/ paths.",
+  "description": "Real MMLU medical multiple-choice questions containing the biomedical target terms used by the scaled vocabulary-adaptation benchmark. The subset was derived from the public MMLU CSV release and is committed with the repository.",
   "license_note": "Source dataset: Measuring Massive Multitask Language Understanding (MMLU), Hendrycks et al. 2021 public CSV release.",
   "examples": [
     {

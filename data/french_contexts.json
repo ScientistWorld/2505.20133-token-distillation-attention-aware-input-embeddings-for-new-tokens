@@ -1,5 +1,5 @@
 {
-  "description": "Small French vocabulary-adaptation benchmark for Token Distillation. Each target token has short training contexts and held-out contexts containing the same lower-case surface form.",
+  "description": "Small French vocabulary-adaptation benchmark. Each target token has short training contexts and held-out contexts containing the same lower-case surface form.",
   "tokens": [
     {
       "token": " insuffisance",
