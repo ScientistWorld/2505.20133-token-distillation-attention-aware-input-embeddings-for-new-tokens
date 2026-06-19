@@ -1,4 +1,5 @@
 action: done
 gpus: 0
 test: false
-notes: "Deterministic train/test split with mild held-out input shifts; 26 train metric fields and 26 test metric fields across five runnable experiments; train/test scores differ without byte-identical collapse, with coarse MMLU accuracy supported by logprob/margin metrics."
+milestone: core_claim_plus
+notes: "Actual Token Distillation method already reaches core_claim_plus: biomedical and French continuation runs preserve original-tokenization behavior while reducing prompt tokens, MMLU subset preserves accuracy with better gold-answer margin, and train/test split scores are populated and validated."
