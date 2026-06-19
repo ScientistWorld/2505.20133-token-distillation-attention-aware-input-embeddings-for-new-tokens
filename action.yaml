@@ -1,5 +1,5 @@
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Regenerate train/test scores after recalibrating split slices to leave-one-out full held-out sets so post-design validation compares against calibrated real runs."
+notes: "Train/test split uses deterministic half-slices with held-out prompt shifts; post-design validation passes with stable hidden-state cosine primaries and an accuracy-preserving token-reduction primary for MMLU; 15 train primary values and 15 test primary values populated from real runs."

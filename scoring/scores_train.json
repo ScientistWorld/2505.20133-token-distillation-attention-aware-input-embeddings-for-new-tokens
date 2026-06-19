@@ -170,7 +170,8 @@
           "mean_gold_margin": -1.3437499950329463,
           "question_count": 12.0,
           "token_count_reduction_pct": 0.0,
-          "new_token_count": 0.0
+          "new_token_count": 0.0,
+          "accuracy_preserving_token_reduction_pct": 0.0
         },
         "subtoken_mean": {
           "accuracy_pct": 33.333333333333336,
@@ -178,7 +179,8 @@
           "mean_gold_margin": -1.6770833005430177,
           "question_count": 12.0,
           "token_count_reduction_pct": 0.746268656716418,
-          "new_token_count": 12.0
+          "new_token_count": 12.0,
+          "accuracy_preserving_token_reduction_pct": 0.746268656716418
         },
         "ntp_new_embeddings_only": {
           "accuracy_pct": 25.0,
@@ -186,7 +188,8 @@
           "mean_gold_margin": -1.781250078168038,
           "question_count": 12.0,
           "token_count_reduction_pct": 0.746268656716418,
-          "new_token_count": 12.0
+          "new_token_count": 12.0,
+          "accuracy_preserving_token_reduction_pct": 0.0
         },
         "random": {
           "accuracy_pct": 25.0,
@@ -194,7 +197,8 @@
           "mean_gold_margin": -1.4791666763776448,
           "question_count": 12.0,
           "token_count_reduction_pct": 0.746268656716418,
-          "new_token_count": 12.0
+          "new_token_count": 12.0,
+          "accuracy_preserving_token_reduction_pct": 0.0
         },
         "token_distillation": {
           "accuracy_pct": 33.333333333333336,
@@ -202,7 +206,8 @@
           "mean_gold_margin": -1.1458333350965404,
           "question_count": 12.0,
           "token_count_reduction_pct": 0.746268656716418,
-          "new_token_count": 12.0
+          "new_token_count": 12.0,
+          "accuracy_preserving_token_reduction_pct": 0.746268656716418
         },
         "token_distillation_alpha_ntp": {
           "accuracy_pct": 33.333333333333336,
@@ -210,7 +215,8 @@
           "mean_gold_margin": -1.1354166782354393,
           "question_count": 12.0,
           "token_count_reduction_pct": 0.746268656716418,
-          "new_token_count": 12.0
+          "new_token_count": 12.0,
+          "accuracy_preserving_token_reduction_pct": 0.746268656716418
         }
       },
       "slice": "train"

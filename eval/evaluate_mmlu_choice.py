@@ -171,6 +171,18 @@ def evaluate_artifact(model, base_model_path: str, base_tokenizer, examples: lis
     return metrics
 
 
+def add_accuracy_preserving_reduction(results: dict[str, dict[str, float]]) -> None:
+    original_accuracy = results.get("original_tokenization", {}).get("accuracy_pct")
+    if not isinstance(original_accuracy, (int, float)):
+        return
+    for metrics in results.values():
+        accuracy = metrics.get("accuracy_pct")
+        reduction = metrics.get("token_count_reduction_pct", 0.0)
+        if not isinstance(accuracy, (int, float)) or not isinstance(reduction, (int, float)):
+            continue
+        metrics["accuracy_preserving_token_reduction_pct"] = float(reduction) if accuracy >= original_accuracy else 0.0
+
+
 def load_examples(path: str | Path, max_questions: int) -> list[dict]:
     with Path(path).open("r", encoding="utf-8") as f:
         examples = json.load(f)["examples"]
@@ -212,6 +224,8 @@ def main() -> None:
         artifact = torch.load(path / "new_embeddings.pt", map_location="cpu")
         method_name = method_name_map.get(artifact["method"], artifact["method"])
         results[method_name] = evaluate_artifact(model, args.model, base_tokenizer, examples, path, device)
+
+    add_accuracy_preserving_reduction(results)
 
     out_path = Path(args.out)
     if out_path.exists():

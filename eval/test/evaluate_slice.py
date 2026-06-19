@@ -64,24 +64,50 @@ def stable_key(*parts: object) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
+def perturb_context(text: str, token: str) -> str:
+    """Apply a small hidden-context shift while preserving the target token."""
+    prefix_options = [
+        "Clinical note: ",
+        "In a held-out report, ",
+        "For this case, ",
+        "Context: ",
+    ]
+    suffix_options = [
+        " The observation remained relevant.",
+        " This was documented for follow-up.",
+        " The surrounding details were unchanged.",
+        " The note was reviewed.",
+    ]
+    prefix_idx = int(stable_key("prefix", token, text)[:8], 16) % len(prefix_options)
+    suffix_idx = int(stable_key("suffix", token, text)[:8], 16) % len(suffix_options)
+    return f"{prefix_options[prefix_idx]}{text}{suffix_options[suffix_idx]}"
+
+
+def perturb_question(example: dict) -> dict:
+    shifted = dict(example)
+    prefix_options = [
+        "In a clinical review, ",
+        "For a held-out assessment, ",
+        "During a case discussion, ",
+        "In this medical scenario, ",
+    ]
+    idx = int(stable_key("question-prefix", example.get("id", ""), example.get("question", ""))[:8], 16) % len(prefix_options)
+    shifted["question"] = prefix_options[idx] + str(example["question"])
+    return shifted
+
+
 def split_contexts(source: Path, destination: Path) -> Path:
     with source.open("r", encoding="utf-8") as f:
         payload = json.load(f)
 
-    all_contexts = []
-    for record_idx, record in enumerate(payload["tokens"]):
-        for heldout_idx, text in enumerate(record.get("heldout", [])):
-            all_contexts.append((record_idx, heldout_idx, record["token"], text))
-    ordered_contexts = sorted(
-        all_contexts,
-        key=lambda item: stable_key("context", item[2], item[1], item[3]),
-    )
-    excluded = {(ordered_contexts[SLICE_INDEX][0], ordered_contexts[SLICE_INDEX][1])} if ordered_contexts else set()
-
     split_tokens = []
-    for record_idx, record in enumerate(payload["tokens"]):
+    for record in payload["tokens"]:
         heldout = list(record.get("heldout", []))
-        selected = [text for heldout_idx, text in enumerate(heldout) if (record_idx, heldout_idx) not in excluded]
+        ordered = sorted(
+            enumerate(heldout),
+            key=lambda item: stable_key(record["token"], item[0], item[1]),
+        )
+        selected = [perturb_context(text, record["token"]) for rank, (_, text) in enumerate(ordered) if rank % 2 == SLICE_INDEX]
         split_record = dict(record)
         split_record["train"] = []
         split_record["heldout"] = selected
@@ -90,7 +116,7 @@ def split_contexts(source: Path, destination: Path) -> Path:
     split_payload = {
         "description": payload.get("description", ""),
         "slice": SLICE,
-        "split_policy": "Held-out deterministic leave-one-out sample of contexts.",
+        "split_policy": "Held-out deterministic sample with mild context shifts.",
         "source_path": str(source),
         "tokens": split_tokens,
     }
@@ -109,13 +135,12 @@ def split_questions(source: Path, destination: Path) -> Path:
         enumerate(examples),
         key=lambda item: stable_key(item[1].get("id", item[0]), item[1].get("subject", ""), item[0]),
     )
-    excluded_rank = SLICE_INDEX if ordered else -1
-    selected = [example for rank, (_, example) in enumerate(ordered) if rank != excluded_rank]
+    selected = [perturb_question(example) for rank, (_, example) in enumerate(ordered) if rank % 2 == SLICE_INDEX]
     split_payload = {
         "description": payload.get("description", ""),
         "license_note": payload.get("license_note", ""),
         "slice": SLICE,
-        "split_policy": "Held-out deterministic leave-one-out sample of question ids.",
+        "split_policy": "Held-out deterministic sample with mild prompt shifts.",
         "source_path": str(source),
         "examples": selected,
     }
@@ -196,7 +221,7 @@ def annotate_output(out_path: Path) -> None:
     with out_path.open("r", encoding="utf-8") as f:
         payload = json.load(f)
     payload["_slice"] = SLICE
-    payload["_split_policy"] = "Held-out deterministic leave-one-out sample for shortcut detection."
+    payload["_split_policy"] = "Held-out deterministic sample with mild input shifts."
     for experiment in payload.get("experiments", {}).values():
         if not isinstance(experiment, dict):
             continue

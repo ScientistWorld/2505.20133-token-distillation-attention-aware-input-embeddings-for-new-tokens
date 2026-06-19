@@ -170,7 +170,8 @@
           "mean_gold_margin": -1.7812500770281379,
           "question_count": 12.0,
           "token_count_reduction_pct": 0.0,
-          "new_token_count": 0.0
+          "new_token_count": 0.0,
+          "accuracy_preserving_token_reduction_pct": 0.0
         },
         "subtoken_mean": {
           "accuracy_pct": 25.0,
@@ -178,7 +179,8 @@
           "mean_gold_margin": -1.677083395770751,
           "question_count": 12.0,
           "token_count_reduction_pct": 0.6372325898953118,
-          "new_token_count": 12.0
+          "new_token_count": 12.0,
+          "accuracy_preserving_token_reduction_pct": 0.0
         },
         "ntp_new_embeddings_only": {
           "accuracy_pct": 25.0,
@@ -186,7 +188,8 @@
           "mean_gold_margin": -1.572916647264113,
           "question_count": 12.0,
           "token_count_reduction_pct": 0.6372325898953118,
-          "new_token_count": 12.0
+          "new_token_count": 12.0,
+          "accuracy_preserving_token_reduction_pct": 0.0
         },
         "random": {
           "accuracy_pct": 25.0,
@@ -194,7 +197,8 @@
           "mean_gold_margin": -1.6458333172680188,
           "question_count": 12.0,
           "token_count_reduction_pct": 0.6372325898953118,
-          "new_token_count": 12.0
+          "new_token_count": 12.0,
+          "accuracy_preserving_token_reduction_pct": 0.0
         },
         "token_distillation": {
           "accuracy_pct": 33.333333333333336,
@@ -202,7 +206,8 @@
           "mean_gold_margin": -1.5833333636789273,
           "question_count": 12.0,
           "token_count_reduction_pct": 0.6372325898953118,
-          "new_token_count": 12.0
+          "new_token_count": 12.0,
+          "accuracy_preserving_token_reduction_pct": 0.6372325898953118
         },
         "token_distillation_alpha_ntp": {
           "accuracy_pct": 33.333333333333336,
@@ -210,7 +215,8 @@
           "mean_gold_margin": -1.5104165864177048,
           "question_count": 12.0,
           "token_count_reduction_pct": 0.6372325898953118,
-          "new_token_count": 12.0
+          "new_token_count": 12.0,
+          "accuracy_preserving_token_reduction_pct": 0.6372325898953118
         }
       },
       "slice": "test"

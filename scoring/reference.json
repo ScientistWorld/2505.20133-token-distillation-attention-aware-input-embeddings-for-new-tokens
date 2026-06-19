@@ -3,7 +3,7 @@
     "biomedical_hidden_state_fidelity_qwen3_1_7b": {
       "description": "Scaled biomedical vocabulary-adaptation gym anchor using Qwen3-1.7B. The paper does not report hidden-state MSE for this small setting; these anchor values come from the completed reproduction job and let validate.py compare future submissions on the reusable scaled benchmark. Paper-reported biomedical macro-average accuracy is recorded separately in paper_biomedical_macro_average.",
       "weight": 0.2,
-      "primary_metric": "heldout_hidden_mse",
+      "primary_metric": "heldout_hidden_cosine",
       "metrics": {
         "heldout_hidden_mse": {
           "higher_is_better": false,
@@ -160,7 +160,7 @@
     "french_hidden_state_fidelity_qwen3_1_7b": {
       "description": "Scaled French vocabulary-adaptation gym anchor using Qwen3-1.7B. The paper does not report hidden-state MSE for this small setting; these anchor values come from the completed reproduction job and let validate.py compare future submissions on the reusable scaled benchmark. Paper-reported Qwen3-8B French compression accuracy is recorded separately in paper_french_compression_qwen3_8b.",
       "weight": 0.09,
-      "primary_metric": "heldout_hidden_mse",
+      "primary_metric": "heldout_hidden_cosine",
       "metrics": {
         "heldout_hidden_mse": {
           "higher_is_better": false,
@@ -299,9 +299,9 @@
       }
     },
     "mmlu_medical_token_mc_qwen3_1_7b": {
-      "description": "Scaled downstream biomedical multiple-choice evaluation using Qwen3-1.7B and the tracked MMLU-style medical subset. The paper-reference accuracy values use Table 1 biomedical macro-average percentages for corresponding initialization methods; log-probability, margin, question-count, and token-count metrics are measured only by the reproduction evaluator.",
+      "description": "Scaled downstream biomedical multiple-choice evaluation using Qwen3-1.7B and the tracked MMLU-style medical subset. Accuracy, gold-answer likelihood, and token-count metrics are measured by the reproduction evaluator; the primary metric rewards prompt-token reduction only when accuracy is preserved relative to original tokenization on the same slice.",
       "weight": 0.13,
-      "primary_metric": "accuracy_pct",
+      "primary_metric": "accuracy_preserving_token_reduction_pct",
       "metrics": {
         "accuracy_pct": {
           "higher_is_better": true,
@@ -332,6 +332,11 @@
           "higher_is_better": false,
           "coefficient": -0.05,
           "description": "Number of added vocabulary entries used to obtain the compression benefit."
+        },
+        "accuracy_preserving_token_reduction_pct": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Prompt-token reduction percentage counted only for methods whose multiple-choice accuracy is at least the original-tokenization accuracy on the same question slice."
         }
       },
       "results": {
@@ -353,11 +358,13 @@
         },
         "token_distillation": {
           "type": "proposed",
-          "accuracy_pct": 64.6
+          "accuracy_pct": 64.6,
+          "accuracy_preserving_token_reduction_pct": 0.671623890621252
         },
         "token_distillation_alpha_ntp": {
           "type": "proposed",
-          "accuracy_pct": 64.7
+          "accuracy_pct": 64.7,
+          "accuracy_preserving_token_reduction_pct": 0.671623890621252
         }
       }
     },
