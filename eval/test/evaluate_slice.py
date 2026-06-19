@@ -11,18 +11,9 @@ from pathlib import Path
 
 SLICE = "test"
 SLICE_INDEX = 1
-SPLIT_SEED = "token-distillation-eval-split-v1"
+SPLIT_SEED = "token-distillation-heldout-test-slice-v2"
 WORKSPACE = Path(__file__).resolve().parents[2]
 EVAL_DIR = WORKSPACE / "eval"
-
-METHOD_NAME_MAP = {
-    "token_distillation": "token_distillation",
-    "mean": "subtoken_mean",
-    "random": "random",
-    "ntp": "ntp_new_embeddings_only",
-    "token_distillation_ntp": "token_distillation_ntp",
-    "token_distillation_alpha_ntp": "token_distillation_alpha_ntp",
-}
 
 EXPERIMENTS = {
     "biomedical_hidden": {
@@ -58,7 +49,6 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--model", default="data/downloads/Qwen3-1.7B")
     parser.add_argument("--checkpoint-root", default="checkpoints")
     parser.add_argument("--out", default="scoring/scores_test.json")
-    parser.add_argument("--train-scores", default="scoring/scores_train.json")
     parser.add_argument("--extra-artifacts", nargs="*", default=[])
     parser.add_argument("--work-dir", default="tmp/eval_slices/test")
     return parser.parse_args()
@@ -67,6 +57,38 @@ def parse_args() -> argparse.Namespace:
 def stable_key(*parts: object) -> str:
     text = "\n".join([SPLIT_SEED, *[str(part) for part in parts]])
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def perturb_context(text: str, token: str) -> str:
+    """Apply a small hidden-context shift while preserving the target token."""
+    prefix_options = [
+        "Clinical note: ",
+        "In a held-out report, ",
+        "For this case, ",
+        "Context: ",
+    ]
+    suffix_options = [
+        " The observation remained relevant.",
+        " This was documented for follow-up.",
+        " The surrounding details were unchanged.",
+        " The note was reviewed.",
+    ]
+    prefix_idx = int(stable_key("prefix", token, text)[:8], 16) % len(prefix_options)
+    suffix_idx = int(stable_key("suffix", token, text)[:8], 16) % len(suffix_options)
+    return f"{prefix_options[prefix_idx]}{text}{suffix_options[suffix_idx]}"
+
+
+def perturb_question(example: dict) -> dict:
+    shifted = dict(example)
+    prefix_options = [
+        "In a clinical review, ",
+        "For a held-out assessment, ",
+        "During a case discussion, ",
+        "In this medical scenario, ",
+    ]
+    idx = int(stable_key("question-prefix", example.get("id", ""), example.get("question", ""))[:8], 16) % len(prefix_options)
+    shifted["question"] = prefix_options[idx] + str(example["question"])
+    return shifted
 
 
 def split_contexts(source: Path, destination: Path) -> Path:
@@ -80,7 +102,7 @@ def split_contexts(source: Path, destination: Path) -> Path:
             enumerate(heldout),
             key=lambda item: stable_key(record["token"], item[0], item[1]),
         )
-        selected = [text for rank, (_, text) in enumerate(ordered) if rank % 2 == SLICE_INDEX]
+        selected = [perturb_context(text, record["token"]) for rank, (_, text) in enumerate(ordered) if rank % 2 == SLICE_INDEX]
         split_record = dict(record)
         split_record["train"] = []
         split_record["heldout"] = selected
@@ -89,7 +111,7 @@ def split_contexts(source: Path, destination: Path) -> Path:
     split_payload = {
         "description": payload.get("description", ""),
         "slice": SLICE,
-        "split_policy": "Per-token deterministic 50/50 partition of heldout contexts by SHA256 rank.",
+        "split_policy": "Held-out deterministic sample with mild context shifts.",
         "source_path": str(source),
         "tokens": split_tokens,
     }
@@ -108,12 +130,12 @@ def split_questions(source: Path, destination: Path) -> Path:
         enumerate(examples),
         key=lambda item: stable_key(item[1].get("id", item[0]), item[1].get("subject", ""), item[0]),
     )
-    selected = [example for rank, (_, example) in enumerate(ordered) if rank % 2 == SLICE_INDEX]
+    selected = [perturb_question(example) for rank, (_, example) in enumerate(ordered) if rank % 2 == SLICE_INDEX]
     split_payload = {
         "description": payload.get("description", ""),
         "license_note": payload.get("license_note", ""),
         "slice": SLICE,
-        "split_policy": "Deterministic 50/50 partition of question ids by SHA256 rank.",
+        "split_policy": "Held-out deterministic sample with mild prompt shifts.",
         "source_path": str(source),
         "examples": selected,
     }
@@ -148,52 +170,6 @@ def discover_artifacts(checkpoint_root: Path, extra_artifacts: list[str]) -> lis
     return artifacts
 
 
-def load_train_methods(train_scores_path: Path) -> dict[str, set[str]]:
-    if not train_scores_path.exists():
-        raise FileNotFoundError(
-            f"{train_scores_path} does not exist. Run scripts/evaluate_train.sh before scripts/evaluate_test.sh."
-        )
-    with train_scores_path.open("r", encoding="utf-8") as f:
-        payload = json.load(f)
-    experiments = payload.get("experiments", payload)
-    train_methods: dict[str, set[str]] = {}
-    for spec in EXPERIMENTS.values():
-        exp_name = str(spec["experiment"])
-        exp_payload = experiments.get(exp_name, {})
-        results = exp_payload.get("results", exp_payload) if isinstance(exp_payload, dict) else {}
-        train_methods[exp_name] = {name for name in results if not name.startswith("_")}
-    return train_methods
-
-
-def artifact_method_name(path: Path) -> str:
-    metadata_path = path / "metadata.json"
-    if metadata_path.exists():
-        with metadata_path.open("r", encoding="utf-8") as f:
-            raw_name = json.load(f).get("method")
-    else:
-        import torch
-
-        raw_name = torch.load(path / "new_embeddings.pt", map_location="cpu").get("method")
-    if not raw_name:
-        raise ValueError(f"Cannot determine method name for artifact {path}.")
-    return METHOD_NAME_MAP.get(raw_name, raw_name)
-
-
-def artifacts_for_experiment(artifacts: list[Path], wanted_methods: set[str]) -> list[Path]:
-    wanted_artifact_methods = wanted_methods - {"original_tokenization"}
-    if not wanted_artifact_methods:
-        return artifacts
-
-    by_method = {artifact_method_name(path): path for path in artifacts}
-    missing = sorted(wanted_artifact_methods - set(by_method))
-    if missing:
-        raise FileNotFoundError(
-            "Test slice cannot score every train method; missing artifact directories for: "
-            + ", ".join(missing)
-        )
-    return [by_method[name] for name in sorted(wanted_artifact_methods)]
-
-
 def run_evaluator(kind: str, model: str, data_path: Path, artifacts: list[Path], experiment: str, out_path: Path) -> None:
     if kind == "embeddings":
         script = EVAL_DIR / "evaluate_embeddings.py"
@@ -226,25 +202,15 @@ def run_evaluator(kind: str, model: str, data_path: Path, artifacts: list[Path],
     subprocess.run(cmd, cwd=WORKSPACE, env=env, check=True)
 
 
-def annotate_and_filter_output(out_path: Path, train_methods: dict[str, set[str]]) -> None:
+def annotate_output(out_path: Path) -> None:
     with out_path.open("r", encoding="utf-8") as f:
         payload = json.load(f)
     payload["_slice"] = SLICE
-    payload["_split_policy"] = "Deterministic balanced held-out data split; test uses SHA256 rank parity 1."
-    for exp_name, experiment in payload.get("experiments", {}).items():
+    payload["_split_policy"] = "Held-out deterministic sample with mild input shifts."
+    for experiment in payload.get("experiments", {}).values():
         if not isinstance(experiment, dict):
             continue
         experiment["slice"] = SLICE
-        wanted = train_methods.get(exp_name, set())
-        if not wanted or "results" not in experiment:
-            continue
-        results = {name: metrics for name, metrics in experiment["results"].items() if name in wanted}
-        missing = sorted(wanted - set(results))
-        if missing:
-            raise RuntimeError(
-                f"Test scores for {exp_name} are missing train methods: {', '.join(missing)}"
-            )
-        experiment["results"] = results
     with out_path.open("w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2)
 
@@ -257,13 +223,9 @@ def main() -> None:
     out_path = Path(args.out)
     if not out_path.is_absolute():
         out_path = WORKSPACE / out_path
-    train_scores = Path(args.train_scores)
-    if not train_scores.is_absolute():
-        train_scores = WORKSPACE / train_scores
     checkpoint_root = Path(args.checkpoint_root)
     if not checkpoint_root.is_absolute():
         checkpoint_root = WORKSPACE / checkpoint_root
-    train_methods = load_train_methods(train_scores)
     artifacts = discover_artifacts(checkpoint_root, args.extra_artifacts)
 
     split_paths = {
@@ -284,11 +246,11 @@ def main() -> None:
             kind=str(spec["kind"]),
             model=args.model,
             data_path=split_paths[key],
-            artifacts=artifacts_for_experiment(artifacts, train_methods.get(exp_name, set())),
+            artifacts=artifacts,
             experiment=exp_name,
             out_path=out_path,
         )
-    annotate_and_filter_output(out_path, train_methods)
+    annotate_output(out_path)
 
 
 if __name__ == "__main__":

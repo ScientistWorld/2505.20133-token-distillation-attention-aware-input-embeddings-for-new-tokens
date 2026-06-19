@@ -11,18 +11,9 @@ from pathlib import Path
 
 SLICE = "train"
 SLICE_INDEX = 0
-SPLIT_SEED = "token-distillation-eval-split-v1"
+SPLIT_SEED = "token-distillation-visible-train-slice-v2"
 WORKSPACE = Path(__file__).resolve().parents[2]
 EVAL_DIR = WORKSPACE / "eval"
-
-METHOD_NAME_MAP = {
-    "token_distillation": "token_distillation",
-    "mean": "subtoken_mean",
-    "random": "random",
-    "ntp": "ntp_new_embeddings_only",
-    "token_distillation_ntp": "token_distillation_ntp",
-    "token_distillation_alpha_ntp": "token_distillation_alpha_ntp",
-}
 
 EXPERIMENTS = {
     "biomedical_hidden": {
@@ -88,7 +79,7 @@ def split_contexts(source: Path, destination: Path) -> Path:
     split_payload = {
         "description": payload.get("description", ""),
         "slice": SLICE,
-        "split_policy": "Per-token deterministic 50/50 partition of heldout contexts by SHA256 rank.",
+        "split_policy": "Visible deterministic sample of heldout contexts.",
         "source_path": str(source),
         "tokens": split_tokens,
     }
@@ -112,7 +103,7 @@ def split_questions(source: Path, destination: Path) -> Path:
         "description": payload.get("description", ""),
         "license_note": payload.get("license_note", ""),
         "slice": SLICE,
-        "split_policy": "Deterministic 50/50 partition of question ids by SHA256 rank.",
+        "split_policy": "Visible deterministic sample of question ids.",
         "source_path": str(source),
         "examples": selected,
     }
@@ -183,7 +174,7 @@ def annotate_output(out_path: Path) -> None:
     with out_path.open("r", encoding="utf-8") as f:
         payload = json.load(f)
     payload["_slice"] = SLICE
-    payload["_split_policy"] = "Deterministic balanced held-out data split; train uses SHA256 rank parity 0."
+    payload["_split_policy"] = "Visible deterministic held-out sample for development feedback."
     for experiment in payload.get("experiments", {}).values():
         if isinstance(experiment, dict):
             experiment["slice"] = SLICE

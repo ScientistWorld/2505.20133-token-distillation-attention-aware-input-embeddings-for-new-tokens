@@ -7,19 +7,23 @@
       "metrics": {
         "heldout_hidden_mse": {
           "higher_is_better": false,
-          "coefficient": -1.0
+          "coefficient": -1.0,
+          "description": "Mean squared error between hidden states induced by added-token prompts and the original tokenization on held-out biomedical contexts."
         },
         "heldout_hidden_cosine": {
           "higher_is_better": true,
-          "coefficient": 0.6
+          "coefficient": 0.6,
+          "description": "Average cosine similarity between hidden states induced by added-token prompts and the original tokenization."
         },
         "token_count_reduction_pct": {
           "higher_is_better": true,
-          "coefficient": 0.25
+          "coefficient": 0.25,
+          "description": "Percent reduction in prompt token count from using the added whole-word tokens."
         },
         "new_token_count": {
           "higher_is_better": false,
-          "coefficient": -0.05
+          "coefficient": -0.05,
+          "description": "Number of added vocabulary entries used to obtain the compression benefit."
         }
       },
       "results": {
@@ -67,27 +71,33 @@
       "metrics": {
         "mean_continuation_nll": {
           "higher_is_better": false,
-          "coefficient": -1.0
+          "coefficient": -1.0,
+          "description": "Average negative log likelihood of the held-out biomedical continuation after the target token appears in the prompt."
         },
         "mean_logprob_gap_vs_original": {
           "higher_is_better": false,
-          "coefficient": -0.5
+          "coefficient": -0.5,
+          "description": "Mean absolute per-example log-probability gap from the frozen model under original tokenization."
         },
         "mean_continuation_logprob_per_token": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Average continuation log probability per scored token."
         },
         "example_count": {
           "higher_is_better": true,
-          "coefficient": 0.0
+          "coefficient": 0.0,
+          "description": "Number of continuation examples scored; tracked to catch accidental slice shrinkage."
         },
         "token_count_reduction_pct": {
           "higher_is_better": true,
-          "coefficient": 0.25
+          "coefficient": 0.25,
+          "description": "Percent reduction in prompt token count from using the added whole-word tokens."
         },
         "new_token_count": {
           "higher_is_better": false,
-          "coefficient": -0.05
+          "coefficient": -0.05,
+          "description": "Number of added vocabulary entries used to obtain the compression benefit."
         }
       },
       "results": {
@@ -154,19 +164,23 @@
       "metrics": {
         "heldout_hidden_mse": {
           "higher_is_better": false,
-          "coefficient": -1.0
+          "coefficient": -1.0,
+          "description": "Mean squared error between hidden states induced by added-token prompts and the original tokenization on held-out French contexts."
         },
         "heldout_hidden_cosine": {
           "higher_is_better": true,
-          "coefficient": 0.6
+          "coefficient": 0.6,
+          "description": "Average cosine similarity between hidden states induced by added-token prompts and the original tokenization."
         },
         "token_count_reduction_pct": {
           "higher_is_better": true,
-          "coefficient": 0.25
+          "coefficient": 0.25,
+          "description": "Percent reduction in prompt token count from using the added whole-word tokens."
         },
         "new_token_count": {
           "higher_is_better": false,
-          "coefficient": -0.05
+          "coefficient": -0.05,
+          "description": "Number of added vocabulary entries used to obtain the compression benefit."
         }
       },
       "results": {
@@ -207,27 +221,33 @@
       "metrics": {
         "mean_continuation_nll": {
           "higher_is_better": false,
-          "coefficient": -1.0
+          "coefficient": -1.0,
+          "description": "Average negative log likelihood of the held-out French continuation after the target token appears in the prompt."
         },
         "mean_logprob_gap_vs_original": {
           "higher_is_better": false,
-          "coefficient": -0.5
+          "coefficient": -0.5,
+          "description": "Mean absolute per-example log-probability gap from the frozen model under original tokenization."
         },
         "mean_continuation_logprob_per_token": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Average continuation log probability per scored token."
         },
         "example_count": {
           "higher_is_better": true,
-          "coefficient": 0.0
+          "coefficient": 0.0,
+          "description": "Number of continuation examples scored; tracked to catch accidental slice shrinkage."
         },
         "token_count_reduction_pct": {
           "higher_is_better": true,
-          "coefficient": 0.25
+          "coefficient": 0.25,
+          "description": "Percent reduction in prompt token count from using the added whole-word tokens."
         },
         "new_token_count": {
           "higher_is_better": false,
-          "coefficient": -0.05
+          "coefficient": -0.05,
+          "description": "Number of added vocabulary entries used to obtain the compression benefit."
         }
       },
       "results": {
@@ -285,27 +305,33 @@
       "metrics": {
         "accuracy_pct": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Multiple-choice accuracy on the compact medical question set containing target biomedical terms."
         },
         "mean_gold_logprob": {
           "higher_is_better": true,
-          "coefficient": 0.1
+          "coefficient": 0.1,
+          "description": "Mean log probability assigned to the gold answer option."
         },
         "mean_gold_margin": {
           "higher_is_better": true,
-          "coefficient": 0.2
+          "coefficient": 0.2,
+          "description": "Average log-probability margin between the gold answer and the strongest incorrect option."
         },
         "question_count": {
           "higher_is_better": true,
-          "coefficient": 0.0
+          "coefficient": 0.0,
+          "description": "Number of multiple-choice questions scored; tracked to catch accidental slice shrinkage."
         },
         "token_count_reduction_pct": {
           "higher_is_better": true,
-          "coefficient": 0.25
+          "coefficient": 0.25,
+          "description": "Percent reduction in prompt token count from using the added whole-word tokens."
         },
         "new_token_count": {
           "higher_is_better": false,
-          "coefficient": -0.05
+          "coefficient": -0.05,
+          "description": "Number of added vocabulary entries used to obtain the compression benefit."
         }
       },
       "results": {
@@ -342,11 +368,13 @@
       "metrics": {
         "macro_accuracy_pct": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Biomedical benchmark macro-average accuracy reported for the corresponding method family."
         },
         "snippets_per_token": {
           "higher_is_better": false,
-          "coefficient": -0.1
+          "coefficient": -0.1,
+          "description": "Number of training snippets used per added token, penalized as a data-use constraint."
         }
       },
       "results": {
@@ -384,15 +412,18 @@
       "metrics": {
         "accuracy_pct": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "FrenchBench accuracy reported for the corresponding method family."
         },
         "token_count_reduction_pct": {
           "higher_is_better": true,
-          "coefficient": 0.4
+          "coefficient": 0.4,
+          "description": "Percent reduction in token count from adding compression-oriented French tokens."
         },
         "snippets_per_token": {
           "higher_is_better": false,
-          "coefficient": -0.1
+          "coefficient": -0.1,
+          "description": "Number of training snippets used per added token, penalized as a data-use constraint."
         }
       },
       "results": {
