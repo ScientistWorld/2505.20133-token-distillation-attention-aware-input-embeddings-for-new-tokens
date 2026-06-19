@@ -43,7 +43,7 @@ The paper's main biomedical experiments used 3B-8B models, about 2,600 new token
 
 # Evaluation
 
-The reusable evaluator is `scripts/evaluate.sh`. It calls only code in `eval/` and reads embedding artifacts from `checkpoints/`; it does not import or rerun the paper method.
+The reusable evaluator is `scripts/evaluate.sh`. It calls only code in `eval/` and reads submitted artifacts from `checkpoints/`; it does not import or rerun any solution code.
 
 The scaled benchmark includes five reproduced experiments:
 
@@ -53,13 +53,13 @@ The scaled benchmark includes five reproduced experiments:
 - `french_continuation_qwen3_1_7b`
 - `mmlu_medical_token_mc_qwen3_1_7b`
 
-These experiments use Qwen3-1.7B, a smaller member of the Qwen3 family used in the paper's French compression study. Held-out contexts live in `data/biomedical_contexts.json`, `data/french_contexts.json`, and `data/mmlu_medical_token_questions.json`.
+These experiments use Qwen3-1.7B as a fixed base model. Held-out contexts live in `data/biomedical_contexts.json`, `data/french_contexts.json`, and `data/mmlu_medical_token_questions.json`.
 
-The hidden-state experiments score mean squared error and cosine similarity between the original subtokenized sequence and the new-token sequence at aligned post-token positions. The continuation experiments score held-out continuation likelihood after target terms appear in the prompt. The downstream multiple-choice experiment scores answer accuracy and answer likelihood on a compact medical question set.
+The model-state fidelity experiments score whether compact tokenized inputs keep the frozen model's internal activations close to the original tokenizer's activations on held-out contexts. The continuation experiments score held-out continuation likelihood after target terms appear in the prompt. The downstream multiple-choice experiment scores answer accuracy and answer likelihood on a compact medical question set.
 
 Constraint metrics include token-count reduction percentage, the number of added tokens, and behavior gaps from original tokenization. These capture the efficiency motivation and prevent improvements that simply fall back to the original tokenizer or add more vocabulary entries.
 
-The paper's large-scale reference protocol used 5-shot `lm-evaluation-harness` evaluation on Open Medical-LLM tasks and FrenchBench. Those reported paper numbers are recorded in `scoring/reference.json`; this environment uses smaller tracked data slices so the vocabulary-adaptation behavior can be evaluated within the available GPU budget.
+The original large-scale reference protocol used 5-shot `lm-evaluation-harness` evaluation on Open Medical-LLM tasks and FrenchBench. Those published numbers are recorded in `scoring/reference.json`; this environment uses smaller tracked data slices so vocabulary-adaptation behavior can be evaluated within the available GPU budget.
 
 ---
 
@@ -491,6 +491,55 @@ The paper's large-scale reference protocol used 5-shot `lm-evaluation-harness` e
 ### Iteration 8: gpt-5.5 (verifier)
 - **Milestone**: `core_claim_plus` | **Status**: done
 - **Working time**: 5m | **GPU**: 0.0h
+- **Jobs**: 10 total (7 completed, 3 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-14 03:30] - method_runs
+- Implemented Token Distillation for added-token input embeddings: frozen causal LM, new tokenizer entries, trainable replacement rows, and hidden-state MSE against the original subtokenized teacher sequence.
+- Added subtoken-mean, random, and next-token-prediction baselines that write the same embedding artifact format.
+
+### [2026-06-14 03:45] - method_runs
+- Completed scaled biomedical and French hidden-state-fidelity proxy benchmarks with Qwen3-1.7B.
+- Token Distillation improved the direct distillation objective over random, subtoken-mean, and NTP baselines while preserving the same token-count reduction and added-token count.
+
+### [2026-06-14 04:17] - method_runs
+- Audited the existing workspace state, verified `python validate.py` and `python validate.py --compare` pass, and confirmed `eval/` does not import from `method/`.
+- A parallel review found that hidden-state fidelity alone is not enough to claim the paper's downstream core claim.
+
+### [2026-06-14 04:35] - method_runs
+- Added a real MMLU medical multiple-choice subset containing the benchmark biomedical target terms.
+- Added an evaluator for answer-letter likelihood using the learned embeddings in the prompt, so the next job can test a scaled downstream version of the paper's biomedical QA claim.
+
+### [2026-06-14 04:31] - method_runs
+- Fixed the downstream evaluator to score only answer continuations and prepared a targeted evaluation-only GPU job using existing biomedical checkpoints.
+- Repeated `action: submit` states have not been consumed by the external runner; no downstream MMLU score artifact or job log exists yet, so `core_claim` is not claimed.
+
+### [2026-06-14 04:50] - method_runs
+- Audited continuation state and confirmed the implementation is a real Token Distillation reproduction, while the existing scores remain proxy-only.
+- Added the pending MMLU downstream experiment to the scoring contract so the targeted GPU evaluation can write validated task-level scores.
+
+### [2026-06-14 05:00] - core_claim
+- Job `1b055b34-cd9` produced task-level MMLU medical scores in addition to hidden-state fidelity scores.
+- Token Distillation preserved original-tokenization accuracy with a positive token-count reduction, beat random embeddings on accuracy, and had the best gold-answer margin among evaluated added-token methods.
+- This is a scaled core-claim result; full paper-scale medical QA, FrenchBench, and definition-generation evaluations remain open.
+
+### [2026-06-19 20:04] - core_claim_plus
+- Job `00de41df-508` added a held-out biomedical continuation-likelihood evaluation with the adapted term directly in the prompt.
+- Plain Token Distillation nearly preserved original-tokenization NLL while reducing prompt tokens by 13.659%, and the autoscaled TD+NTP variant slightly improved mean NLL.
+- Subtoken-mean, random, and NTP baselines were substantially worse on the same continuations, making the scaled core claim more discriminative than the compact MMLU subset alone.
+
+### [2026-06-19 20:46] - core_claim_plus
+- Job `937ef733-250` added a held-out French continuation-likelihood evaluation as a non-English behavior-preservation setting.
+- Token Distillation nearly preserved original-tokenization NLL while reducing prompt tokens by 21.127%.
+- Subtoken-mean, random, and NTP baselines had larger continuation-likelihood degradation under the same added-token constraint.
+
+</details>
+
+### Iteration 9: gpt-5.5 (verifier)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 8m | **GPU**: 0.0h
 - **Jobs**: 10 total (7 completed, 3 failed)
 
 <details>
