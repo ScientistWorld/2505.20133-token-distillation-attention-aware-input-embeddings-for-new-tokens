@@ -12,7 +12,9 @@ CHECKPOINT_ROOT="${CHECKPOINT_ROOT:-checkpoints}"
 SCORES_PATH="${SCORES_PATH:-scoring/scores_test.json}"
 EXTRA_ARTIFACTS="${EXTRA_ARTIFACTS:-}"
 
-_RUN_NAME="${1:-}"
+if [ "$#" -ge 1 ] && [ -n "${1:-}" ]; then
+  CHECKPOINT_ROOT="$1"
+fi
 if [ "$#" -ge 2 ]; then
   EXTRA_ARTIFACTS="${EXTRA_ARTIFACTS:+$EXTRA_ARTIFACTS }$2"
 fi

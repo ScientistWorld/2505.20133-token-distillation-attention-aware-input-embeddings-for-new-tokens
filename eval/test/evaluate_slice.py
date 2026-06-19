@@ -20,26 +20,31 @@ EXPERIMENTS = {
         "kind": "embeddings",
         "experiment": "biomedical_hidden_state_fidelity_qwen3_1_7b",
         "source": "data/biomedical_contexts.json",
+        "artifact_group": "biomedical",
     },
     "biomedical_continuation": {
         "kind": "continuation",
         "experiment": "biomedical_continuation_qwen3_1_7b",
         "source": "data/biomedical_contexts.json",
+        "artifact_group": "biomedical",
     },
     "french_hidden": {
         "kind": "embeddings",
         "experiment": "french_hidden_state_fidelity_qwen3_1_7b",
         "source": "data/french_contexts.json",
+        "artifact_group": "french",
     },
     "french_continuation": {
         "kind": "continuation",
         "experiment": "french_continuation_qwen3_1_7b",
         "source": "data/french_contexts.json",
+        "artifact_group": "french",
     },
     "mmlu_medical": {
         "kind": "mmlu",
         "experiment": "mmlu_medical_token_mc_qwen3_1_7b",
         "source": "data/mmlu_medical_token_questions.json",
+        "artifact_group": "biomedical",
     },
 }
 
@@ -170,6 +175,16 @@ def discover_artifacts(checkpoint_root: Path, extra_artifacts: list[str]) -> lis
     return artifacts
 
 
+def artifacts_for_experiment(checkpoint_root: Path, group: str, extra_artifacts: list[str]) -> list[Path]:
+    grouped_root = checkpoint_root / group
+    if grouped_root.exists():
+        try:
+            return discover_artifacts(grouped_root, extra_artifacts)
+        except FileNotFoundError:
+            pass
+    return discover_artifacts(checkpoint_root, extra_artifacts)
+
+
 def run_evaluator(kind: str, model: str, data_path: Path, artifacts: list[Path], experiment: str, out_path: Path) -> None:
     if kind == "embeddings":
         script = EVAL_DIR / "evaluate_embeddings.py"
@@ -226,7 +241,6 @@ def main() -> None:
     checkpoint_root = Path(args.checkpoint_root)
     if not checkpoint_root.is_absolute():
         checkpoint_root = WORKSPACE / checkpoint_root
-    artifacts = discover_artifacts(checkpoint_root, args.extra_artifacts)
 
     split_paths = {
         "biomedical_hidden": split_contexts(WORKSPACE / str(EXPERIMENTS["biomedical_hidden"]["source"]), work_dir / "biomedical_contexts.json"),
@@ -242,6 +256,7 @@ def main() -> None:
 
     for key, spec in EXPERIMENTS.items():
         exp_name = str(spec["experiment"])
+        artifacts = artifacts_for_experiment(checkpoint_root, str(spec["artifact_group"]), args.extra_artifacts)
         run_evaluator(
             kind=str(spec["kind"]),
             model=args.model,
