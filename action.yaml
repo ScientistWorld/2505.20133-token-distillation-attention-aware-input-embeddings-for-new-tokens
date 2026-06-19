@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Train/test split uses deterministic half-slices with held-out prompt shifts; post-design validation passes with stable hidden-state cosine primaries and an accuracy-preserving token-reduction primary for MMLU; 15 train primary values and 15 test primary values populated from real runs."
+notes: "Packaging audit passed: download.sh fetches Qwen3-1.7B from public Hugging Face into data/downloads, paths line up, and validation passes."
