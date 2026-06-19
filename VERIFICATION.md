@@ -27,3 +27,10 @@ The workspace is ready to serve as a research gym. Improve-mode agents can reuse
 - Ready for gym use: yes
 - Confidence: high
 - Key limitation: scaled local benchmark rather than full paper-scale evaluation
+
+## Final Turn Audit
+
+- Re-ran `python validate.py --compare` and `python validate.py --post-design`; both passed.
+- Rechecked shell syntax with `bash -n scripts/*.sh environment/setup.sh`; no syntax errors.
+- Rechecked eval/data separation with `rg`; no `eval/` or `data/` imports from `method/`.
+- Confirmed `data/downloads/Qwen3-1.7B` is a local symlink to the shared cache and `scripts/download.sh` includes the paired real Hugging Face fetch for fresh clones.

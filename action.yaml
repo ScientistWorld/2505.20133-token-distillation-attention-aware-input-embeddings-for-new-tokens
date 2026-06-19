@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Final verification passed: core_claim_plus is justified, docs/reference notes were tightened, validation passes, and the gym is ready for use."
+notes: "Final audit passed: Token Distillation implementation and method-independent evaluations are validated, scores/train/test artifacts pass post-design checks, and the compact gym remains at core_claim_plus."
