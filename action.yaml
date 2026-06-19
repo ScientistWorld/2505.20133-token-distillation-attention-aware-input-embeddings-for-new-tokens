@@ -1,4 +1,4 @@
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
-notes: "Run train/test split evaluators against final checkpoints after fixing domain-specific artifact discovery."
+notes: "Deterministic train/test split with mild held-out input shifts; 26 train metric fields and 26 test metric fields across five runnable experiments; train/test scores differ without byte-identical collapse, with coarse MMLU accuracy supported by logprob/margin metrics."
