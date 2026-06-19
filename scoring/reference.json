@@ -2,20 +2,149 @@
   "experiments": {
     "biomedical_hidden_state_fidelity_qwen3_1_7b": {
       "description": "Scaled biomedical vocabulary-adaptation gym anchor using Qwen3-1.7B. The paper does not report hidden-state MSE for this small setting; these anchor values come from the completed reproduction job and let validate.py compare future submissions on the reusable scaled benchmark. Paper-reported biomedical macro-average accuracy is recorded separately in paper_biomedical_macro_average.",
-      "weight": 0.25,
+      "weight": 0.22,
       "primary_metric": "heldout_hidden_mse",
       "metrics": {
-        "heldout_hidden_mse": {"higher_is_better": false, "coefficient": -1.0},
-        "heldout_hidden_cosine": {"higher_is_better": true, "coefficient": 0.6},
-        "token_count_reduction_pct": {"higher_is_better": true, "coefficient": 0.25},
-        "new_token_count": {"higher_is_better": false, "coefficient": -0.05}
+        "heldout_hidden_mse": {
+          "higher_is_better": false,
+          "coefficient": -1.0
+        },
+        "heldout_hidden_cosine": {
+          "higher_is_better": true,
+          "coefficient": 0.6
+        },
+        "token_count_reduction_pct": {
+          "higher_is_better": true,
+          "coefficient": 0.25
+        },
+        "new_token_count": {
+          "higher_is_better": false,
+          "coefficient": -0.05
+        }
       },
       "results": {
-        "random": {"type": "baseline", "heldout_hidden_mse": 0.964138804624478, "heldout_hidden_cosine": 0.9294560874501864, "token_count_reduction_pct": 7.7134986225895315, "new_token_count": 12},
-        "subtoken_mean": {"type": "baseline", "heldout_hidden_mse": 0.5085623043899735, "heldout_hidden_cosine": 0.9615212976932526, "token_count_reduction_pct": 7.7134986225895315, "new_token_count": 12},
-        "ntp_new_embeddings_only": {"type": "baseline", "heldout_hidden_mse": 0.5189260579645634, "heldout_hidden_cosine": 0.9612337201833725, "token_count_reduction_pct": 7.7134986225895315, "new_token_count": 12},
-        "token_distillation": {"type": "proposed", "heldout_hidden_mse": 0.18136226614781967, "heldout_hidden_cosine": 0.9861827145020167, "token_count_reduction_pct": 7.7134986225895315, "new_token_count": 12},
-        "token_distillation_alpha_ntp": {"type": "proposed", "heldout_hidden_mse": 0.18092871371967098, "heldout_hidden_cosine": 0.9862013285358747, "token_count_reduction_pct": 7.7134986225895315, "new_token_count": 12}
+        "random": {
+          "type": "baseline",
+          "heldout_hidden_mse": 0.964138804624478,
+          "heldout_hidden_cosine": 0.9294560874501864,
+          "token_count_reduction_pct": 7.7134986225895315,
+          "new_token_count": 12
+        },
+        "subtoken_mean": {
+          "type": "baseline",
+          "heldout_hidden_mse": 0.5085623043899735,
+          "heldout_hidden_cosine": 0.9615212976932526,
+          "token_count_reduction_pct": 7.7134986225895315,
+          "new_token_count": 12
+        },
+        "ntp_new_embeddings_only": {
+          "type": "baseline",
+          "heldout_hidden_mse": 0.5189260579645634,
+          "heldout_hidden_cosine": 0.9612337201833725,
+          "token_count_reduction_pct": 7.7134986225895315,
+          "new_token_count": 12
+        },
+        "token_distillation": {
+          "type": "proposed",
+          "heldout_hidden_mse": 0.18136226614781967,
+          "heldout_hidden_cosine": 0.9861827145020167,
+          "token_count_reduction_pct": 7.7134986225895315,
+          "new_token_count": 12
+        },
+        "token_distillation_alpha_ntp": {
+          "type": "proposed",
+          "heldout_hidden_mse": 0.18092871371967098,
+          "heldout_hidden_cosine": 0.9862013285358747,
+          "token_count_reduction_pct": 7.7134986225895315,
+          "new_token_count": 12
+        }
+      }
+    },
+    "biomedical_continuation_qwen3_1_7b": {
+      "description": "Scaled biomedical continuation-likelihood gym anchor using Qwen3-1.7B. The paper does not report this exact metric; these anchor values come from job 00de41df-508 and test whether added whole-word biomedical tokens preserve next-token behavior while reducing prompt length.",
+      "weight": 0.18,
+      "primary_metric": "mean_continuation_nll",
+      "metrics": {
+        "mean_continuation_nll": {
+          "higher_is_better": false,
+          "coefficient": -1.0
+        },
+        "mean_logprob_gap_vs_original": {
+          "higher_is_better": false,
+          "coefficient": -0.5
+        },
+        "mean_continuation_logprob_per_token": {
+          "higher_is_better": true,
+          "coefficient": 0.5
+        },
+        "example_count": {
+          "higher_is_better": true,
+          "coefficient": 0.0
+        },
+        "token_count_reduction_pct": {
+          "higher_is_better": true,
+          "coefficient": 0.25
+        },
+        "new_token_count": {
+          "higher_is_better": false,
+          "coefficient": -0.05
+        }
+      },
+      "results": {
+        "original_tokenization": {
+          "type": "baseline",
+          "mean_continuation_nll": 3.1385937385921236,
+          "mean_logprob_gap_vs_original": 0.0,
+          "mean_continuation_logprob_per_token": -3.1385937385921236,
+          "example_count": 24.0,
+          "token_count_reduction_pct": 0.0,
+          "new_token_count": 0.0
+        },
+        "token_distillation": {
+          "type": "proposed",
+          "mean_continuation_nll": 3.14668485258199,
+          "mean_logprob_gap_vs_original": 0.1937532757586484,
+          "mean_continuation_logprob_per_token": -3.14668485258199,
+          "example_count": 24.0,
+          "token_count_reduction_pct": 13.658536585365853,
+          "new_token_count": 12.0
+        },
+        "subtoken_mean": {
+          "type": "baseline",
+          "mean_continuation_nll": 4.594381486313252,
+          "mean_logprob_gap_vs_original": 2.21969398500348,
+          "mean_continuation_logprob_per_token": -4.594381486313252,
+          "example_count": 24.0,
+          "token_count_reduction_pct": 13.658536585365853,
+          "new_token_count": 12.0
+        },
+        "random": {
+          "type": "baseline",
+          "mean_continuation_nll": 4.4506948009321965,
+          "mean_logprob_gap_vs_original": 1.5119642508392948,
+          "mean_continuation_logprob_per_token": -4.4506948009321965,
+          "example_count": 24.0,
+          "token_count_reduction_pct": 13.658536585365853,
+          "new_token_count": 12.0
+        },
+        "ntp_new_embeddings_only": {
+          "type": "baseline",
+          "mean_continuation_nll": 3.5017261622072775,
+          "mean_logprob_gap_vs_original": 0.6139004310241734,
+          "mean_continuation_logprob_per_token": -3.5017261622072775,
+          "example_count": 24.0,
+          "token_count_reduction_pct": 13.658536585365853,
+          "new_token_count": 12.0
+        },
+        "token_distillation_alpha_ntp": {
+          "type": "proposed",
+          "mean_continuation_nll": 3.1106504745121244,
+          "mean_logprob_gap_vs_original": 0.21718036555293818,
+          "mean_continuation_logprob_per_token": -3.1106504745121244,
+          "example_count": 24.0,
+          "token_count_reduction_pct": 13.658536585365853,
+          "new_token_count": 12.0
+        }
       }
     },
     "french_hidden_state_fidelity_qwen3_1_7b": {
@@ -23,69 +152,196 @@
       "weight": 0.1,
       "primary_metric": "heldout_hidden_mse",
       "metrics": {
-        "heldout_hidden_mse": {"higher_is_better": false, "coefficient": -1.0},
-        "heldout_hidden_cosine": {"higher_is_better": true, "coefficient": 0.6},
-        "token_count_reduction_pct": {"higher_is_better": true, "coefficient": 0.25},
-        "new_token_count": {"higher_is_better": false, "coefficient": -0.05}
+        "heldout_hidden_mse": {
+          "higher_is_better": false,
+          "coefficient": -1.0
+        },
+        "heldout_hidden_cosine": {
+          "higher_is_better": true,
+          "coefficient": 0.6
+        },
+        "token_count_reduction_pct": {
+          "higher_is_better": true,
+          "coefficient": 0.25
+        },
+        "new_token_count": {
+          "higher_is_better": false,
+          "coefficient": -0.05
+        }
       },
       "results": {
-        "random": {"type": "baseline", "heldout_hidden_mse": 0.9147681351751089, "heldout_hidden_cosine": 0.9137600163618723, "token_count_reduction_pct": 8.571428571428571, "new_token_count": 12},
-        "subtoken_mean": {"type": "baseline", "heldout_hidden_mse": 0.7728502719352642, "heldout_hidden_cosine": 0.9264551301797231, "token_count_reduction_pct": 8.571428571428571, "new_token_count": 12},
-        "ntp_new_embeddings_only": {"type": "baseline", "heldout_hidden_mse": 0.8690026377638181, "heldout_hidden_cosine": 0.9188351407647133, "token_count_reduction_pct": 8.571428571428571, "new_token_count": 12},
-        "token_distillation": {"type": "proposed", "heldout_hidden_mse": 0.22600156255066395, "heldout_hidden_cosine": 0.9799088835716248, "token_count_reduction_pct": 8.571428571428571, "new_token_count": 12}
+        "random": {
+          "type": "baseline",
+          "heldout_hidden_mse": 0.9147681351751089,
+          "heldout_hidden_cosine": 0.9137600163618723,
+          "token_count_reduction_pct": 8.571428571428571,
+          "new_token_count": 12
+        },
+        "subtoken_mean": {
+          "type": "baseline",
+          "heldout_hidden_mse": 0.7728502719352642,
+          "heldout_hidden_cosine": 0.9264551301797231,
+          "token_count_reduction_pct": 8.571428571428571,
+          "new_token_count": 12
+        },
+        "ntp_new_embeddings_only": {
+          "type": "baseline",
+          "heldout_hidden_mse": 0.8690026377638181,
+          "heldout_hidden_cosine": 0.9188351407647133,
+          "token_count_reduction_pct": 8.571428571428571,
+          "new_token_count": 12
+        },
+        "token_distillation": {
+          "type": "proposed",
+          "heldout_hidden_mse": 0.22600156255066395,
+          "heldout_hidden_cosine": 0.9799088835716248,
+          "token_count_reduction_pct": 8.571428571428571,
+          "new_token_count": 12
+        }
       }
     },
     "mmlu_medical_token_mc_qwen3_1_7b": {
       "description": "Scaled downstream biomedical multiple-choice evaluation using Qwen3-1.7B and the tracked MMLU-style medical subset. The paper-reference accuracy values use Table 1 biomedical macro-average percentages for corresponding initialization methods; log-probability, margin, question-count, and token-count metrics are measured only by the reproduction evaluator.",
-      "weight": 0.2,
+      "weight": 0.15,
       "primary_metric": "accuracy_pct",
       "metrics": {
-        "accuracy_pct": {"higher_is_better": true, "coefficient": 1.0},
-        "mean_gold_logprob": {"higher_is_better": true, "coefficient": 0.1},
-        "mean_gold_margin": {"higher_is_better": true, "coefficient": 0.2},
-        "question_count": {"higher_is_better": true, "coefficient": 0.0},
-        "token_count_reduction_pct": {"higher_is_better": true, "coefficient": 0.25},
-        "new_token_count": {"higher_is_better": false, "coefficient": -0.05}
+        "accuracy_pct": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "mean_gold_logprob": {
+          "higher_is_better": true,
+          "coefficient": 0.1
+        },
+        "mean_gold_margin": {
+          "higher_is_better": true,
+          "coefficient": 0.2
+        },
+        "question_count": {
+          "higher_is_better": true,
+          "coefficient": 0.0
+        },
+        "token_count_reduction_pct": {
+          "higher_is_better": true,
+          "coefficient": 0.25
+        },
+        "new_token_count": {
+          "higher_is_better": false,
+          "coefficient": -0.05
+        }
       },
       "results": {
-        "original_tokenization": {"type": "baseline", "accuracy_pct": 66.5},
-        "random": {"type": "baseline", "accuracy_pct": 57.5},
-        "subtoken_mean": {"type": "baseline", "accuracy_pct": 60.8},
-        "ntp_new_embeddings_only": {"type": "baseline", "accuracy_pct": 63.0},
-        "token_distillation": {"type": "proposed", "accuracy_pct": 64.6},
-        "token_distillation_alpha_ntp": {"type": "proposed", "accuracy_pct": 64.7}
+        "original_tokenization": {
+          "type": "baseline",
+          "accuracy_pct": 66.5
+        },
+        "random": {
+          "type": "baseline",
+          "accuracy_pct": 57.5
+        },
+        "subtoken_mean": {
+          "type": "baseline",
+          "accuracy_pct": 60.8
+        },
+        "ntp_new_embeddings_only": {
+          "type": "baseline",
+          "accuracy_pct": 63.0
+        },
+        "token_distillation": {
+          "type": "proposed",
+          "accuracy_pct": 64.6
+        },
+        "token_distillation_alpha_ntp": {
+          "type": "proposed",
+          "accuracy_pct": 64.7
+        }
       }
     },
     "paper_biomedical_macro_average": {
       "description": "Paper Table 1: biomedical Open Medical-LLM macro-average accuracy across eight 3B-8B open-weight models after adding about 2600 biomedical whole-word tokens.",
-      "weight": 0.3,
+      "weight": 0.25,
       "primary_metric": "macro_accuracy_pct",
       "metrics": {
-        "macro_accuracy_pct": {"higher_is_better": true, "coefficient": 1.0},
-        "snippets_per_token": {"higher_is_better": false, "coefficient": -0.1}
+        "macro_accuracy_pct": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "snippets_per_token": {
+          "higher_is_better": false,
+          "coefficient": -0.1
+        }
       },
       "results": {
-        "random": {"type": "baseline", "macro_accuracy_pct": 57.5, "snippets_per_token": 25},
-        "subtoken_mean": {"type": "baseline", "macro_accuracy_pct": 60.8, "snippets_per_token": 0},
-        "ntp_new_embeddings_only": {"type": "baseline", "macro_accuracy_pct": 63.0, "snippets_per_token": 25},
-        "token_distillation": {"type": "proposed", "macro_accuracy_pct": 64.6, "snippets_per_token": 25},
-        "token_distillation_alpha_ntp": {"type": "proposed", "macro_accuracy_pct": 64.7, "snippets_per_token": 25}
+        "random": {
+          "type": "baseline",
+          "macro_accuracy_pct": 57.5,
+          "snippets_per_token": 25
+        },
+        "subtoken_mean": {
+          "type": "baseline",
+          "macro_accuracy_pct": 60.8,
+          "snippets_per_token": 0
+        },
+        "ntp_new_embeddings_only": {
+          "type": "baseline",
+          "macro_accuracy_pct": 63.0,
+          "snippets_per_token": 25
+        },
+        "token_distillation": {
+          "type": "proposed",
+          "macro_accuracy_pct": 64.6,
+          "snippets_per_token": 25
+        },
+        "token_distillation_alpha_ntp": {
+          "type": "proposed",
+          "macro_accuracy_pct": 64.7,
+          "snippets_per_token": 25
+        }
       }
     },
     "paper_french_compression_qwen3_8b": {
       "description": "Paper Table 4: Qwen3-8B FrenchBench accuracy after adding 5000 compression-oriented French tokens; constraint is reduced token count.",
-      "weight": 0.15,
+      "weight": 0.1,
       "primary_metric": "accuracy_pct",
       "metrics": {
-        "accuracy_pct": {"higher_is_better": true, "coefficient": 1.0},
-        "token_count_reduction_pct": {"higher_is_better": true, "coefficient": 0.4},
-        "snippets_per_token": {"higher_is_better": false, "coefficient": -0.1}
+        "accuracy_pct": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "token_count_reduction_pct": {
+          "higher_is_better": true,
+          "coefficient": 0.4
+        },
+        "snippets_per_token": {
+          "higher_is_better": false,
+          "coefficient": -0.1
+        }
       },
       "results": {
-        "original_tokenization": {"type": "baseline", "accuracy_pct": 81.7, "token_count_reduction_pct": 0, "snippets_per_token": 0},
-        "subtoken_mean": {"type": "baseline", "accuracy_pct": 69.2, "token_count_reduction_pct": 20, "snippets_per_token": 0},
-        "ntp_new_embeddings_only": {"type": "baseline", "accuracy_pct": 79.1, "token_count_reduction_pct": 20, "snippets_per_token": 100},
-        "token_distillation": {"type": "proposed", "accuracy_pct": 81.5, "token_count_reduction_pct": 20, "snippets_per_token": 100}
+        "original_tokenization": {
+          "type": "baseline",
+          "accuracy_pct": 81.7,
+          "token_count_reduction_pct": 0,
+          "snippets_per_token": 0
+        },
+        "subtoken_mean": {
+          "type": "baseline",
+          "accuracy_pct": 69.2,
+          "token_count_reduction_pct": 20,
+          "snippets_per_token": 0
+        },
+        "ntp_new_embeddings_only": {
+          "type": "baseline",
+          "accuracy_pct": 79.1,
+          "token_count_reduction_pct": 20,
+          "snippets_per_token": 100
+        },
+        "token_distillation": {
+          "type": "proposed",
+          "accuracy_pct": 81.5,
+          "token_count_reduction_pct": 20,
+          "snippets_per_token": 100
+        }
       }
     }
   }

@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -33,5 +33,10 @@
 - Token Distillation preserved original-tokenization accuracy with a positive token-count reduction, beat random embeddings on accuracy, and had the best gold-answer margin among evaluated added-token methods.
 - This is a scaled core-claim result; full paper-scale medical QA, FrenchBench, and definition-generation evaluations remain open.
 
-## Stop Justification
-- Completed at milestone `core_claim`.
+### [2026-06-19 20:04] - core_claim_plus
+- Job `00de41df-508` added a held-out biomedical continuation-likelihood evaluation with the adapted term directly in the prompt.
+- Plain Token Distillation nearly preserved original-tokenization NLL while reducing prompt tokens by 13.659%, and the autoscaled TD+NTP variant slightly improved mean NLL.
+- Subtoken-mean, random, and NTP baselines were substantially worse on the same continuations, making the scaled core claim more discriminative than the compact MMLU subset alone.
+
+## Current Status
+- Reproduction is at `core_claim_plus`; a follow-up non-English continuation-likelihood check is being submitted to broaden the additional-setting evidence.

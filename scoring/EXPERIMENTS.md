@@ -1,5 +1,11 @@
 # Experiment Overview
 
+## biomedical_continuation_qwen3_1_7b
+
+This experiment tests whether adapted biomedical tokens preserve local continuation likelihood on held-out contexts where the target term appears in the prompt. It is a compact behavior-level check that the shorter tokenization still leaves the model in a similar predictive state.
+
+The experiment complements the multiple-choice subset because each example places a benchmark token directly before the scored continuation, making behavior preservation more sensitive to the added-token embeddings.
+
 ## mmlu_medical_token_mc_qwen3_1_7b
 
 This experiment tests whether the adapted vocabulary preserves downstream medical multiple-choice answering on questions that contain the benchmark biomedical terms. It is a compact task-level check of the paper's central claim: new whole-word tokens should reduce tokenization cost without damaging the model's answer behavior.

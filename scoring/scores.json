@@ -113,6 +113,58 @@
           "new_token_count": 12.0
         }
       }
+    },
+    "biomedical_continuation_qwen3_1_7b": {
+      "results": {
+        "original_tokenization": {
+          "mean_continuation_nll": 3.1385937385921236,
+          "mean_logprob_gap_vs_original": 0.0,
+          "mean_continuation_logprob_per_token": -3.1385937385921236,
+          "example_count": 24.0,
+          "token_count_reduction_pct": 0.0,
+          "new_token_count": 0.0
+        },
+        "token_distillation": {
+          "mean_continuation_nll": 3.14668485258199,
+          "mean_logprob_gap_vs_original": 0.1937532757586484,
+          "mean_continuation_logprob_per_token": -3.14668485258199,
+          "example_count": 24.0,
+          "token_count_reduction_pct": 13.658536585365853,
+          "new_token_count": 12.0
+        },
+        "subtoken_mean": {
+          "mean_continuation_nll": 4.594381486313252,
+          "mean_logprob_gap_vs_original": 2.21969398500348,
+          "mean_continuation_logprob_per_token": -4.594381486313252,
+          "example_count": 24.0,
+          "token_count_reduction_pct": 13.658536585365853,
+          "new_token_count": 12.0
+        },
+        "random": {
+          "mean_continuation_nll": 4.4506948009321965,
+          "mean_logprob_gap_vs_original": 1.5119642508392948,
+          "mean_continuation_logprob_per_token": -4.4506948009321965,
+          "example_count": 24.0,
+          "token_count_reduction_pct": 13.658536585365853,
+          "new_token_count": 12.0
+        },
+        "ntp_new_embeddings_only": {
+          "mean_continuation_nll": 3.5017261622072775,
+          "mean_logprob_gap_vs_original": 0.6139004310241734,
+          "mean_continuation_logprob_per_token": -3.5017261622072775,
+          "example_count": 24.0,
+          "token_count_reduction_pct": 13.658536585365853,
+          "new_token_count": 12.0
+        },
+        "token_distillation_alpha_ntp": {
+          "mean_continuation_nll": 3.1106504745121244,
+          "mean_logprob_gap_vs_original": 0.21718036555293818,
+          "mean_continuation_logprob_per_token": -3.1106504745121244,
+          "example_count": 24.0,
+          "token_count_reduction_pct": 13.658536585365853,
+          "new_token_count": 12.0
+        }
+      }
     }
   }
 }

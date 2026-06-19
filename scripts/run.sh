@@ -20,15 +20,15 @@ print("cuda_available", torch.cuda.is_available())
 print("device_count", torch.cuda.device_count())
 PY
 
-# Run a stronger downstream behavior-preservation evaluation on existing
-# biomedical artifacts. This keeps the method fixed and adds no training cost.
-rm -f tmp/continuation_scores.json
-CHECKPOINT_ROOT=checkpoints/biomedical \
-DATA_PATH=data/biomedical_contexts.json \
-EXPERIMENT_NAME=biomedical_hidden_state_fidelity_qwen3_1_7b \
-SCORES_PATH=tmp/continuation_scores.json \
-EXTRA_ARTIFACTS="checkpoints/biomedical/token_distillation_alpha_ntp" \
+# Run a non-English continuation-likelihood check on existing French artifacts.
+# This keeps the method fixed and adds no training cost.
+rm -f tmp/french_continuation_scores.json
+CHECKPOINT_ROOT=checkpoints/french \
+DATA_PATH=data/french_contexts.json \
+EXPERIMENT_NAME=french_hidden_state_fidelity_qwen3_1_7b \
+SCORES_PATH=tmp/french_continuation_scores.json \
 EVALUATE_CONTINUATION=1 \
+CONTINUATION_EXPERIMENT_NAME=french_continuation_qwen3_1_7b \
 bash scripts/evaluate.sh
 
 python validate.py --reference-only

@@ -34,6 +34,7 @@ EXPERIMENT_NAME="${EXPERIMENT_NAME:-biomedical_hidden_state_fidelity_qwen3_1_7b}
 SCORES_PATH="${SCORES_PATH:-scoring/scores.json}"
 EVALUATE_MMLU="${EVALUATE_MMLU:-0}"
 EVALUATE_CONTINUATION="${EVALUATE_CONTINUATION:-0}"
+CONTINUATION_EXPERIMENT_NAME="${CONTINUATION_EXPERIMENT_NAME:-biomedical_continuation_qwen3_1_7b}"
 EXTRA_ARTIFACTS="${EXTRA_ARTIFACTS:-}"
 
 ARTIFACTS=(
@@ -68,6 +69,6 @@ if [ "$EVALUATE_CONTINUATION" = "1" ]; then
     --model "$MODEL_PATH" \
     --data "$DATA_PATH" \
     --artifacts "${ARTIFACTS[@]}" \
-    --experiment biomedical_continuation_qwen3_1_7b \
+    --experiment "$CONTINUATION_EXPERIMENT_NAME" \
     --out "$SCORES_PATH"
 fi

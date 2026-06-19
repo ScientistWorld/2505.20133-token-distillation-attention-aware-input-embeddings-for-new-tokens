@@ -1,6 +1,15 @@
 # Evaluation Targets
 
-## Primary: `mmlu_medical_token_mc_qwen3_1_7b`
+## Primary: `biomedical_continuation_qwen3_1_7b`
+
+Evaluate whether added biomedical tokens preserve local language-model continuation behavior while reducing prompt token count.
+
+- **Primary metric**: `mean_continuation_nll` (lower is better)
+- **Supporting metrics**: `mean_continuation_logprob_per_token` (higher is better)
+- **Constraint metrics**: `mean_logprob_gap_vs_original` should stay small, `token_count_reduction_pct` should remain positive, and `new_token_count` should remain fixed for the named experiment.
+- **How to run**: set `EVALUATE_CONTINUATION=1` and run `scripts/evaluate.sh` after method artifacts exist.
+
+## Downstream: `mmlu_medical_token_mc_qwen3_1_7b`
 
 Evaluate whether added biomedical tokens preserve downstream medical multiple-choice behavior while reducing prompt token count.
 

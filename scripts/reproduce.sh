@@ -40,6 +40,7 @@ DATA_PATH=data/biomedical_contexts.json \
 EXPERIMENT_NAME=biomedical_hidden_state_fidelity_qwen3_1_7b \
 EXTRA_ARTIFACTS="checkpoints/biomedical/token_distillation_alpha_ntp" \
 EVALUATE_MMLU=1 \
+EVALUATE_CONTINUATION=1 \
 bash scripts/evaluate.sh
 
 CHECKPOINT_ROOT=checkpoints/french \
