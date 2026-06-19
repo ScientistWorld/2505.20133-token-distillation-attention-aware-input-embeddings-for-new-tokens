@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Deterministic balanced heldout split by context/question hash parity; 5 train experiments and 5 test experiments with the same metric schema; scripts written, scores produced later."
+notes: ""
