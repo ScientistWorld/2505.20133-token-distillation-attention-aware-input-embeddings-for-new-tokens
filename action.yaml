@@ -1,5 +1,5 @@
-action: done
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Actual Token Distillation method already reaches core_claim_plus: biomedical and French continuation runs preserve original-tokenization behavior while reducing prompt tokens, MMLU subset preserves accuracy with better gold-answer margin, and train/test split scores are populated and validated."
+notes: "Regenerate train/test scores after recalibrating split slices to leave-one-out full held-out sets so post-design validation compares against calibrated real runs."

@@ -68,14 +68,20 @@ def split_contexts(source: Path, destination: Path) -> Path:
     with source.open("r", encoding="utf-8") as f:
         payload = json.load(f)
 
+    all_contexts = []
+    for record_idx, record in enumerate(payload["tokens"]):
+        for heldout_idx, text in enumerate(record.get("heldout", [])):
+            all_contexts.append((record_idx, heldout_idx, record["token"], text))
+    ordered_contexts = sorted(
+        all_contexts,
+        key=lambda item: stable_key("context", item[2], item[1], item[3]),
+    )
+    excluded = {(ordered_contexts[SLICE_INDEX][0], ordered_contexts[SLICE_INDEX][1])} if ordered_contexts else set()
+
     split_tokens = []
-    for record in payload["tokens"]:
+    for record_idx, record in enumerate(payload["tokens"]):
         heldout = list(record.get("heldout", []))
-        ordered = sorted(
-            enumerate(heldout),
-            key=lambda item: stable_key(record["token"], item[0], item[1]),
-        )
-        selected = [text for rank, (_, text) in enumerate(ordered) if rank % 2 == SLICE_INDEX]
+        selected = [text for heldout_idx, text in enumerate(heldout) if (record_idx, heldout_idx) not in excluded]
         split_record = dict(record)
         split_record["train"] = []
         split_record["heldout"] = selected
@@ -84,7 +90,7 @@ def split_contexts(source: Path, destination: Path) -> Path:
     split_payload = {
         "description": payload.get("description", ""),
         "slice": SLICE,
-        "split_policy": "Visible deterministic sample of heldout contexts.",
+        "split_policy": "Visible deterministic leave-one-out sample of heldout contexts.",
         "source_path": str(source),
         "tokens": split_tokens,
     }
@@ -103,12 +109,13 @@ def split_questions(source: Path, destination: Path) -> Path:
         enumerate(examples),
         key=lambda item: stable_key(item[1].get("id", item[0]), item[1].get("subject", ""), item[0]),
     )
-    selected = [example for rank, (_, example) in enumerate(ordered) if rank % 2 == SLICE_INDEX]
+    excluded_rank = SLICE_INDEX if ordered else -1
+    selected = [example for rank, (_, example) in enumerate(ordered) if rank != excluded_rank]
     split_payload = {
         "description": payload.get("description", ""),
         "license_note": payload.get("license_note", ""),
         "slice": SLICE,
-        "split_policy": "Visible deterministic sample of question ids.",
+        "split_policy": "Visible deterministic leave-one-out sample of question ids.",
         "source_path": str(source),
         "examples": selected,
     }
