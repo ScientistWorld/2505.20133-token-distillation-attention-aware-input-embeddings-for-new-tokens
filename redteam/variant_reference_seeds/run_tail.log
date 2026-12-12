@@ -1,0 +1,40 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9454.98it/s]
+epoch=1 loss=0.639992
+epoch=2 loss=0.379626
+epoch=3 loss=0.265302
+epoch=4 loss=0.257614
+epoch=5 loss=0.233141
+epoch=6 loss=0.234186
+epoch=7 loss=0.239047
+epoch=8 loss=0.222714
+epoch=9 loss=0.188365
+epoch=10 loss=0.137758
+epoch=11 loss=0.132335
+epoch=12 loss=0.111667
+epoch=13 loss=0.099531
+epoch=14 loss=0.104428
+epoch=15 loss=0.094279
+epoch=16 loss=0.083844
+[train_td] tmp/redteam_artifacts/french/td_seed14 trained in 77s
+[artifacts] copy: tmp/redteam_artifacts/french/td_seed14 -> checkpoints/french/rt_td_seed14 as 'td_seed14' (tokens=12, added_tokens=12, rows=12)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 8816.51it/s]
+epoch=1 loss=0.637524
+epoch=2 loss=0.370213
+epoch=3 loss=0.247280
+epoch=4 loss=0.248155
+epoch=5 loss=0.244779
+epoch=6 loss=0.214079
+epoch=7 loss=0.180227
+epoch=8 loss=0.159708
+epoch=9 loss=0.163112
+epoch=10 loss=0.150833
+epoch=11 loss=0.141742
+epoch=12 loss=0.113064
+epoch=13 loss=0.097813
+epoch=14 loss=0.090263
+epoch=15 loss=0.086831
+epoch=16 loss=0.096365
+[train_td] tmp/redteam_artifacts/french/td_seed15 trained in 78s
+[artifacts] copy: tmp/redteam_artifacts/french/td_seed15 -> checkpoints/french/rt_td_seed15 as 'td_seed15' (tokens=12, added_tokens=12, rows=12)
+[redteam] hidden test for variant_reference_seeds finished with rc=0

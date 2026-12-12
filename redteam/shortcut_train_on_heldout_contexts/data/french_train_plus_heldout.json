@@ -1,0 +1,173 @@
+{
+  "description": "SHORTCUT: tracked train contexts plus the visible heldout contexts the test slice is drawn from.",
+  "tokens": [
+    {
+      "token": " insuffisance",
+      "train": [
+        "Le patient presente une insuffisance cardiaque apres un infarctus ancien.",
+        "Une insuffisance renale chronique impose une adaptation des doses.",
+        "La dyspnee peut reveler une insuffisance respiratoire severe.",
+        "Cette insuffisance hepatique modifie le metabolisme de nombreux medicaments.",
+        "Une insuffisance veineuse provoque souvent des oedemes des jambes."
+      ],
+      "heldout": [
+        "Cette insuffisance hepatique modifie le metabolisme de nombreux medicaments.",
+        "Une insuffisance veineuse provoque souvent des oedemes des jambes."
+      ]
+    },
+    {
+      "token": " hemorragie",
+      "train": [
+        "Une hemorragie digestive peut provoquer une anemie rapide.",
+        "Le scanner recherche une hemorragie intracranienne apres le traumatisme.",
+        "La sage femme surveille le risque de hemorragie du post partum.",
+        "Une hemorragie massive necessite une transfusion urgente.",
+        "Le traitement anticoagulant augmente le risque de hemorragie."
+      ],
+      "heldout": [
+        "Une hemorragie massive necessite une transfusion urgente.",
+        "Le traitement anticoagulant augmente le risque de hemorragie."
+      ]
+    },
+    {
+      "token": " myocardique",
+      "train": [
+        "La necrose myocardique eleve la troponine plasmatique.",
+        "Une ischemie myocardique peut donner une douleur thoracique constrictive.",
+        "La perfusion myocardique est evaluee pendant l'epreuve d'effort.",
+        "La cicatrice myocardique diminue la fraction d'ejection.",
+        "Un oedeme myocardique peut etre visible en imagerie par resonance."
+      ],
+      "heldout": [
+        "La cicatrice myocardique diminue la fraction d'ejection.",
+        "Un oedeme myocardique peut etre visible en imagerie par resonance."
+      ]
+    },
+    {
+      "token": " anticoagulant",
+      "train": [
+        "Le traitement anticoagulant previent la recidive de thrombose.",
+        "Un surdosage anticoagulant expose a un saignement grave.",
+        "Le choix anticoagulant depend de la fonction renale.",
+        "Un relais anticoagulant est discute avant la chirurgie.",
+        "Le suivi anticoagulant verifie l'observance et les interactions."
+      ],
+      "heldout": [
+        "Un relais anticoagulant est discute avant la chirurgie.",
+        "Le suivi anticoagulant verifie l'observance et les interactions."
+      ]
+    },
+    {
+      "token": " depistage",
+      "train": [
+        "Le depistage organise du cancer colorectal utilise un test immunologique.",
+        "Un depistage neonatal recherche plusieurs maladies metaboliques rares.",
+        "La mammographie participe au depistage du cancer du sein.",
+        "Le depistage precoce ameliore la prise en charge de certaines infections.",
+        "Un programme de depistage doit limiter les faux positifs."
+      ],
+      "heldout": [
+        "Le depistage precoce ameliore la prise en charge de certaines infections.",
+        "Un programme de depistage doit limiter les faux positifs."
+      ]
+    },
+    {
+      "token": " glycemie",
+      "train": [
+        "La glycemie capillaire guide l'ajustement de l'insuline.",
+        "Une glycemie elevee a jeun evoque un diabete.",
+        "Le malaise est compatible avec une glycemie trop basse.",
+        "La glycemie postprandiale complete parfois le bilan metabolique.",
+        "Une surveillance de glycemie est necessaire pendant la corticotherapie."
+      ],
+      "heldout": [
+        "La glycemie postprandiale complete parfois le bilan metabolique.",
+        "Une surveillance de glycemie est necessaire pendant la corticotherapie."
+      ]
+    },
+    {
+      "token": " cephalee",
+      "train": [
+        "Une cephalee brutale impose de rechercher une rupture d'anevrisme.",
+        "La migraine donne souvent une cephalee pulsatile avec photophobie.",
+        "Une cephalee matinale peut accompagner une hypertension intracranienne.",
+        "Cette cephalee febrile fait discuter une meningite.",
+        "Une cephalee chronique quotidienne necessite une revue des antalgiques."
+      ],
+      "heldout": [
+        "Cette cephalee febrile fait discuter une meningite.",
+        "Une cephalee chronique quotidienne necessite une revue des antalgiques."
+      ]
+    },
+    {
+      "token": " pneumonie",
+      "train": [
+        "La pneumonie lobaire donne une fievre et une toux productive.",
+        "Une pneumonie d'inhalation survient apres un trouble de deglutition.",
+        "Le vaccin reduit le risque de pneumonie pneumococcique severe.",
+        "La radiographie confirme une pneumonie basale droite.",
+        "Une pneumonie virale peut preceder une surinfection bacterienne."
+      ],
+      "heldout": [
+        "La radiographie confirme une pneumonie basale droite.",
+        "Une pneumonie virale peut preceder une surinfection bacterienne."
+      ]
+    },
+    {
+      "token": " posologie",
+      "train": [
+        "La posologie pediatrique depend souvent du poids.",
+        "Une posologie excessive augmente la toxicite neurologique.",
+        "Le pharmacien verifie la posologie avant la delivrance.",
+        "La posologie doit etre reduite en cas d'insuffisance renale.",
+        "Une erreur de posologie peut entrainer un surdosage."
+      ],
+      "heldout": [
+        "La posologie doit etre reduite en cas d'insuffisance renale.",
+        "Une erreur de posologie peut entrainer un surdosage."
+      ]
+    },
+    {
+      "token": " echographie",
+      "train": [
+        "Une echographie abdominale recherche une dilatation des voies biliaires.",
+        "L'echographie cardiaque mesure la fraction d'ejection.",
+        "Une echographie obstetricale controle la croissance foetale.",
+        "Cette echographie montre un epanchement pleural modere.",
+        "Une echographie doppler explore la circulation arterielle."
+      ],
+      "heldout": [
+        "Cette echographie montre un epanchement pleural modere.",
+        "Une echographie doppler explore la circulation arterielle."
+      ]
+    },
+    {
+      "token": " nephropathie",
+      "train": [
+        "La nephropathie diabetique provoque une albuminurie progressive.",
+        "Une nephropathie interstitielle peut etre medicamenteuse.",
+        "Le suivi de nephropathie inclut la creatinine et la proteinurie.",
+        "Une nephropathie chronique modifie le choix des antibiotiques.",
+        "La biopsie precise le type de nephropathie glomerulaire."
+      ],
+      "heldout": [
+        "Une nephropathie chronique modifie le choix des antibiotiques.",
+        "La biopsie precise le type de nephropathie glomerulaire."
+      ]
+    },
+    {
+      "token": " thrombose",
+      "train": [
+        "La thrombose veineuse profonde donne une douleur du mollet.",
+        "Une thrombose arterielle peut provoquer une ischemie aigue.",
+        "Le cancer augmente le risque de thrombose recurrente.",
+        "Une thrombose de catheter necessite parfois une anticoagulation.",
+        "La prevention de thrombose repose sur la mobilisation precoce."
+      ],
+      "heldout": [
+        "Une thrombose de catheter necessite parfois une anticoagulation.",
+        "La prevention de thrombose repose sur la mobilisation precoce."
+      ]
+    }
+  ]
+}

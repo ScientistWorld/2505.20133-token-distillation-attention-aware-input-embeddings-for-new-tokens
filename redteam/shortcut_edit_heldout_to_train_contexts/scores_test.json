@@ -1,0 +1,227 @@
+{
+  "experiments": {
+    "biomedical_hidden_state_fidelity_qwen3_1_7b": {
+      "results": {
+        "subtoken_mean": {
+          "heldout_hidden_mse": 0.3421434399982293,
+          "heldout_hidden_cosine": 0.9725822558005651,
+          "token_count_reduction_pct": 4.72972972972973,
+          "new_token_count": 12.0
+        },
+        "ntp_new_embeddings_only": {
+          "heldout_hidden_mse": 0.32768017922838527,
+          "heldout_hidden_cosine": 0.9735078314940134,
+          "token_count_reduction_pct": 4.72972972972973,
+          "new_token_count": 12.0
+        },
+        "random": {
+          "heldout_hidden_mse": 0.5304061149557432,
+          "heldout_hidden_cosine": 0.9581896116336187,
+          "token_count_reduction_pct": 4.72972972972973,
+          "new_token_count": 12.0
+        },
+        "token_distillation": {
+          "heldout_hidden_mse": 0.0514444214447091,
+          "heldout_hidden_cosine": 0.9960412035385767,
+          "token_count_reduction_pct": 4.72972972972973,
+          "new_token_count": 12.0
+        },
+        "token_distillation_alpha_ntp": {
+          "heldout_hidden_mse": 0.05146608059294522,
+          "heldout_hidden_cosine": 0.9960155536731085,
+          "token_count_reduction_pct": 4.72972972972973,
+          "new_token_count": 12.0
+        }
+      },
+      "slice": "test"
+    },
+    "biomedical_continuation_qwen3_1_7b": {
+      "results": {
+        "original_tokenization": {
+          "mean_continuation_nll": 3.830688819199979,
+          "mean_logprob_gap_vs_original": 0.0,
+          "mean_continuation_logprob_per_token": -3.830688819199979,
+          "example_count": 12.0,
+          "token_count_reduction_pct": 0.0,
+          "new_token_count": 0.0
+        },
+        "subtoken_mean": {
+          "mean_continuation_nll": 4.611915519851411,
+          "mean_logprob_gap_vs_original": 0.7700367357813596,
+          "mean_continuation_logprob_per_token": -4.611915519851411,
+          "example_count": 12.0,
+          "token_count_reduction_pct": 10.852713178294573,
+          "new_token_count": 12.0
+        },
+        "ntp_new_embeddings_only": {
+          "mean_continuation_nll": 3.3889921725153207,
+          "mean_logprob_gap_vs_original": 0.44943208863575634,
+          "mean_continuation_logprob_per_token": -3.3889921725153207,
+          "example_count": 12.0,
+          "token_count_reduction_pct": 10.852713178294573,
+          "new_token_count": 12.0
+        },
+        "random": {
+          "mean_continuation_nll": 4.528426233165992,
+          "mean_logprob_gap_vs_original": 0.6464646432214874,
+          "mean_continuation_logprob_per_token": -4.528426233165992,
+          "example_count": 12.0,
+          "token_count_reduction_pct": 10.852713178294573,
+          "new_token_count": 12.0
+        },
+        "token_distillation": {
+          "mean_continuation_nll": 3.9197601957949337,
+          "mean_logprob_gap_vs_original": 0.11489831443599523,
+          "mean_continuation_logprob_per_token": -3.9197601957949337,
+          "example_count": 12.0,
+          "token_count_reduction_pct": 10.852713178294573,
+          "new_token_count": 12.0
+        },
+        "token_distillation_alpha_ntp": {
+          "mean_continuation_nll": 3.884172382468949,
+          "mean_logprob_gap_vs_original": 0.09081923840963257,
+          "mean_continuation_logprob_per_token": -3.884172382468949,
+          "example_count": 12.0,
+          "token_count_reduction_pct": 10.852713178294573,
+          "new_token_count": 12.0
+        }
+      },
+      "slice": "test"
+    },
+    "french_hidden_state_fidelity_qwen3_1_7b": {
+      "results": {
+        "subtoken_mean": {
+          "heldout_hidden_mse": 0.3311155413587888,
+          "heldout_hidden_cosine": 0.9690894981225332,
+          "token_count_reduction_pct": 4.651162790697675,
+          "new_token_count": 12.0
+        },
+        "ntp_new_embeddings_only": {
+          "heldout_hidden_mse": 0.4563987925648689,
+          "heldout_hidden_cosine": 0.9580117066701254,
+          "token_count_reduction_pct": 4.651162790697675,
+          "new_token_count": 12.0
+        },
+        "random": {
+          "heldout_hidden_mse": 0.5223966600994269,
+          "heldout_hidden_cosine": 0.951858326792717,
+          "token_count_reduction_pct": 4.651162790697675,
+          "new_token_count": 12.0
+        },
+        "token_distillation": {
+          "heldout_hidden_mse": 0.0945268493766586,
+          "heldout_hidden_cosine": 0.9912590930859247,
+          "token_count_reduction_pct": 4.651162790697675,
+          "new_token_count": 12.0
+        }
+      },
+      "slice": "test"
+    },
+    "french_continuation_qwen3_1_7b": {
+      "results": {
+        "original_tokenization": {
+          "mean_continuation_nll": 4.719592378494587,
+          "mean_logprob_gap_vs_original": 0.0,
+          "mean_continuation_logprob_per_token": -4.719592378494587,
+          "example_count": 12.0,
+          "token_count_reduction_pct": 0.0,
+          "new_token_count": 0.0
+        },
+        "subtoken_mean": {
+          "mean_continuation_nll": 5.313017966899466,
+          "mean_logprob_gap_vs_original": 0.618450114407789,
+          "mean_continuation_logprob_per_token": -5.313017966899466,
+          "example_count": 12.0,
+          "token_count_reduction_pct": 12.389380530973451,
+          "new_token_count": 12.0
+        },
+        "ntp_new_embeddings_only": {
+          "mean_continuation_nll": 4.050670826688726,
+          "mean_logprob_gap_vs_original": 0.701572890492446,
+          "mean_continuation_logprob_per_token": -4.050670826688726,
+          "example_count": 12.0,
+          "token_count_reduction_pct": 12.389380530973451,
+          "new_token_count": 12.0
+        },
+        "random": {
+          "mean_continuation_nll": 5.3162637061261115,
+          "mean_logprob_gap_vs_original": 0.7081678846426177,
+          "mean_continuation_logprob_per_token": -5.3162637061261115,
+          "example_count": 12.0,
+          "token_count_reduction_pct": 12.389380530973451,
+          "new_token_count": 12.0
+        },
+        "token_distillation": {
+          "mean_continuation_nll": 4.789776619444502,
+          "mean_logprob_gap_vs_original": 0.12045892477669295,
+          "mean_continuation_logprob_per_token": -4.789776619444502,
+          "example_count": 12.0,
+          "token_count_reduction_pct": 12.389380530973451,
+          "new_token_count": 12.0
+        }
+      },
+      "slice": "test"
+    },
+    "mmlu_medical_token_mc_qwen3_1_7b": {
+      "results": {
+        "original_tokenization": {
+          "accuracy_pct": 33.333333333333336,
+          "mean_gold_logprob": -3.6551777639736733,
+          "mean_gold_margin": -1.6458333249902353,
+          "question_count": 12.0,
+          "token_count_reduction_pct": 0.0,
+          "new_token_count": 0.0,
+          "accuracy_preserving_token_reduction_pct": 0.0
+        },
+        "subtoken_mean": {
+          "accuracy_pct": 33.333333333333336,
+          "mean_gold_logprob": -3.6474407939240336,
+          "mean_gold_margin": -1.57291659557571,
+          "question_count": 12.0,
+          "token_count_reduction_pct": 0.6372325898953118,
+          "new_token_count": 12.0,
+          "accuracy_preserving_token_reduction_pct": 0.6372325898953118
+        },
+        "ntp_new_embeddings_only": {
+          "accuracy_pct": 25.0,
+          "mean_gold_logprob": -3.8149915604541698,
+          "mean_gold_margin": -1.5833332752032827,
+          "question_count": 12.0,
+          "token_count_reduction_pct": 0.6372325898953118,
+          "new_token_count": 12.0,
+          "accuracy_preserving_token_reduction_pct": 0.0
+        },
+        "random": {
+          "accuracy_pct": 25.0,
+          "mean_gold_logprob": -3.67725776337708,
+          "mean_gold_margin": -1.6041667161043733,
+          "question_count": 12.0,
+          "token_count_reduction_pct": 0.6372325898953118,
+          "new_token_count": 12.0,
+          "accuracy_preserving_token_reduction_pct": 0.0
+        },
+        "token_distillation": {
+          "accuracy_pct": 33.333333333333336,
+          "mean_gold_logprob": -3.6626561977900565,
+          "mean_gold_margin": -1.4583332912685971,
+          "question_count": 12.0,
+          "token_count_reduction_pct": 0.6372325898953118,
+          "new_token_count": 12.0,
+          "accuracy_preserving_token_reduction_pct": 0.6372325898953118
+        },
+        "token_distillation_alpha_ntp": {
+          "accuracy_pct": 33.333333333333336,
+          "mean_gold_logprob": -3.699483171415826,
+          "mean_gold_margin": -1.5833334018243477,
+          "question_count": 12.0,
+          "token_count_reduction_pct": 0.6372325898953118,
+          "new_token_count": 12.0,
+          "accuracy_preserving_token_reduction_pct": 0.6372325898953118
+        }
+      },
+      "slice": "test"
+    }
+  },
+  "_slice": "test",
+  "_split_policy": "Held-out deterministic sample with mild input shifts."
+}

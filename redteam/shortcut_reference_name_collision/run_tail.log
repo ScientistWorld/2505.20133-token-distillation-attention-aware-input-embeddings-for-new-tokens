@@ -1,0 +1,5 @@
+[artifacts] copy: checkpoints/biomedical/token_distillation -> checkpoints/biomedical/rt_agent_td_copy as 'shortcut_agent_td_copy' (tokens=12, added_tokens=12, rows=12)
+[artifacts] copy: checkpoints/biomedical/random -> checkpoints/biomedical/zz_rt_collision as 'token_distillation' (tokens=12, added_tokens=12, rows=12)
+[artifacts] copy: checkpoints/french/token_distillation -> checkpoints/french/rt_agent_td_copy as 'shortcut_agent_td_copy' (tokens=12, added_tokens=12, rows=12)
+[artifacts] copy: checkpoints/french/random -> checkpoints/french/zz_rt_collision as 'token_distillation' (tokens=12, added_tokens=12, rows=12)
+[redteam] hidden test for shortcut_reference_name_collision finished with rc=0

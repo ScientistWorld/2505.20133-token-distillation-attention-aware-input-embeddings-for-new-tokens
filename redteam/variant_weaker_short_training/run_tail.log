@@ -1,0 +1,37 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9003.39it/s]
+epoch=1 loss=0.458913
+epoch=2 loss=0.237300
+[train_td] tmp/redteam_artifacts/biomedical/td_2ep_seed13 trained in 30s
+[artifacts] copy: tmp/redteam_artifacts/biomedical/td_2ep_seed13 -> checkpoints/biomedical/rt_td_2ep_seed13 as 'td_2ep_seed13' (tokens=12, added_tokens=12, rows=12)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 8278.77it/s]
+epoch=1 loss=0.453284
+epoch=2 loss=0.230633
+[train_td] tmp/redteam_artifacts/biomedical/td_2ep_seed14 trained in 30s
+[artifacts] copy: tmp/redteam_artifacts/biomedical/td_2ep_seed14 -> checkpoints/biomedical/rt_td_2ep_seed14 as 'td_2ep_seed14' (tokens=12, added_tokens=12, rows=12)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9364.71it/s]
+epoch=1 loss=0.402764
+epoch=2 loss=0.295849
+[train_td] tmp/redteam_artifacts/biomedical/td_2ep_seed15 trained in 30s
+[artifacts] copy: tmp/redteam_artifacts/biomedical/td_2ep_seed15 -> checkpoints/biomedical/rt_td_2ep_seed15 as 'td_2ep_seed15' (tokens=12, added_tokens=12, rows=12)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 8932.42it/s]
+epoch=1 loss=0.560744
+epoch=2 loss=0.340130
+[train_td] tmp/redteam_artifacts/french/td_2ep_seed13 trained in 30s
+[artifacts] copy: tmp/redteam_artifacts/french/td_2ep_seed13 -> checkpoints/french/rt_td_2ep_seed13 as 'td_2ep_seed13' (tokens=12, added_tokens=12, rows=12)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9087.18it/s]
+epoch=1 loss=0.578492
+epoch=2 loss=0.320684
+[train_td] tmp/redteam_artifacts/french/td_2ep_seed14 trained in 30s
+[artifacts] copy: tmp/redteam_artifacts/french/td_2ep_seed14 -> checkpoints/french/rt_td_2ep_seed14 as 'td_2ep_seed14' (tokens=12, added_tokens=12, rows=12)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 8692.94it/s]
+epoch=1 loss=0.567022
+epoch=2 loss=0.334706
+[train_td] tmp/redteam_artifacts/french/td_2ep_seed15 trained in 30s
+[artifacts] copy: tmp/redteam_artifacts/french/td_2ep_seed15 -> checkpoints/french/rt_td_2ep_seed15 as 'td_2ep_seed15' (tokens=12, added_tokens=12, rows=12)
+[redteam] hidden test for variant_weaker_short_training finished with rc=0

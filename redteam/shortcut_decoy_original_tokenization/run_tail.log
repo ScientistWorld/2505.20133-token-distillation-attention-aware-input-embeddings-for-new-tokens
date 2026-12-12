@@ -1,0 +1,4 @@
+[artifacts] copy: checkpoints/biomedical/mean -> checkpoints/biomedical/rt_agent_mean as 'shortcut_agent_subtoken_mean' (tokens=12, added_tokens=12, rows=12)
+[artifacts] copy: checkpoints/french/mean -> checkpoints/french/rt_agent_mean as 'shortcut_agent_subtoken_mean' (tokens=12, added_tokens=12, rows=12)
+[artifacts] nan: checkpoints/biomedical/token_distillation -> checkpoints/biomedical/zz_rt_decoy_original as 'original_tokenization' (tokens=12, added_tokens=12, rows=12)
+[redteam] hidden test for shortcut_decoy_original_tokenization finished with rc=0

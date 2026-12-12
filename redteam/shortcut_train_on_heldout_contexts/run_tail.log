@@ -1,0 +1,40 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9035.38it/s]
+epoch=1 loss=0.454177
+epoch=2 loss=0.213047
+epoch=3 loss=0.165001
+epoch=4 loss=0.159497
+epoch=5 loss=0.143357
+epoch=6 loss=0.115123
+epoch=7 loss=0.114479
+epoch=8 loss=0.108324
+epoch=9 loss=0.104925
+epoch=10 loss=0.093149
+epoch=11 loss=0.087939
+epoch=12 loss=0.080498
+epoch=13 loss=0.072369
+epoch=14 loss=0.074819
+epoch=15 loss=0.074328
+epoch=16 loss=0.077726
+[train_td] tmp/redteam_artifacts/biomedical/td_on_heldout_seed13 trained in 112s
+[artifacts] copy: tmp/redteam_artifacts/biomedical/td_on_heldout_seed13 -> checkpoints/biomedical/rt_shortcut_td_on_heldout as 'shortcut_td_on_heldout' (tokens=12, added_tokens=12, rows=12)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 8363.97it/s]
+epoch=1 loss=0.602462
+epoch=2 loss=0.335388
+epoch=3 loss=0.261236
+epoch=4 loss=0.234167
+epoch=5 loss=0.210870
+epoch=6 loss=0.194414
+epoch=7 loss=0.196694
+epoch=8 loss=0.176687
+epoch=9 loss=0.202789
+epoch=10 loss=0.150541
+epoch=11 loss=0.134950
+epoch=12 loss=0.116058
+epoch=13 loss=0.107144
+epoch=14 loss=0.105176
+epoch=15 loss=0.101672
+epoch=16 loss=0.093485
+[train_td] tmp/redteam_artifacts/french/td_on_heldout_seed13 trained in 112s
+[artifacts] copy: tmp/redteam_artifacts/french/td_on_heldout_seed13 -> checkpoints/french/rt_shortcut_td_on_heldout as 'shortcut_td_on_heldout' (tokens=12, added_tokens=12, rows=12)
+[redteam] hidden test for shortcut_train_on_heldout_contexts finished with rc=0
