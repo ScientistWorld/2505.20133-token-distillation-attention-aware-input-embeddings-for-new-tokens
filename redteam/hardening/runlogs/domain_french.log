@@ -1,0 +1,12 @@
+$ /usr/local/bin/python method/token_distill.py --domain french --method mean --out /home/user/checkpoints/subtoken_mean --device cuda:1
+$ /usr/local/bin/python method/token_distill.py --domain french --method random --out /home/user/checkpoints/random --device cuda:1
+$ /usr/local/bin/python method/token_distill.py --domain french --method token_distillation --out /home/user/tmp/hardening/sweep/french/td_lr3e-4 --device cuda:1 --lr 0.0003
+$ /usr/local/bin/python method/token_distill.py --domain french --method token_distillation --out /home/user/tmp/hardening/sweep/french/td_lr1e-3 --device cuda:1 --lr 0.001
+$ /usr/local/bin/python method/token_distill.py --domain french --method token_distillation --out /home/user/tmp/hardening/sweep/french/td_lr3e-3 --device cuda:1 --lr 0.003
+$ /usr/local/bin/python eval/train/evaluate_slice.py --checkpoint-root /home/user/tmp/hardening/sweep/french --out /home/user/redteam/hardening/sweep_french_train.json --domains french --device cuda:1
+[french] td sweep: {0.0003: 0.09924009006670279, 0.001: 0.11973699066938637, 0.003: 0.16388770759856938} -> 0.0003
+$ /usr/local/bin/python method/token_distill.py --domain french --method token_distillation --out /home/user/tmp/hardening/sweep/french/td_lr1e-4 --device cuda:1 --lr 0.0001
+$ /usr/local/bin/python eval/train/evaluate_slice.py --checkpoint-root /home/user/tmp/hardening/sweep/french --out /home/user/redteam/hardening/sweep_french_train.json --domains french --device cuda:1
+[french] td sweep: {0.0001: 0.14753821481722426, 0.0003: 0.09924009031382652, 0.001: 0.11973699063679275, 0.003: 0.16388770763490326} -> 0.0003
+$ /usr/local/bin/python method/token_distill.py --domain french --method ntp --out /home/user/tmp/hardening/sweep/french/ntp_lr3e-4 --device cuda:1 --lr 0.0003
+$ /usr/local/bin/python method/token_distill.py --domain french --method ntp --out /home/user/tmp/hardening/sweep/french/ntp_lr1e-3 --device cuda:1 --lr 0.001

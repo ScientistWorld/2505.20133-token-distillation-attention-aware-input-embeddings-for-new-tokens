@@ -1,0 +1,18 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9785.81it/s]
+[token_distillation] 46890 training sequences from 47275 snippets, 1891 tokens
+[token_distillation] step 200/2931 loss 0.33477 (46s)
+[token_distillation] step 400/2931 loss 0.18255 (71s)
+[token_distillation] step 600/2931 loss 0.11951 (97s)
+[token_distillation] step 800/2931 loss 0.10455 (122s)
+[token_distillation] step 1000/2931 loss 0.10169 (148s)
+[token_distillation] step 1200/2931 loss 0.10086 (173s)
+[token_distillation] step 1400/2931 loss 0.10490 (198s)
+[token_distillation] step 1600/2931 loss 0.10093 (223s)
+[token_distillation] step 1800/2931 loss 0.09917 (249s)
+[token_distillation] step 2000/2931 loss 0.09723 (274s)
+[token_distillation] step 2200/2931 loss 0.09583 (300s)
+[token_distillation] step 2400/2931 loss 0.09101 (325s)
+[token_distillation] step 2600/2931 loss 0.08616 (350s)
+[token_distillation] step 2800/2931 loss 0.08774 (375s)
+[token_distillation] step 2931/2931 loss 0.08829 (392s)
+wrote /home/user/tmp/hardening/sweep/biomedical/td_lr3e-3/biomedical/new_embeddings.pt

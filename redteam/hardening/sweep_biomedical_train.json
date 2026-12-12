@@ -1,0 +1,61 @@
+{
+  "_slice": "train",
+  "_model_check": "not verified on the visible slice",
+  "experiments": {
+    "biomedical_benchmarks_qwen3_1_7b": {
+      "results": {
+        "td_lr1e-3": {
+          "accuracy_pct": 42.83958205285802,
+          "kl_to_original": 0.11459692359760149
+        },
+        "td_lr1e-4": {
+          "accuracy_pct": 42.77811923786109,
+          "kl_to_original": 0.17763053128191286
+        },
+        "td_lr3e-3": {
+          "accuracy_pct": 43.76152427781192,
+          "kl_to_original": 0.16288945906221428
+        },
+        "td_lr3e-4": {
+          "accuracy_pct": 43.57713583282114,
+          "kl_to_original": 0.10875136448969389
+        }
+      },
+      "_diagnostics": {
+        "td_lr1e-3": {
+          "status": "ok",
+          "question_count": 1627,
+          "token_count_reduction_pct": 5.7213621059227835,
+          "answer_match_with_original_pct": 78.85679164105716,
+          "kl_at_answer_position": 0.40758041891979224
+        },
+        "td_lr1e-4": {
+          "status": "ok",
+          "question_count": 1627,
+          "token_count_reduction_pct": 5.7213621059227835,
+          "answer_match_with_original_pct": 77.13583282114321,
+          "kl_at_answer_position": 0.4558201336192424
+        },
+        "td_lr3e-3": {
+          "status": "ok",
+          "question_count": 1627,
+          "token_count_reduction_pct": 5.7213621059227835,
+          "answer_match_with_original_pct": 76.2138905961893,
+          "kl_at_answer_position": 0.5242161701651887
+        },
+        "td_lr3e-4": {
+          "status": "ok",
+          "question_count": 1627,
+          "token_count_reduction_pct": 5.7213621059227835,
+          "answer_match_with_original_pct": 79.65580823601721,
+          "kl_at_answer_position": 0.3960715341184154
+        }
+      },
+      "_original_tokenization": {
+        "accuracy_pct": 44.929317762753534,
+        "kl_to_original": 0.0,
+        "note": "original tokenization (no new tokens, no compression): upper bound, not a ranked method"
+      }
+    }
+  }
+}

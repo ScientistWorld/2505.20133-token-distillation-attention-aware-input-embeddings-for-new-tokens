@@ -1,0 +1,19 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9907.63it/s]
+[token_distillation] 49970 training sequences from 50000 snippets, 2000 tokens
+[token_distillation] step 200/3124 loss 0.38563 (51s)
+[token_distillation] step 400/3124 loss 0.21888 (77s)
+[token_distillation] step 600/3124 loss 0.12220 (103s)
+[token_distillation] step 800/3124 loss 0.08253 (128s)
+[token_distillation] step 1000/3124 loss 0.06686 (154s)
+[token_distillation] step 1200/3124 loss 0.05860 (180s)
+[token_distillation] step 1400/3124 loss 0.05719 (205s)
+[token_distillation] step 1600/3124 loss 0.05306 (231s)
+[token_distillation] step 1800/3124 loss 0.05373 (256s)
+[token_distillation] step 2000/3124 loss 0.04988 (282s)
+[token_distillation] step 2200/3124 loss 0.05086 (308s)
+[token_distillation] step 2400/3124 loss 0.04760 (333s)
+[token_distillation] step 2600/3124 loss 0.04640 (359s)
+[token_distillation] step 2800/3124 loss 0.04668 (385s)
+[token_distillation] step 3000/3124 loss 0.04509 (410s)
+[token_distillation] step 3124/3124 loss 0.04436 (426s)
+wrote /home/user/tmp/hardening/sweep/french/td_lr1e-3/french/new_embeddings.pt

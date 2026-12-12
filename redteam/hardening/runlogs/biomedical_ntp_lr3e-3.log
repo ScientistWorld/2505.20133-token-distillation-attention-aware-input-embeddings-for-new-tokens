@@ -1,0 +1,5 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9575.76it/s]
+[ntp] 46890 training sequences from 47275 snippets, 1891 tokens
+[ntp] step 200/2931 loss 2.99227 (40s)
+[ntp] step 400/2931 loss 2.91386 (60s)
+[ntp] step 600/2931 loss 2.88785 (79s)

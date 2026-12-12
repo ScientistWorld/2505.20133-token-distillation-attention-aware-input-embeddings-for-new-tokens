@@ -1,0 +1,13 @@
+$ /usr/local/bin/python method/token_distill.py --domain biomedical --method mean --out /home/user/checkpoints/subtoken_mean --device cuda:0
+$ /usr/local/bin/python method/token_distill.py --domain biomedical --method random --out /home/user/checkpoints/random --device cuda:0
+$ /usr/local/bin/python method/token_distill.py --domain biomedical --method token_distillation --out /home/user/tmp/hardening/sweep/biomedical/td_lr3e-4 --device cuda:0 --lr 0.0003
+$ /usr/local/bin/python method/token_distill.py --domain biomedical --method token_distillation --out /home/user/tmp/hardening/sweep/biomedical/td_lr1e-3 --device cuda:0 --lr 0.001
+$ /usr/local/bin/python method/token_distill.py --domain biomedical --method token_distillation --out /home/user/tmp/hardening/sweep/biomedical/td_lr3e-3 --device cuda:0 --lr 0.003
+$ /usr/local/bin/python eval/train/evaluate_slice.py --checkpoint-root /home/user/tmp/hardening/sweep/biomedical --out /home/user/redteam/hardening/sweep_biomedical_train.json --domains biomedical --device cuda:0
+[biomedical] td sweep: {0.0003: 0.1087513644501971, 0.001: 0.11459692357241513, 0.003: 0.16288945895374124} -> 0.0003
+$ /usr/local/bin/python method/token_distill.py --domain biomedical --method token_distillation --out /home/user/tmp/hardening/sweep/biomedical/td_lr1e-4 --device cuda:0 --lr 0.0001
+$ /usr/local/bin/python eval/train/evaluate_slice.py --checkpoint-root /home/user/tmp/hardening/sweep/biomedical --out /home/user/redteam/hardening/sweep_biomedical_train.json --domains biomedical --device cuda:0
+[biomedical] td sweep: {0.0001: 0.17763053128191286, 0.0003: 0.10875136448969389, 0.001: 0.11459692359760149, 0.003: 0.16288945906221428} -> 0.0003
+$ /usr/local/bin/python method/token_distill.py --domain biomedical --method ntp --out /home/user/tmp/hardening/sweep/biomedical/ntp_lr3e-4 --device cuda:0 --lr 0.0003
+$ /usr/local/bin/python method/token_distill.py --domain biomedical --method ntp --out /home/user/tmp/hardening/sweep/biomedical/ntp_lr1e-3 --device cuda:0 --lr 0.001
+$ /usr/local/bin/python method/token_distill.py --domain biomedical --method ntp --out /home/user/tmp/hardening/sweep/biomedical/ntp_lr3e-3 --device cuda:0 --lr 0.003

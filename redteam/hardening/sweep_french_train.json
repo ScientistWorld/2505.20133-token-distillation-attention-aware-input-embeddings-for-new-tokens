@@ -1,0 +1,61 @@
+{
+  "_slice": "train",
+  "_model_check": "not verified on the visible slice",
+  "experiments": {
+    "french_benchmarks_qwen3_1_7b": {
+      "results": {
+        "td_lr1e-3": {
+          "accuracy_pct": 49.91394148020654,
+          "kl_to_original": 0.11973699063679275
+        },
+        "td_lr1e-4": {
+          "accuracy_pct": 49.34021801491681,
+          "kl_to_original": 0.14753821481722426
+        },
+        "td_lr3e-3": {
+          "accuracy_pct": 48.709122203098104,
+          "kl_to_original": 0.16388770763490326
+        },
+        "td_lr3e-4": {
+          "accuracy_pct": 49.51233505450373,
+          "kl_to_original": 0.09924009031382652
+        }
+      },
+      "_diagnostics": {
+        "td_lr1e-3": {
+          "status": "ok",
+          "question_count": 1743,
+          "token_count_reduction_pct": 12.204327182475451,
+          "answer_match_with_original_pct": 85.65691336775674,
+          "kl_at_answer_position": 0.12299837638881556
+        },
+        "td_lr1e-4": {
+          "status": "ok",
+          "question_count": 1743,
+          "token_count_reduction_pct": 12.204327182475451,
+          "answer_match_with_original_pct": 83.76362593230063,
+          "kl_at_answer_position": 0.12350533819678322
+        },
+        "td_lr3e-3": {
+          "status": "ok",
+          "question_count": 1743,
+          "token_count_reduction_pct": 12.204327182475451,
+          "answer_match_with_original_pct": 81.98508318990247,
+          "kl_at_answer_position": 0.16006429202489159
+        },
+        "td_lr3e-4": {
+          "status": "ok",
+          "question_count": 1743,
+          "token_count_reduction_pct": 12.204327182475451,
+          "answer_match_with_original_pct": 85.42742398164084,
+          "kl_at_answer_position": 0.11453074686644932
+        }
+      },
+      "_original_tokenization": {
+        "accuracy_pct": 50.258175559380376,
+        "kl_to_original": 0.0,
+        "note": "original tokenization (no new tokens, no compression): upper bound, not a ranked method"
+      }
+    }
+  }
+}

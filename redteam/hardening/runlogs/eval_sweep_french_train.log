@@ -1,0 +1,15 @@
+[train] 3 method(s) under /home/user/tmp/hardening/sweep/french: ['td_lr1e-3', 'td_lr3e-3', 'td_lr3e-4']
+[train] base model check: not verified on the visible slice
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 10304.68it/s]
+[train] french_benchmarks_qwen3_1_7b td_lr1e-3: {'accuracy_pct': 49.91394148020654, 'kl_to_original': 0.11973699066938637} ok
+[train] french_benchmarks_qwen3_1_7b td_lr3e-3: {'accuracy_pct': 48.709122203098104, 'kl_to_original': 0.16388770759856938} ok
+[train] french_benchmarks_qwen3_1_7b td_lr3e-4: {'accuracy_pct': 49.51233505450373, 'kl_to_original': 0.09924009006670279} ok
+[train] wrote /home/user/redteam/hardening/sweep_french_train.json
+[train] 4 method(s) under /home/user/tmp/hardening/sweep/french: ['td_lr1e-3', 'td_lr1e-4', 'td_lr3e-3', 'td_lr3e-4']
+[train] base model check: not verified on the visible slice
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 10083.24it/s]
+[train] french_benchmarks_qwen3_1_7b td_lr1e-3: {'accuracy_pct': 49.91394148020654, 'kl_to_original': 0.11973699063679275} ok
+[train] french_benchmarks_qwen3_1_7b td_lr1e-4: {'accuracy_pct': 49.34021801491681, 'kl_to_original': 0.14753821481722426} ok
+[train] french_benchmarks_qwen3_1_7b td_lr3e-3: {'accuracy_pct': 48.709122203098104, 'kl_to_original': 0.16388770763490326} ok
+[train] french_benchmarks_qwen3_1_7b td_lr3e-4: {'accuracy_pct': 49.51233505450373, 'kl_to_original': 0.09924009031382652} ok
+[train] wrote /home/user/redteam/hardening/sweep_french_train.json
