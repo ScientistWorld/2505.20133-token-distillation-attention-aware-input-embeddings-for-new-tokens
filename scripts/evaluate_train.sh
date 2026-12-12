@@ -1,32 +1,11 @@
 #!/bin/bash
-# Evaluate the visible train slice of the gym. Mirrors scripts/evaluate.sh's
-# artifact/output contract, but writes scoring/scores_train.json.
-
+# Visible development slice: same measurement as the hidden test on disjoint questions
+# (eval/train/data). Scores every method under checkpoints/ and writes scoring/scores_train.json.
+# Optional env: CHECKPOINT_ROOT, EVAL_DEVICE, EVAL_DOMAINS (default biomedical,french).
 set -euo pipefail
-
 cd /home/user
-export PYTHONPATH=/home/user:${PYTHONPATH:-}
-
-MODEL_PATH="${MODEL_PATH:-data/downloads/Qwen3-1.7B}"
 CHECKPOINT_ROOT="${CHECKPOINT_ROOT:-checkpoints}"
-SCORES_PATH="${SCORES_PATH:-scoring/scores_train.json}"
-EXTRA_ARTIFACTS="${EXTRA_ARTIFACTS:-}"
-
-if [ "$#" -ge 1 ] && [ -n "${1:-}" ]; then
-  CHECKPOINT_ROOT="$1"
-fi
-if [ "$#" -ge 2 ]; then
-  EXTRA_ARTIFACTS="${EXTRA_ARTIFACTS:+$EXTRA_ARTIFACTS }$2"
-fi
-
-EXTRA_ARGS=()
-if [ -n "$EXTRA_ARTIFACTS" ]; then
-  read -r -a EXTRA_ARTIFACT_ARRAY <<< "$EXTRA_ARTIFACTS"
-  EXTRA_ARGS=(--extra-artifacts "${EXTRA_ARTIFACT_ARRAY[@]}")
-fi
-
-python eval/train/evaluate_slice.py \
-  --model "$MODEL_PATH" \
-  --checkpoint-root "$CHECKPOINT_ROOT" \
-  --out "$SCORES_PATH" \
-  "${EXTRA_ARGS[@]}"
+EVAL_DEVICE="${EVAL_DEVICE:-cuda}"
+EVAL_DOMAINS="${EVAL_DOMAINS:-biomedical,french}"
+python eval/train/evaluate_slice.py --checkpoint-root "$CHECKPOINT_ROOT" --out scoring/scores_train.json \
+  --device "$EVAL_DEVICE" --domains "$EVAL_DOMAINS"

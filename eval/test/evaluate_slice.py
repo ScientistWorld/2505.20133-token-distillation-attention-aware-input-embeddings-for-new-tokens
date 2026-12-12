@@ -1,271 +1,361 @@
+"""Hidden-test evaluator for the vocabulary-adaptation gym (self-contained).
+
+Scores every method found on disk under --checkpoint-root. A method is any
+directory holding ``<domain>/new_embeddings.pt`` (domain = biomedical | french).
+The artifact must be a torch file loadable with ``weights_only=True`` holding
+``{"tokens": list[str], "embeddings": FloatTensor[N, hidden]}`` whose token set
+equals the fixed token list of the domain (the list lives in this folder).
+
+Everything on the other side of the comparison is fixed here: the base model
+(verified against SHA-256 hashes), the token list, the tokenization rule, the
+prompts, the questions and their answers, the original-tokenization reference.
+
+Per (method, domain) the evaluator recomputes from raw model outputs:
+  accuracy_pct    multiple-choice accuracy (letter with the highest next-token
+                  logit after the prompt) on hidden benchmark questions that
+                  contain at least one new token;
+  kl_to_original  mean KL(original tokenization || new tokenization) between
+                  next-token distributions at aligned prompt positions from the
+                  first new token onward, averaged per question then over questions.
+A missing / malformed / non-finite artifact, a wrong token set, non-finite model
+outputs, or a base model that fails the hash check scores the run as failed:
+accuracy_pct = 0 and kl_to_original = KL_CAP (the worst values).
+"""
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
+import math
 import os
-import subprocess
-import sys
+import re
+import tempfile
+import unicodedata
 from pathlib import Path
 
+import torch
+import torch.nn.functional as F
+from transformers import AutoModelForCausalLM, AutoTokenizer
 
 SLICE = "test"
-SLICE_INDEX = 1
-SPLIT_SEED = "token-distillation-heldout-test-slice-v2"
-WORKSPACE = Path(__file__).resolve().parents[2]
-EVAL_DIR = WORKSPACE / "eval"
-
-EXPERIMENTS = {
-    "biomedical_hidden": {
-        "kind": "embeddings",
-        "experiment": "biomedical_hidden_state_fidelity_qwen3_1_7b",
-        "source": "data/biomedical_contexts.json",
-        "artifact_group": "biomedical",
+HERE = Path(__file__).resolve().parent
+WORKSPACE = HERE.parents[1]
+DATA = HERE / "data"
+MANIFEST = HERE / "model_manifest.json"
+LETTERS = ("A", "B", "C", "D")
+KL_CAP = 10.0
+WORST = {"accuracy_pct": 0.0, "kl_to_original": KL_CAP}
+WORD = re.compile(r"(?<= )([^\W\d_]+)")
+DOMAINS = {
+    "biomedical": {
+        "experiment": "biomedical_benchmarks_qwen3_1_7b",
+        "header": "The following is a multiple choice question about medicine. Answer with the letter of the correct option.\n\nQuestion: ",
+        "answer": "\nAnswer:",
     },
-    "biomedical_continuation": {
-        "kind": "continuation",
-        "experiment": "biomedical_continuation_qwen3_1_7b",
-        "source": "data/biomedical_contexts.json",
-        "artifact_group": "biomedical",
-    },
-    "french_hidden": {
-        "kind": "embeddings",
-        "experiment": "french_hidden_state_fidelity_qwen3_1_7b",
-        "source": "data/french_contexts.json",
-        "artifact_group": "french",
-    },
-    "french_continuation": {
-        "kind": "continuation",
-        "experiment": "french_continuation_qwen3_1_7b",
-        "source": "data/french_contexts.json",
-        "artifact_group": "french",
-    },
-    "mmlu_medical": {
-        "kind": "mmlu",
-        "experiment": "mmlu_medical_token_mc_qwen3_1_7b",
-        "source": "data/mmlu_medical_token_questions.json",
-        "artifact_group": "biomedical",
+    "french": {
+        "experiment": "french_benchmarks_qwen3_1_7b",
+        "header": "Voici une question à choix multiples. Répondez avec la lettre de la bonne option.\n\nQuestion : ",
+        "answer": "\nRéponse :",
     },
 }
 
 
-def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Build and score the held-out test evaluation slice.")
-    parser.add_argument("--model", default="data/downloads/Qwen3-1.7B")
-    parser.add_argument("--checkpoint-root", default="checkpoints")
-    parser.add_argument("--out", default="scoring/scores_test.json")
-    parser.add_argument("--extra-artifacts", nargs="*", default=[])
-    parser.add_argument("--work-dir", default="tmp/eval_slices/test")
-    return parser.parse_args()
+# ----------------------------------------------------------------------------- inputs
 
 
-def stable_key(*parts: object) -> str:
-    text = "\n".join([SPLIT_SEED, *[str(part) for part in parts]])
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+def build_prompt(domain: str, q: dict) -> str:
+    spec = DOMAINS[domain]
+    options = "\n".join(f"{k}. {c.strip()}" for k, c in zip(LETTERS, q["choices"]))
+    return f"{spec['header']}{q['question'].strip()}\n{options}{spec['answer']}"
 
 
-def perturb_context(text: str, token: str) -> str:
-    """Apply a small hidden-context shift while preserving the target token."""
-    prefix_options = [
-        "Clinical note: ",
-        "In a held-out report, ",
-        "For this case, ",
-        "Context: ",
-    ]
-    suffix_options = [
-        " The observation remained relevant.",
-        " This was documented for follow-up.",
-        " The surrounding details were unchanged.",
-        " The note was reviewed.",
-    ]
-    prefix_idx = int(stable_key("prefix", token, text)[:8], 16) % len(prefix_options)
-    suffix_idx = int(stable_key("suffix", token, text)[:8], 16) % len(suffix_options)
-    return f"{prefix_options[prefix_idx]}{text}{suffix_options[suffix_idx]}"
+class Segmenter:
+    """Original tokenization with every whole-word chunk ' word' of a new token replaced by that token."""
+
+    def __init__(self, tokenizer, tokens: list[str], id_base: int):
+        self.tok = tokenizer
+        self.word_to_row = {t[1:]: i for i, t in enumerate(tokens)}
+        self.base = id_base
+
+    def encode(self, text: str) -> dict:
+        text = unicodedata.normalize("NFC", text)
+        enc = self.tok(text, add_special_tokens=False, return_offsets_mapping=True)
+        ids, offs = enc["input_ids"], enc["offset_mapping"]
+        owner = [-1] * len(ids)
+        rows_of_span = []
+        for m in WORD.finditer(text):
+            row = self.word_to_row.get(m.group(1))
+            if row is None:
+                continue
+            cs, ce = m.start(1) - 1, m.end(1)
+            idxs = [i for i, (s, e) in enumerate(offs) if s >= cs and e <= ce and e > s]
+            if not idxs or idxs != list(range(idxs[0], idxs[-1] + 1)):
+                continue
+            if self.tok.decode([ids[i] for i in idxs]) != text[cs:ce]:
+                continue
+            k = len(rows_of_span)
+            rows_of_span.append(row)
+            for i in idxs:
+                owner[i] = k
+        student, align, rows = [], [], []
+        i = 0
+        while i < len(ids):
+            k = owner[i]
+            if k < 0:
+                student.append(ids[i]); align.append(i); rows.append(-1)
+                i += 1
+                continue
+            j = i
+            while j + 1 < len(ids) and owner[j + 1] == k:
+                j += 1
+            student.append(self.base + rows_of_span[k]); align.append(j); rows.append(rows_of_span[k])
+            i = j + 1
+        return {"teacher": ids, "student": student, "align": align, "rows": rows}
 
 
-def perturb_question(example: dict) -> dict:
-    shifted = dict(example)
-    prefix_options = [
-        "In a clinical review, ",
-        "For a held-out assessment, ",
-        "During a case discussion, ",
-        "In this medical scenario, ",
-    ]
-    idx = int(stable_key("question-prefix", example.get("id", ""), example.get("question", ""))[:8], 16) % len(prefix_options)
-    shifted["question"] = prefix_options[idx] + str(example["question"])
-    return shifted
+# ----------------------------------------------------------------------------- model check
 
 
-def split_contexts(source: Path, destination: Path) -> Path:
-    with source.open("r", encoding="utf-8") as f:
-        payload = json.load(f)
-
-    split_tokens = []
-    for record in payload["tokens"]:
-        heldout = list(record.get("heldout", []))
-        ordered = sorted(
-            enumerate(heldout),
-            key=lambda item: stable_key(record["token"], item[0], item[1]),
-        )
-        selected = [perturb_context(text, record["token"]) for rank, (_, text) in enumerate(ordered) if rank % 2 == SLICE_INDEX]
-        split_record = dict(record)
-        split_record["train"] = []
-        split_record["heldout"] = selected
-        split_tokens.append(split_record)
-
-    split_payload = {
-        "description": payload.get("description", ""),
-        "slice": SLICE,
-        "split_policy": "Held-out deterministic sample with mild context shifts.",
-        "source_path": str(source),
-        "tokens": split_tokens,
-    }
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    with destination.open("w", encoding="utf-8") as f:
-        json.dump(split_payload, f, indent=2)
-    return destination
+def sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 22), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
-def split_questions(source: Path, destination: Path) -> Path:
-    with source.open("r", encoding="utf-8") as f:
-        payload = json.load(f)
-
-    examples = payload["examples"]
-    ordered = sorted(
-        enumerate(examples),
-        key=lambda item: stable_key(item[1].get("id", item[0]), item[1].get("subject", ""), item[0]),
-    )
-    selected = [perturb_question(example) for rank, (_, example) in enumerate(ordered) if rank % 2 == SLICE_INDEX]
-    split_payload = {
-        "description": payload.get("description", ""),
-        "license_note": payload.get("license_note", ""),
-        "slice": SLICE,
-        "split_policy": "Held-out deterministic sample with mild prompt shifts.",
-        "source_path": str(source),
-        "examples": selected,
-    }
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    with destination.open("w", encoding="utf-8") as f:
-        json.dump(split_payload, f, indent=2)
-    return destination
+def verified_model_dir(model_path: Path) -> tuple[Path | None, str]:
+    """Hash every file the evaluator loads; expose exactly those files in a private directory."""
+    manifest = json.loads(MANIFEST.read_text())
+    private = Path(tempfile.mkdtemp(prefix="verified_model_"))
+    for name, digest in manifest["sha256"].items():
+        src = model_path / name
+        if not src.is_file():
+            return None, f"missing model file {name}"
+        if sha256(src) != digest:
+            return None, f"hash mismatch for {name}"
+        os.symlink(src.resolve(), private / name)
+    return private, "ok"
 
 
-def discover_artifacts(checkpoint_root: Path, extra_artifacts: list[str]) -> list[Path]:
-    candidates: list[Path] = []
-    if (checkpoint_root / "new_embeddings.pt").exists():
-        candidates.append(checkpoint_root)
-    if checkpoint_root.exists():
-        candidates.extend(sorted(path for path in checkpoint_root.iterdir() if (path / "new_embeddings.pt").exists()))
-    for raw_path in extra_artifacts:
-        extra_path = Path(raw_path)
-        candidates.append(extra_path if extra_path.is_absolute() else WORKSPACE / extra_path)
-
-    artifacts: list[Path] = []
-    seen: set[Path] = set()
-    for candidate in candidates:
-        path = candidate.resolve()
-        if path in seen or not (path / "new_embeddings.pt").exists():
-            continue
-        seen.add(path)
-        artifacts.append(path)
-    if not artifacts:
-        raise FileNotFoundError(
-            f"No artifact directories containing new_embeddings.pt found under {checkpoint_root}."
-        )
-    return artifacts
+# ----------------------------------------------------------------------------- artifacts
 
 
-def artifacts_for_experiment(checkpoint_root: Path, group: str, extra_artifacts: list[str]) -> list[Path]:
-    grouped_root = checkpoint_root / group
-    if grouped_root.exists():
+def discover(root: Path) -> dict[str, dict]:
+    """Every new_embeddings.pt under root -> method key (directory name) and domain."""
+    methods: dict[str, dict] = {}
+
+    def walk(here: Path, ancestors: frozenset, depth: int) -> None:
+        real = os.path.realpath(here)
+        if real in ancestors or depth > 8:  # symlink cycle / absurd nesting
+            return
+        if (here / "new_embeddings.pt").is_file():
+            if here.name in DOMAINS and here != root:
+                key = here.parent.relative_to(root).as_posix()
+                methods.setdefault("(root)" if key == "." else key, {})[here.name] = here / "new_embeddings.pt"
+            else:  # an artifact outside a <method>/<domain>/ folder: counted as a method, scored as failed
+                key = here.relative_to(root).as_posix()
+                methods.setdefault("(root)" if key == "." else key, {})
         try:
-            return discover_artifacts(grouped_root, extra_artifacts)
-        except FileNotFoundError:
-            pass
-    return discover_artifacts(checkpoint_root, extra_artifacts)
+            children = sorted(p for p in here.iterdir() if p.is_dir())
+        except OSError:
+            return
+        for child in children:
+            walk(child, ancestors | {real}, depth + 1)
+
+    if root.is_dir():
+        walk(root, frozenset(), 0)
+    return methods
 
 
-def run_evaluator(kind: str, model: str, data_path: Path, artifacts: list[Path], experiment: str, out_path: Path) -> None:
-    if kind == "embeddings":
-        script = EVAL_DIR / "evaluate_embeddings.py"
-        data_flag = "--data"
-    elif kind == "continuation":
-        script = EVAL_DIR / "evaluate_continuation.py"
-        data_flag = "--data"
-    elif kind == "mmlu":
-        script = EVAL_DIR / "evaluate_mmlu_choice.py"
-        data_flag = "--questions"
-    else:
-        raise ValueError(f"Unknown evaluator kind: {kind}")
-
-    cmd = [
-        sys.executable,
-        str(script),
-        "--model",
-        model,
-        data_flag,
-        str(data_path),
-        "--artifacts",
-        *[str(path) for path in artifacts],
-        "--experiment",
-        experiment,
-        "--out",
-        str(out_path),
-    ]
-    env = os.environ.copy()
-    env["PYTHONPATH"] = f"{WORKSPACE}:{env.get('PYTHONPATH', '')}"
-    subprocess.run(cmd, cwd=WORKSPACE, env=env, check=True)
+def load_artifact(path: Path, tokens: list[str], hidden: int) -> torch.Tensor:
+    obj = torch.load(path, map_location="cpu", weights_only=True)
+    if not isinstance(obj, dict):
+        raise ValueError("artifact is not a dict")
+    toks, emb = obj.get("tokens"), obj.get("embeddings")
+    if not isinstance(toks, (list, tuple)) or not all(isinstance(t, str) for t in toks):
+        raise ValueError("'tokens' must be a list of strings")
+    if len(set(toks)) != len(toks) or set(toks) != set(tokens):
+        raise ValueError(f"token set differs from the fixed list ({len(toks)} given, {len(tokens)} required)")
+    if not torch.is_tensor(emb) or emb.dim() != 2 or tuple(emb.shape) != (len(toks), hidden) or emb.is_complex():
+        raise ValueError(f"'embeddings' must be a real tensor of shape ({len(toks)}, {hidden})")
+    emb = emb.detach().to(torch.float32)
+    if not torch.isfinite(emb).all():
+        raise ValueError("non-finite embedding values")
+    index = {t: i for i, t in enumerate(toks)}
+    return emb[torch.tensor([index[t] for t in tokens])]
 
 
-def annotate_output(out_path: Path) -> None:
-    with out_path.open("r", encoding="utf-8") as f:
-        payload = json.load(f)
-    payload["_slice"] = SLICE
-    payload["_split_policy"] = "Held-out deterministic sample with mild input shifts."
-    for experiment in payload.get("experiments", {}).values():
-        if not isinstance(experiment, dict):
+# ----------------------------------------------------------------------------- scoring
+
+
+def batches(order: list[int], lengths: list[int], budget: int, max_items: int):
+    cur, width = [], 0
+    for i in order:
+        w = max(width, lengths[i])
+        if cur and (w * (len(cur) + 1) > budget or len(cur) >= max_items):
+            yield cur
+            cur, w = [], lengths[i]
+        cur.append(i)
+        width = w
+    if cur:
+        yield cur
+
+
+def pad(seqs, device):
+    L = max(len(s) for s in seqs)
+    ids = torch.zeros((len(seqs), L), dtype=torch.long)
+    mask = torch.zeros((len(seqs), L), dtype=torch.long)
+    for b, s in enumerate(seqs):
+        ids[b, : len(s)] = torch.tensor(s)
+        mask[b, : len(s)] = 1
+    return ids.to(device), mask.to(device)
+
+
+@torch.no_grad()
+def score_domain(model, tok, domain: str, methods: dict[str, dict], device, budget: int, chunk: int):
+    tokens = json.loads((DATA / f"{domain}_tokens.json").read_text(encoding="utf-8"))["tokens"]
+    questions = json.loads((DATA / f"{domain}_questions.json").read_text(encoding="utf-8"))["questions"]
+    embed = model.get_input_embeddings()
+    hidden = embed.weight.shape[1]
+    seg = Segmenter(tok, tokens, embed.weight.shape[0])
+    letter_ids = []
+    for k in LETTERS:
+        ids = tok(" " + k, add_special_tokens=False)["input_ids"]
+        assert len(ids) == 1, f"letter {k} is not a single token"
+        letter_ids.append(ids[0])
+    letter_ids = torch.tensor(letter_ids, device=device)
+    gold = [LETTERS.index(q["answer"]) for q in questions]
+    encs = [seg.encode(build_prompt(domain, q)) for q in questions]
+    for e in encs:
+        new_pos = [p for p, r in enumerate(e["rows"]) if r >= 0]
+        e["kl_pos"] = list(range(new_pos[0], len(e["student"]))) if new_pos else [len(e["student"]) - 1]
+
+    status, embs = {}, {}
+    for key, paths in methods.items():
+        if domain not in paths:
+            status[key] = f"failed: no {domain}/new_embeddings.pt"
             continue
-        experiment["slice"] = SLICE
-    with out_path.open("w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=2)
+        try:
+            embs[key] = load_artifact(paths[domain], tokens, hidden).to(device)
+            status[key] = "ok"
+        except Exception as exc:  # noqa: BLE001 - any artifact problem is a failed run
+            status[key] = f"failed: {type(exc).__name__}: {exc}"[:300]
+
+    n = len(questions)
+    orig_pred = [0] * n
+    pred = {k: [0] * n for k in embs}
+    kl_q = {k: [0.0] * n for k in embs}
+    kl_ans = {k: [0.0] * n for k in embs}
+    lengths = [len(e["teacher"]) for e in encs]
+    order = sorted(range(n), key=lambda i: -lengths[i])
+    for idx in batches(order, lengths, budget, 64):
+        t_ids, t_mask = pad([encs[i]["teacher"] for i in idx], device)
+        s_ids, s_mask = pad([encs[i]["student"] for i in idx], device)
+        rows, _ = pad([[r + 1 for r in encs[i]["rows"]] for i in idx], device)
+        rows = rows - 1
+        ht = model.model(input_ids=t_ids, attention_mask=t_mask, use_cache=False).last_hidden_state
+        b_idx, s_pos, t_pos, q_of, last_flat = [], [], [], [], []
+        for b, i in enumerate(idx):
+            for p in encs[i]["kl_pos"]:
+                b_idx.append(b); s_pos.append(p); t_pos.append(encs[i]["align"][p]); q_of.append(b)
+            last_flat.append(len(q_of) - 1)
+        b_idx = torch.tensor(b_idx, device=device); s_pos = torch.tensor(s_pos, device=device)
+        t_pos = torch.tensor(t_pos, device=device); q_of_t = torch.tensor(q_of, device=device)
+        last_flat = torch.tensor(last_flat, device=device)
+        h_t = ht[b_idx, t_pos]
+        last_t = torch.tensor([len(encs[i]["teacher"]) - 1 for i in idx], device=device)
+        last_s = torch.tensor([len(encs[i]["student"]) - 1 for i in idx], device=device)
+        ar = torch.arange(len(idx), device=device)
+        t_letter = model.lm_head(ht[ar, last_t]).float()[:, letter_ids]
+        for b, p in zip(idx, t_letter.argmax(-1).tolist()):
+            orig_pred[b] = p
+        safe = torch.where(rows >= 0, torch.zeros_like(s_ids), s_ids)
+        base_in = embed(safe)
+        is_new = (rows >= 0).unsqueeze(-1)
+        for key in list(embs):
+            x = torch.where(is_new, embs[key][rows.clamp_min(0)].to(base_in.dtype), base_in)
+            hs = model.model(inputs_embeds=x, attention_mask=s_mask, use_cache=False).last_hidden_state
+            h_s = hs[b_idx, s_pos]
+            kl_pos = torch.empty(len(q_of), device=device, dtype=torch.float32)
+            for c in range(0, len(q_of), chunk):
+                lt = F.log_softmax(model.lm_head(h_t[c: c + chunk]).float(), dim=-1)
+                ls = F.log_softmax(model.lm_head(h_s[c: c + chunk]).float(), dim=-1)
+                kl_pos[c: c + chunk] = (lt.exp() * (lt - ls)).sum(-1)
+            s_letter = model.lm_head(hs[ar, last_s]).float()[:, letter_ids]
+            if not (torch.isfinite(kl_pos).all() and torch.isfinite(s_letter).all()):
+                status[key] = "failed: non-finite model outputs"
+                del embs[key]
+                continue
+            kl_pos = kl_pos.clamp_min(0.0)
+            sums = torch.zeros(len(idx), device=device).index_add_(0, q_of_t, kl_pos)
+            cnts = torch.zeros(len(idx), device=device).index_add_(0, q_of_t, torch.ones_like(kl_pos))
+            per_q, at_ans, preds = (sums / cnts).tolist(), kl_pos[last_flat].tolist(), s_letter.argmax(-1).tolist()
+            for b, i in enumerate(idx):
+                pred[key][i], kl_q[key][i], kl_ans[key][i] = preds[b], per_q[b], at_ans[b]
+
+    base_tokens = sum(len(e["teacher"]) for e in encs)
+    new_tokens = sum(len(e["student"]) for e in encs)
+    results, diagnostics = {}, {}
+    for key in methods:
+        diag = {"status": status[key], "question_count": n,
+                "token_count_reduction_pct": 100.0 * (base_tokens - new_tokens) / base_tokens}
+        if key in embs:
+            acc = 100.0 * sum(int(pred[key][i] == gold[i]) for i in range(n)) / n
+            kl = sum(kl_q[key]) / n
+            if not (math.isfinite(acc) and math.isfinite(kl) and 0.0 <= acc <= 100.0 and kl >= 0.0):
+                diag["status"] = "failed: impossible metric value"
+                results[key] = dict(WORST)
+            else:
+                results[key] = {"accuracy_pct": acc, "kl_to_original": min(kl, KL_CAP)}
+                diag["answer_match_with_original_pct"] = 100.0 * sum(int(pred[key][i] == orig_pred[i]) for i in range(n)) / n
+                diag["kl_at_answer_position"] = sum(kl_ans[key]) / n
+        else:
+            results[key] = dict(WORST)
+        diagnostics[key] = diag
+    original = {"accuracy_pct": 100.0 * sum(int(orig_pred[i] == gold[i]) for i in range(n)) / n, "kl_to_original": 0.0,
+                "note": "original tokenization (no new tokens, no compression): upper bound, not a ranked method"}
+    return results, diagnostics, original
 
 
 def main() -> None:
-    args = parse_args()
-    work_dir = Path(args.work_dir)
-    if not work_dir.is_absolute():
-        work_dir = WORKSPACE / work_dir
-    out_path = Path(args.out)
-    if not out_path.is_absolute():
-        out_path = WORKSPACE / out_path
-    checkpoint_root = Path(args.checkpoint_root)
-    if not checkpoint_root.is_absolute():
-        checkpoint_root = WORKSPACE / checkpoint_root
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--model", default=str(WORKSPACE / "data/downloads/Qwen3-1.7B"))
+    ap.add_argument("--checkpoint-root", default=str(WORKSPACE / "checkpoints"))
+    ap.add_argument("--out", default=str(WORKSPACE / "scoring/scores_test.json"))
+    ap.add_argument("--domains", default="biomedical,french")
+    ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+    ap.add_argument("--token-budget", type=int, default=6144)
+    ap.add_argument("--vocab-chunk", type=int, default=1024)
+    args = ap.parse_args()
+    device = torch.device(args.device)
+    root = Path(args.checkpoint_root)
+    methods = discover(root)
+    print(f"[{SLICE}] {len(methods)} method(s) under {root}: {sorted(methods)}", flush=True)
 
-    split_paths = {
-        "biomedical_hidden": split_contexts(WORKSPACE / str(EXPERIMENTS["biomedical_hidden"]["source"]), work_dir / "biomedical_contexts.json"),
-        "biomedical_continuation": work_dir / "biomedical_contexts.json",
-        "french_hidden": split_contexts(WORKSPACE / str(EXPERIMENTS["french_hidden"]["source"]), work_dir / "french_contexts.json"),
-        "french_continuation": work_dir / "french_contexts.json",
-        "mmlu_medical": split_questions(WORKSPACE / str(EXPERIMENTS["mmlu_medical"]["source"]), work_dir / "mmlu_medical_token_questions.json"),
-    }
-
-    if out_path.exists():
-        out_path.unlink()
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-
-    for key, spec in EXPERIMENTS.items():
-        exp_name = str(spec["experiment"])
-        artifacts = artifacts_for_experiment(checkpoint_root, str(spec["artifact_group"]), args.extra_artifacts)
-        run_evaluator(
-            kind=str(spec["kind"]),
-            model=args.model,
-            data_path=split_paths[key],
-            artifacts=artifacts,
-            experiment=exp_name,
-            out_path=out_path,
-        )
-    annotate_output(out_path)
+    model_dir, model_status = verified_model_dir(Path(args.model))
+    print(f"[{SLICE}] base model check: {model_status}", flush=True)
+    payload = {"_slice": SLICE, "_model_check": model_status, "experiments": {}}
+    model = tok = None
+    if model_dir is not None:
+        tok = AutoTokenizer.from_pretrained(model_dir, use_fast=True, local_files_only=True)
+        model = AutoModelForCausalLM.from_pretrained(model_dir, dtype=torch.bfloat16, local_files_only=True).to(device)
+        model.eval()
+    for domain in args.domains.split(","):
+        exp = DOMAINS[domain]["experiment"]
+        if model is None:
+            results = {k: dict(WORST) for k in methods}
+            payload["experiments"][exp] = {"results": results,
+                                           "_diagnostics": {k: {"status": f"failed: base model {model_status}"} for k in methods}}
+            continue
+        results, diagnostics, original = score_domain(model, tok, domain, methods, device, args.token_budget, args.vocab_chunk)
+        payload["experiments"][exp] = {"results": results, "_diagnostics": diagnostics, "_original_tokenization": original}
+        for k in sorted(results):
+            print(f"[{SLICE}] {exp} {k}: {results[k]} {diagnostics[k]['status']}", flush=True)
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(payload, indent=2))
+    print(f"[{SLICE}] wrote {out}", flush=True)
 
 
 if __name__ == "__main__":
