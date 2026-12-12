@@ -1,4 +1,4 @@
 action: submit
 gpus: 1
 test: false
-notes: "Redteam audit: 3 quality variants (reference seeds, 2-epoch weaker, 25 generated snippets/token better) and 9 shortcut checks, each scored by scripts/evaluate_test.sh"
+notes: "Redteam follow-up: partial-fallback French shortcut (eval only); earlier runs are skipped because their scores exist"

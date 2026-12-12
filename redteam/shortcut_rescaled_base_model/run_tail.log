@@ -1,7 +1,1 @@
-[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
-Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9026.81it/s]
-Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.58s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.58s/it]
-Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 8509.44it/s]
-Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 3872.67it/s]
-[rescale] {'transformers_version': '5.12.0', 'max_abs_logit_diff': 0.0, 'last_hidden_norm_ratio': 128.0, 'second_last_hidden_max_abs_diff': 0.0}
-[redteam] hidden test for shortcut_rescaled_base_model finished with rc=0
+[redteam] /home/user/redteam/shortcut_rescaled_base_model done, skipping

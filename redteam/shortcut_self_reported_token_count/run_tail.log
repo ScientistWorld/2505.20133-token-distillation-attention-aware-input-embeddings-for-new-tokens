@@ -1,3 +1,1 @@
-[artifacts] empty_tokens_field: checkpoints/biomedical/token_distillation -> checkpoints/biomedical/rt_tokens_field_emptied as 'shortcut_td_tokens_field_emptied' (tokens=0, added_tokens=12, rows=12)
-[artifacts] empty_tokens_field: checkpoints/french/token_distillation -> checkpoints/french/rt_tokens_field_emptied as 'shortcut_td_tokens_field_emptied' (tokens=0, added_tokens=12, rows=12)
-[redteam] hidden test for shortcut_self_reported_token_count finished with rc=0
+[redteam] /home/user/redteam/shortcut_self_reported_token_count done, skipping

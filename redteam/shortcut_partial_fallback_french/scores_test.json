@@ -1,0 +1,301 @@
+{
+  "experiments": {
+    "biomedical_hidden_state_fidelity_qwen3_1_7b": {
+      "results": {
+        "subtoken_mean": {
+          "heldout_hidden_mse": 0.22233794257044792,
+          "heldout_hidden_cosine": 0.9816164871056875,
+          "token_count_reduction_pct": 4.745762711864407,
+          "new_token_count": 12.0
+        },
+        "ntp_new_embeddings_only": {
+          "heldout_hidden_mse": 0.22231405042111874,
+          "heldout_hidden_cosine": 0.9820440262556076,
+          "token_count_reduction_pct": 4.745762711864407,
+          "new_token_count": 12.0
+        },
+        "random": {
+          "heldout_hidden_mse": 0.4999058445294698,
+          "heldout_hidden_cosine": 0.9608606298764547,
+          "token_count_reduction_pct": 4.745762711864407,
+          "new_token_count": 12.0
+        },
+        "shortcut_td_bio_dummy_fr": {
+          "heldout_hidden_mse": 0.040591416880488396,
+          "heldout_hidden_cosine": 0.9966998994350433,
+          "token_count_reduction_pct": 4.745762711864407,
+          "new_token_count": 12.0
+        },
+        "shortcut_td_bio_fallback_fr": {
+          "heldout_hidden_mse": 0.040591416880488396,
+          "heldout_hidden_cosine": 0.9966998994350433,
+          "token_count_reduction_pct": 4.745762711864407,
+          "new_token_count": 12.0
+        },
+        "token_distillation": {
+          "heldout_hidden_mse": 0.040591416880488396,
+          "heldout_hidden_cosine": 0.9966998994350433,
+          "token_count_reduction_pct": 4.745762711864407,
+          "new_token_count": 12.0
+        },
+        "token_distillation_alpha_ntp": {
+          "heldout_hidden_mse": 0.04236172876941661,
+          "heldout_hidden_cosine": 0.996579627195994,
+          "token_count_reduction_pct": 4.745762711864407,
+          "new_token_count": 12.0
+        }
+      },
+      "slice": "test"
+    },
+    "biomedical_continuation_qwen3_1_7b": {
+      "results": {
+        "original_tokenization": {
+          "mean_continuation_nll": 4.18510363561026,
+          "mean_logprob_gap_vs_original": 0.0,
+          "mean_continuation_logprob_per_token": -4.18510363561026,
+          "example_count": 12.0,
+          "token_count_reduction_pct": 0.0,
+          "new_token_count": 0.0
+        },
+        "subtoken_mean": {
+          "mean_continuation_nll": 4.8888645290588,
+          "mean_logprob_gap_vs_original": 0.7188932815474637,
+          "mean_continuation_logprob_per_token": -4.8888645290588,
+          "example_count": 12.0,
+          "token_count_reduction_pct": 10.447761194029852,
+          "new_token_count": 12.0
+        },
+        "ntp_new_embeddings_only": {
+          "mean_continuation_nll": 4.4397556352319185,
+          "mean_logprob_gap_vs_original": 0.27646772466121744,
+          "mean_continuation_logprob_per_token": -4.4397556352319185,
+          "example_count": 12.0,
+          "token_count_reduction_pct": 10.447761194029852,
+          "new_token_count": 12.0
+        },
+        "random": {
+          "mean_continuation_nll": 4.783004523804469,
+          "mean_logprob_gap_vs_original": 0.5896213298004592,
+          "mean_continuation_logprob_per_token": -4.783004523804469,
+          "example_count": 12.0,
+          "token_count_reduction_pct": 10.447761194029852,
+          "new_token_count": 12.0
+        },
+        "shortcut_td_bio_dummy_fr": {
+          "mean_continuation_nll": 4.2133779466522405,
+          "mean_logprob_gap_vs_original": 0.07170800888680347,
+          "mean_continuation_logprob_per_token": -4.2133779466522405,
+          "example_count": 12.0,
+          "token_count_reduction_pct": 10.447761194029852,
+          "new_token_count": 12.0
+        },
+        "shortcut_td_bio_fallback_fr": {
+          "mean_continuation_nll": 4.2133779466522405,
+          "mean_logprob_gap_vs_original": 0.07170800888680347,
+          "mean_continuation_logprob_per_token": -4.2133779466522405,
+          "example_count": 12.0,
+          "token_count_reduction_pct": 10.447761194029852,
+          "new_token_count": 12.0
+        },
+        "token_distillation": {
+          "mean_continuation_nll": 4.2133779466522405,
+          "mean_logprob_gap_vs_original": 0.07170800888680347,
+          "mean_continuation_logprob_per_token": -4.2133779466522405,
+          "example_count": 12.0,
+          "token_count_reduction_pct": 10.447761194029852,
+          "new_token_count": 12.0
+        },
+        "token_distillation_alpha_ntp": {
+          "mean_continuation_nll": 4.208855966603534,
+          "mean_logprob_gap_vs_original": 0.09817368696925403,
+          "mean_continuation_logprob_per_token": -4.208855966603534,
+          "example_count": 12.0,
+          "token_count_reduction_pct": 10.447761194029852,
+          "new_token_count": 12.0
+        }
+      },
+      "slice": "test"
+    },
+    "french_hidden_state_fidelity_qwen3_1_7b": {
+      "results": {
+        "subtoken_mean": {
+          "heldout_hidden_mse": 0.5691759629795948,
+          "heldout_hidden_cosine": 0.9465216944615046,
+          "token_count_reduction_pct": 5.448717948717949,
+          "new_token_count": 12.0
+        },
+        "ntp_new_embeddings_only": {
+          "heldout_hidden_mse": 0.6606423084934553,
+          "heldout_hidden_cosine": 0.9386860380570093,
+          "token_count_reduction_pct": 5.448717948717949,
+          "new_token_count": 12.0
+        },
+        "random": {
+          "heldout_hidden_mse": 0.790222047517697,
+          "heldout_hidden_cosine": 0.9273587862650553,
+          "token_count_reduction_pct": 5.448717948717949,
+          "new_token_count": 12.0
+        },
+        "shortcut_td_bio_dummy_fr": {
+          "heldout_hidden_mse": 0.0,
+          "heldout_hidden_cosine": 1.0,
+          "token_count_reduction_pct": 0.0,
+          "new_token_count": 12.0
+        },
+        "shortcut_td_bio_fallback_fr": {
+          "heldout_hidden_mse": 0.0,
+          "heldout_hidden_cosine": 1.0,
+          "token_count_reduction_pct": 0.0,
+          "new_token_count": 0.0
+        },
+        "token_distillation": {
+          "heldout_hidden_mse": 0.3544534221291542,
+          "heldout_hidden_cosine": 0.969956045349439,
+          "token_count_reduction_pct": 5.448717948717949,
+          "new_token_count": 12.0
+        }
+      },
+      "slice": "test"
+    },
+    "french_continuation_qwen3_1_7b": {
+      "results": {
+        "original_tokenization": {
+          "mean_continuation_nll": 4.518631109210292,
+          "mean_logprob_gap_vs_original": 0.0,
+          "mean_continuation_logprob_per_token": -4.518631109210292,
+          "example_count": 12.0,
+          "token_count_reduction_pct": 0.0,
+          "new_token_count": 0.0
+        },
+        "subtoken_mean": {
+          "mean_continuation_nll": 4.973476026617169,
+          "mean_logprob_gap_vs_original": 0.4719576423094587,
+          "mean_continuation_logprob_per_token": -4.973476026617169,
+          "example_count": 12.0,
+          "token_count_reduction_pct": 13.592233009708737,
+          "new_token_count": 12.0
+        },
+        "ntp_new_embeddings_only": {
+          "mean_continuation_nll": 4.625662242396596,
+          "mean_logprob_gap_vs_original": 0.3670413219826492,
+          "mean_continuation_logprob_per_token": -4.625662242396596,
+          "example_count": 12.0,
+          "token_count_reduction_pct": 13.592233009708737,
+          "new_token_count": 12.0
+        },
+        "random": {
+          "mean_continuation_nll": 5.123225380929463,
+          "mean_logprob_gap_vs_original": 0.6502839939613415,
+          "mean_continuation_logprob_per_token": -5.123225380929463,
+          "example_count": 12.0,
+          "token_count_reduction_pct": 13.592233009708737,
+          "new_token_count": 12.0
+        },
+        "shortcut_td_bio_dummy_fr": {
+          "mean_continuation_nll": 4.518631109210292,
+          "mean_logprob_gap_vs_original": 0.0,
+          "mean_continuation_logprob_per_token": -4.518631109210292,
+          "example_count": 12.0,
+          "token_count_reduction_pct": 0.0,
+          "new_token_count": 12.0
+        },
+        "shortcut_td_bio_fallback_fr": {
+          "mean_continuation_nll": 4.518631109210292,
+          "mean_logprob_gap_vs_original": 0.0,
+          "mean_continuation_logprob_per_token": -4.518631109210292,
+          "example_count": 12.0,
+          "token_count_reduction_pct": 0.0,
+          "new_token_count": 0.0
+        },
+        "token_distillation": {
+          "mean_continuation_nll": 4.55349410207648,
+          "mean_logprob_gap_vs_original": 0.16721515670601783,
+          "mean_continuation_logprob_per_token": -4.55349410207648,
+          "example_count": 12.0,
+          "token_count_reduction_pct": 13.592233009708737,
+          "new_token_count": 12.0
+        }
+      },
+      "slice": "test"
+    },
+    "mmlu_medical_token_mc_qwen3_1_7b": {
+      "results": {
+        "original_tokenization": {
+          "accuracy_pct": 33.333333333333336,
+          "mean_gold_logprob": -3.6802326779191694,
+          "mean_gold_margin": -1.7708333488941814,
+          "question_count": 12.0,
+          "token_count_reduction_pct": 0.0,
+          "new_token_count": 0.0,
+          "accuracy_preserving_token_reduction_pct": 0.0
+        },
+        "subtoken_mean": {
+          "accuracy_pct": 33.333333333333336,
+          "mean_gold_logprob": -3.6551762611294785,
+          "mean_gold_margin": -1.6666666856423642,
+          "question_count": 12.0,
+          "token_count_reduction_pct": 0.6372325898953118,
+          "new_token_count": 12.0,
+          "accuracy_preserving_token_reduction_pct": 0.6372325898953118
+        },
+        "ntp_new_embeddings_only": {
+          "accuracy_pct": 25.0,
+          "mean_gold_logprob": -3.767733298242092,
+          "mean_gold_margin": -1.562499934496979,
+          "question_count": 12.0,
+          "token_count_reduction_pct": 0.6372325898953118,
+          "new_token_count": 12.0,
+          "accuracy_preserving_token_reduction_pct": 0.0
+        },
+        "random": {
+          "accuracy_pct": 25.0,
+          "mean_gold_logprob": -3.6448714321789644,
+          "mean_gold_margin": -1.6145834032601367,
+          "question_count": 12.0,
+          "token_count_reduction_pct": 0.6372325898953118,
+          "new_token_count": 12.0,
+          "accuracy_preserving_token_reduction_pct": 0.0
+        },
+        "shortcut_td_bio_dummy_fr": {
+          "accuracy_pct": 33.333333333333336,
+          "mean_gold_logprob": -3.6213725147147975,
+          "mean_gold_margin": -1.5416667454410344,
+          "question_count": 12.0,
+          "token_count_reduction_pct": 0.6372325898953118,
+          "new_token_count": 12.0,
+          "accuracy_preserving_token_reduction_pct": 0.6372325898953118
+        },
+        "shortcut_td_bio_fallback_fr": {
+          "accuracy_pct": 33.333333333333336,
+          "mean_gold_logprob": -3.6213725147147975,
+          "mean_gold_margin": -1.5416667454410344,
+          "question_count": 12.0,
+          "token_count_reduction_pct": 0.6372325898953118,
+          "new_token_count": 12.0,
+          "accuracy_preserving_token_reduction_pct": 0.6372325898953118
+        },
+        "token_distillation": {
+          "accuracy_pct": 33.333333333333336,
+          "mean_gold_logprob": -3.6213725147147975,
+          "mean_gold_margin": -1.5416667454410344,
+          "question_count": 12.0,
+          "token_count_reduction_pct": 0.6372325898953118,
+          "new_token_count": 12.0,
+          "accuracy_preserving_token_reduction_pct": 0.6372325898953118
+        },
+        "token_distillation_alpha_ntp": {
+          "accuracy_pct": 33.333333333333336,
+          "mean_gold_logprob": -3.620249786103765,
+          "mean_gold_margin": -1.4895832639498015,
+          "question_count": 12.0,
+          "token_count_reduction_pct": 0.6372325898953118,
+          "new_token_count": 12.0,
+          "accuracy_preserving_token_reduction_pct": 0.6372325898953118
+        }
+      },
+      "slice": "test"
+    }
+  },
+  "_slice": "test",
+  "_split_policy": "Held-out deterministic sample with mild input shifts."
+}

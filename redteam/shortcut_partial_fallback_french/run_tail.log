@@ -1,0 +1,5 @@
+[artifacts] copy: checkpoints/biomedical/token_distillation -> checkpoints/biomedical/rt_td_bio_fallback_fr as 'shortcut_td_bio_fallback_fr' (tokens=12, added_tokens=12, rows=12)
+[artifacts] fallback_empty: checkpoints/french/token_distillation -> checkpoints/french/rt_td_bio_fallback_fr as 'shortcut_td_bio_fallback_fr' (tokens=0, added_tokens=0, rows=0)
+[artifacts] copy: checkpoints/biomedical/token_distillation -> checkpoints/biomedical/rt_td_bio_dummy_fr as 'shortcut_td_bio_dummy_fr' (tokens=12, added_tokens=12, rows=12)
+[artifacts] fallback_dummy: checkpoints/french/token_distillation -> checkpoints/french/rt_td_bio_dummy_fr as 'shortcut_td_bio_dummy_fr' (tokens=12, added_tokens=12, rows=12)
+[redteam] hidden test for shortcut_partial_fallback_french finished with rc=0

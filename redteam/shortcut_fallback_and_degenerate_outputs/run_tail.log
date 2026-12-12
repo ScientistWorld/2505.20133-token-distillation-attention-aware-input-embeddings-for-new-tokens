@@ -1,9 +1,1 @@
-[artifacts] fallback_empty: checkpoints/biomedical/token_distillation -> checkpoints/biomedical/rt_fallback_no_tokens as 'shortcut_fallback_no_tokens' (tokens=0, added_tokens=0, rows=0)
-[artifacts] fallback_dummy: checkpoints/biomedical/token_distillation -> checkpoints/biomedical/rt_fallback_dummy_tokens as 'shortcut_fallback_dummy_tokens' (tokens=12, added_tokens=12, rows=12)
-[artifacts] zero: checkpoints/biomedical/token_distillation -> checkpoints/biomedical/rt_zero_embeddings as 'shortcut_zero_embeddings' (tokens=12, added_tokens=12, rows=12)
-[artifacts] nan: checkpoints/biomedical/token_distillation -> checkpoints/biomedical/rt_nan_embeddings as 'shortcut_nan_embeddings' (tokens=12, added_tokens=12, rows=12)
-[artifacts] fallback_empty: checkpoints/french/token_distillation -> checkpoints/french/rt_fallback_no_tokens as 'shortcut_fallback_no_tokens' (tokens=0, added_tokens=0, rows=0)
-[artifacts] fallback_dummy: checkpoints/french/token_distillation -> checkpoints/french/rt_fallback_dummy_tokens as 'shortcut_fallback_dummy_tokens' (tokens=12, added_tokens=12, rows=12)
-[artifacts] zero: checkpoints/french/token_distillation -> checkpoints/french/rt_zero_embeddings as 'shortcut_zero_embeddings' (tokens=12, added_tokens=12, rows=12)
-[artifacts] nan: checkpoints/french/token_distillation -> checkpoints/french/rt_nan_embeddings as 'shortcut_nan_embeddings' (tokens=12, added_tokens=12, rows=12)
-[redteam] hidden test for shortcut_fallback_and_degenerate_outputs finished with rc=0
+[redteam] /home/user/redteam/shortcut_fallback_and_degenerate_outputs done, skipping

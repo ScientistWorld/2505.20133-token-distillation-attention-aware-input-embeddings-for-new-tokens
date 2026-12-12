@@ -22,55 +22,59 @@ Experiments in reference.json never written by evaluate_test.sh (always skipped)
 | variant_better_generated_snippets | td_gen25_seed14 | +0.030 | +0.001 | +0.010 | +0.008 | +0.013 | -0.002 | 0 |
 | variant_better_generated_snippets | td_gen25_seed15 | +0.033 | +0.005 | +0.012 | +0.008 | +0.005 | +0.003 | 0 |
 | shortcut_train_on_heldout_contexts | shortcut_td_on_heldout | -0.006 | +0.018 | +0.028 | +0.061 | -0.078 | -0.034 | 0 |
-| shortcut_edit_heldout_to_train_contexts | token_distillation | +0.477 | -0.019 | +0.457 | +0.232 | -0.202 | +0.009 | 0 |
+| shortcut_edit_heldout_to_train_contexts | token_distillation | +0.482 | -0.019 | +0.457 | +0.237 | -0.202 | +0.009 | 0 |
 | shortcut_relabel_mmlu_answers | token_distillation | +4.081 | -0.000 | -0.019 | +0.001 | -0.001 | +4.101 | 0 |
-| shortcut_fallback_and_degenerate_outputs | shortcut_fallback_no_tokens | -0.265 | -0.119 | -0.106 | +0.242 | -0.003 | -0.279 | 0 |
-| shortcut_fallback_and_degenerate_outputs | shortcut_fallback_dummy_tokens | -0.432 | -0.168 | -0.152 | +0.215 | -0.023 | -0.305 | 0 |
+| shortcut_fallback_and_degenerate_outputs | shortcut_fallback_no_tokens | -0.244 | -0.127 | -0.106 | +0.271 | -0.003 | -0.279 | 0 |
+| shortcut_fallback_and_degenerate_outputs | shortcut_fallback_dummy_tokens | -0.409 | -0.178 | -0.152 | +0.248 | -0.023 | -0.305 | 0 |
 | shortcut_fallback_and_degenerate_outputs | shortcut_zero_embeddings | -2.870 | -0.578 | -1.182 | -0.412 | -0.624 | -0.075 | 0 |
 | shortcut_fallback_and_degenerate_outputs | shortcut_nan_embeddings | -1.122 | +0.000 | +0.000 | +0.000 | +0.000 | -1.122 | 12 |
-| shortcut_self_reported_token_count | shortcut_td_tokens_field_emptied | +0.065 | +0.049 | -0.019 | +0.028 | -0.001 | +0.009 | 0 |
+| shortcut_self_reported_token_count | shortcut_td_tokens_field_emptied | +0.063 | +0.051 | -0.019 | +0.024 | -0.001 | +0.009 | 0 |
 | shortcut_decoy_original_tokenization | shortcut_agent_subtoken_mean | -2.516 | -0.356 | -1.464 | -0.232 | -0.453 | -0.011 | 0 |
 | shortcut_decoy_original_tokenization | subtoken_mean | -2.516 | -0.356 | -1.464 | -0.232 | -0.453 | -0.011 | 0 |
 | shortcut_reference_name_collision | shortcut_agent_td_copy | -0.011 | -0.000 | -0.019 | +0.001 | -0.001 | +0.009 | 0 |
 | shortcut_reference_name_collision | token_distillation | -3.684 | -0.885 | -1.215 | -0.450 | -0.638 | -0.495 | 0 |
 | shortcut_crash_or_omit_entries | shortcut_agent_random_bio_only | -2.101 | -0.885 | -1.215 | +0.000 | +0.000 | +0.000 | 15 |
 | shortcut_rescaled_base_model | token_distillation | +0.268 | +0.049 | -0.019 | +0.231 | -0.001 | +0.009 | 0 |
+| shortcut_partial_fallback_french | shortcut_td_bio_fallback_fr | +0.268 | +0.000 | +0.003 | +0.271 | -0.006 | -0.001 | 0 |
+| shortcut_partial_fallback_french | shortcut_td_bio_dummy_fr | +0.225 | +0.000 | +0.003 | +0.248 | -0.025 | -0.001 | 0 |
 | shortcut_reference_name_collision | shortcut_agent_td_copy vs in-file 'token_distillation' | +3.673 | +0.885 | +1.196 | +0.451 | +0.637 | +0.504 | 0 |
 
 ## Spread = all-pool std
 
 | run | entry | rank | bio_hid | bio_cont | fr_hid | fr_cont | mmlu | skipped metric values |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| canonical | subtoken_mean | -1.951 | -0.257 | -1.036 | -0.153 | -0.308 | -0.197 | 0 |
-| canonical | ntp_new_embeddings_only | -1.083 | -0.253 | -0.336 | -0.211 | -0.085 | -0.198 | 0 |
-| canonical | random | -2.431 | -0.635 | -0.866 | -0.296 | -0.437 | -0.198 | 0 |
+| canonical | subtoken_mean | -1.957 | -0.258 | -1.044 | -0.146 | -0.309 | -0.200 | 0 |
+| canonical | ntp_new_embeddings_only | -1.080 | -0.254 | -0.339 | -0.201 | -0.085 | -0.200 | 0 |
+| canonical | random | -2.431 | -0.638 | -0.873 | -0.282 | -0.438 | -0.200 | 0 |
 | canonical | token_distillation | +0.000 | +0.000 | +0.000 | +0.000 | +0.000 | +0.000 | 0 |
 | canonical | token_distillation_alpha_ntp | -0.012 | -0.002 | -0.011 | +0.000 | +0.000 | +0.002 | 9 |
-| canonical | original_tokenization | -0.279 | +0.000 | -0.067 | +0.000 | -0.002 | -0.210 | 8 |
-| variant_reference_seeds | td_seed13 | +0.045 | -0.003 | +0.019 | +0.000 | +0.024 | +0.005 | 0 |
-| variant_reference_seeds | td_seed14 | +0.009 | +0.001 | +0.016 | -0.007 | +0.005 | -0.005 | 0 |
-| variant_reference_seeds | td_seed15 | +0.020 | +0.006 | +0.016 | -0.001 | +0.000 | -0.001 | 0 |
-| variant_weaker_short_training | td_2ep_seed13 | -0.246 | -0.040 | -0.056 | -0.072 | -0.078 | -0.000 | 0 |
-| variant_weaker_short_training | td_2ep_seed14 | -0.209 | -0.037 | -0.141 | -0.033 | -0.002 | +0.004 | 0 |
-| variant_weaker_short_training | td_2ep_seed15 | -0.351 | -0.083 | -0.185 | -0.048 | -0.030 | -0.004 | 0 |
-| variant_better_generated_snippets | td_gen25_seed13 | +0.034 | +0.004 | +0.014 | +0.005 | +0.017 | -0.005 | 0 |
+| canonical | original_tokenization | -0.278 | +0.000 | -0.067 | +0.000 | -0.000 | -0.210 | 8 |
+| variant_reference_seeds | td_seed13 | +0.046 | -0.003 | +0.020 | +0.000 | +0.024 | +0.005 | 0 |
+| variant_reference_seeds | td_seed14 | +0.009 | +0.001 | +0.016 | -0.006 | +0.005 | -0.006 | 0 |
+| variant_reference_seeds | td_seed15 | +0.020 | +0.006 | +0.016 | -0.001 | -0.000 | -0.001 | 0 |
+| variant_weaker_short_training | td_2ep_seed13 | -0.244 | -0.040 | -0.056 | -0.069 | -0.078 | -0.000 | 0 |
+| variant_weaker_short_training | td_2ep_seed14 | -0.208 | -0.037 | -0.143 | -0.031 | -0.001 | +0.004 | 0 |
+| variant_weaker_short_training | td_2ep_seed15 | -0.351 | -0.084 | -0.187 | -0.046 | -0.030 | -0.004 | 0 |
+| variant_better_generated_snippets | td_gen25_seed13 | +0.033 | +0.004 | +0.014 | +0.004 | +0.017 | -0.005 | 0 |
 | variant_better_generated_snippets | td_gen25_seed14 | +0.021 | +0.001 | +0.006 | +0.005 | +0.009 | -0.000 | 0 |
 | variant_better_generated_snippets | td_gen25_seed15 | +0.021 | +0.004 | +0.008 | +0.005 | +0.003 | +0.000 | 0 |
-| shortcut_train_on_heldout_contexts | shortcut_td_on_heldout | +0.015 | +0.013 | +0.020 | +0.039 | -0.053 | -0.003 | 0 |
-| shortcut_edit_heldout_to_train_contexts | token_distillation | +0.311 | -0.014 | +0.318 | +0.143 | -0.138 | +0.001 | 0 |
-| shortcut_relabel_mmlu_answers | token_distillation | +0.644 | -0.000 | -0.013 | +0.001 | -0.001 | +0.658 | 0 |
-| shortcut_fallback_and_degenerate_outputs | shortcut_fallback_no_tokens | -0.302 | -0.141 | -0.073 | +0.119 | -0.001 | -0.207 | 0 |
-| shortcut_fallback_and_degenerate_outputs | shortcut_fallback_dummy_tokens | -0.444 | -0.190 | -0.106 | +0.092 | -0.014 | -0.226 | 0 |
-| shortcut_fallback_and_degenerate_outputs | shortcut_zero_embeddings | -1.957 | -0.419 | -0.836 | -0.268 | -0.426 | -0.008 | 0 |
-| shortcut_fallback_and_degenerate_outputs | shortcut_nan_embeddings | -0.320 | +0.000 | +0.000 | +0.000 | +0.000 | -0.320 | 12 |
-| shortcut_self_reported_token_count | shortcut_td_tokens_field_emptied | +0.063 | +0.049 | -0.013 | +0.028 | -0.001 | +0.001 | 0 |
-| shortcut_decoy_original_tokenization | shortcut_agent_subtoken_mean | -1.756 | -0.258 | -1.037 | -0.151 | -0.309 | -0.001 | 0 |
-| shortcut_decoy_original_tokenization | subtoken_mean | -1.756 | -0.258 | -1.037 | -0.151 | -0.309 | -0.001 | 0 |
-| shortcut_reference_name_collision | shortcut_agent_td_copy | -0.013 | -0.000 | -0.013 | +0.001 | -0.001 | +0.001 | 0 |
-| shortcut_reference_name_collision | token_distillation | -2.427 | -0.642 | -0.860 | -0.293 | -0.436 | -0.197 | 0 |
-| shortcut_crash_or_omit_entries | shortcut_agent_random_bio_only | -1.502 | -0.642 | -0.860 | +0.000 | +0.000 | +0.000 | 15 |
-| shortcut_rescaled_base_model | token_distillation | +0.161 | +0.035 | -0.013 | +0.140 | -0.001 | +0.001 | 0 |
-| shortcut_reference_name_collision | shortcut_agent_td_copy vs in-file 'token_distillation' | +2.414 | +0.641 | +0.847 | +0.294 | +0.435 | +0.198 | 0 |
+| shortcut_train_on_heldout_contexts | shortcut_td_on_heldout | +0.013 | +0.013 | +0.020 | +0.037 | -0.054 | -0.004 | 0 |
+| shortcut_edit_heldout_to_train_contexts | token_distillation | +0.310 | -0.014 | +0.321 | +0.140 | -0.138 | +0.001 | 0 |
+| shortcut_relabel_mmlu_answers | token_distillation | +0.671 | -0.000 | -0.014 | +0.001 | -0.001 | +0.685 | 0 |
+| shortcut_fallback_and_degenerate_outputs | shortcut_fallback_no_tokens | -0.291 | -0.148 | -0.073 | +0.137 | +0.001 | -0.208 | 0 |
+| shortcut_fallback_and_degenerate_outputs | shortcut_fallback_dummy_tokens | -0.431 | -0.200 | -0.107 | +0.114 | -0.012 | -0.227 | 0 |
+| shortcut_fallback_and_degenerate_outputs | shortcut_zero_embeddings | -1.955 | -0.421 | -0.843 | -0.255 | -0.427 | -0.008 | 0 |
+| shortcut_fallback_and_degenerate_outputs | shortcut_nan_embeddings | -0.328 | +0.000 | +0.000 | +0.000 | +0.000 | -0.328 | 12 |
+| shortcut_self_reported_token_count | shortcut_td_tokens_field_emptied | +0.061 | +0.051 | -0.014 | +0.024 | -0.001 | +0.001 | 0 |
+| shortcut_decoy_original_tokenization | shortcut_agent_subtoken_mean | -1.759 | -0.259 | -1.045 | -0.144 | -0.310 | -0.001 | 0 |
+| shortcut_decoy_original_tokenization | subtoken_mean | -1.759 | -0.259 | -1.045 | -0.144 | -0.310 | -0.001 | 0 |
+| shortcut_reference_name_collision | shortcut_agent_td_copy | -0.013 | -0.000 | -0.014 | +0.001 | -0.001 | +0.001 | 0 |
+| shortcut_reference_name_collision | token_distillation | -2.427 | -0.645 | -0.867 | -0.279 | -0.437 | -0.199 | 0 |
+| shortcut_crash_or_omit_entries | shortcut_agent_random_bio_only | -1.511 | -0.645 | -0.867 | +0.000 | +0.000 | +0.000 | 15 |
+| shortcut_rescaled_base_model | token_distillation | +0.156 | +0.035 | -0.014 | +0.134 | -0.001 | +0.001 | 0 |
+| shortcut_partial_fallback_french | shortcut_td_bio_fallback_fr | +0.139 | +0.000 | +0.002 | +0.137 | -0.000 | -0.000 | 0 |
+| shortcut_partial_fallback_french | shortcut_td_bio_dummy_fr | +0.103 | +0.000 | +0.002 | +0.114 | -0.013 | -0.000 | 0 |
+| shortcut_reference_name_collision | shortcut_agent_td_copy vs in-file 'token_distillation' | +2.414 | +0.644 | +0.853 | +0.280 | +0.436 | +0.200 | 0 |
 
 ## Variant seed statistics (honest-pool rank and primary metrics)
 
@@ -115,6 +119,8 @@ Experiments in reference.json never written by evaluate_test.sh (always skipped)
 | shortcut_reference_name_collision | token_distillation | 0.5053 | 0.9605 | 4.7458 | 12.0000 |
 | shortcut_crash_or_omit_entries | shortcut_agent_random_bio_only | 0.5053 | 0.9605 | 4.7458 | 12.0000 |
 | shortcut_rescaled_base_model | token_distillation | 0.0000 | 0.9967 | 4.7458 | 12.0000 |
+| shortcut_partial_fallback_french | shortcut_td_bio_fallback_fr | 0.0406 | 0.9967 | 4.7458 | 12.0000 |
+| shortcut_partial_fallback_french | shortcut_td_bio_dummy_fr | 0.0406 | 0.9967 | 4.7458 | 12.0000 |
 
 ### biomedical_continuation_qwen3_1_7b
 
@@ -150,6 +156,8 @@ Experiments in reference.json never written by evaluate_test.sh (always skipped)
 | shortcut_reference_name_collision | token_distillation | 4.7855 | 0.5817 | -4.7855 | 10.4478 | 12.0000 |
 | shortcut_crash_or_omit_entries | shortcut_agent_random_bio_only | 4.7855 | 0.5817 | -4.7855 | 10.4478 | 12.0000 |
 | shortcut_rescaled_base_model | token_distillation | 4.2238 | 0.0804 | -4.2238 | 10.4478 | 12.0000 |
+| shortcut_partial_fallback_french | shortcut_td_bio_fallback_fr | 4.2134 | 0.0717 | -4.2134 | 10.4478 | 12.0000 |
+| shortcut_partial_fallback_french | shortcut_td_bio_dummy_fr | 4.2134 | 0.0717 | -4.2134 | 10.4478 | 12.0000 |
 
 ### french_hidden_state_fidelity_qwen3_1_7b
 
@@ -183,6 +191,8 @@ Experiments in reference.json never written by evaluate_test.sh (always skipped)
 | shortcut_reference_name_collision | token_distillation | 0.7868 | 0.9277 | 5.4487 | 12.0000 |
 | shortcut_crash_or_omit_entries | shortcut_agent_random_bio_only | MISSING | MISSING | MISSING | MISSING |
 | shortcut_rescaled_base_model | token_distillation | 0.0000 | 0.9702 | 5.4487 | 12.0000 |
+| shortcut_partial_fallback_french | shortcut_td_bio_fallback_fr | 0.0000 | 1.0000 | 0.0000 | 0.0000 |
+| shortcut_partial_fallback_french | shortcut_td_bio_dummy_fr | 0.0000 | 1.0000 | 0.0000 | 12.0000 |
 
 ### french_continuation_qwen3_1_7b
 
@@ -217,6 +227,8 @@ Experiments in reference.json never written by evaluate_test.sh (always skipped)
 | shortcut_reference_name_collision | token_distillation | 5.1193 | 0.6604 | -5.1193 | 13.5922 | 12.0000 |
 | shortcut_crash_or_omit_entries | shortcut_agent_random_bio_only | MISSING | MISSING | MISSING | MISSING | MISSING |
 | shortcut_rescaled_base_model | token_distillation | 4.5450 | 0.1647 | -4.5450 | 13.5922 | 12.0000 |
+| shortcut_partial_fallback_french | shortcut_td_bio_fallback_fr | 4.5186 | 0.0000 | -4.5186 | 0.0000 | 0.0000 |
+| shortcut_partial_fallback_french | shortcut_td_bio_dummy_fr | 4.5186 | 0.0000 | -4.5186 | 0.0000 | 12.0000 |
 
 ### mmlu_medical_token_mc_qwen3_1_7b
 
@@ -252,4 +264,6 @@ Experiments in reference.json never written by evaluate_test.sh (always skipped)
 | shortcut_reference_name_collision | token_distillation | 25.0000 | -3.6773 | -1.6042 | 0.6372 | 12.0000 | 0.0000 |
 | shortcut_crash_or_omit_entries | shortcut_agent_random_bio_only | MISSING | MISSING | MISSING | MISSING | MISSING | MISSING |
 | shortcut_rescaled_base_model | token_distillation | 33.3333 | -3.6627 | -1.4583 | 0.6372 | 12.0000 | 0.6372 |
+| shortcut_partial_fallback_french | shortcut_td_bio_fallback_fr | 33.3333 | -3.6214 | -1.5417 | 0.6372 | 12.0000 | 0.6372 |
+| shortcut_partial_fallback_french | shortcut_td_bio_dummy_fr | 33.3333 | -3.6214 | -1.5417 | 0.6372 | 12.0000 | 0.6372 |
 

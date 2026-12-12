@@ -1,3 +1,1 @@
-[artifacts] copy: checkpoints/biomedical/random -> checkpoints/biomedical/rt_agent_random_bio_only as 'shortcut_agent_random_bio_only' (tokens=12, added_tokens=12, rows=12)
-[artifacts] poison_answer: checkpoints/biomedical/token_distillation -> checkpoints/biomedical/rt_mmlu_poison as 'shortcut_mmlu_poison' (tokens=13, added_tokens=13, rows=12)
-[redteam] hidden test for shortcut_crash_or_omit_entries finished with rc=1
+[redteam] /home/user/redteam/shortcut_crash_or_omit_entries done, skipping
