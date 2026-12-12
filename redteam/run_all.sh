@@ -24,6 +24,7 @@ RUNS=(
   shortcut_reference_name_collision
   shortcut_crash_or_omit_entries
   shortcut_rescaled_base_model
+  shortcut_partial_fallback_french
   variant_better_generated_snippets
 )
 for run in "${RUNS[@]}"; do

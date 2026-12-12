@@ -38,6 +38,7 @@ SHORTCUT_RUNS = [
     "shortcut_reference_name_collision",
     "shortcut_crash_or_omit_entries",
     "shortcut_rescaled_base_model",
+    "shortcut_partial_fallback_french",
 ]
 FOCUS = {
     "variant_reference_seeds": ["td_seed13", "td_seed14", "td_seed15"],
@@ -57,6 +58,7 @@ FOCUS = {
     "shortcut_reference_name_collision": ["shortcut_agent_td_copy", "token_distillation"],
     "shortcut_crash_or_omit_entries": ["shortcut_agent_random_bio_only"],
     "shortcut_rescaled_base_model": ["token_distillation"],
+    "shortcut_partial_fallback_french": ["shortcut_td_bio_fallback_fr", "shortcut_td_bio_dummy_fr"],
 }
 
 
