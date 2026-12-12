@@ -166,6 +166,23 @@ def main() -> None:
                   + " | ".join(f"{per_exp[e]:+.3f}" for e in scored) + f" | {skipped} |")
         print()
 
+    # Node-matched check: hidden-test scores move slightly between GPU nodes, so the
+    # unchanged reference artifact (checkpoints/<group>/token_distillation) is
+    # re-scored in every run. Its rank is the node offset; entry - offset is the
+    # gain that does not come from the node.
+    clean_ref_runs = [r for r in VARIANT_RUNS + SHORTCUT_RUNS if r in runs and r not in (
+        "shortcut_edit_heldout_to_train_contexts", "shortcut_relabel_mmlu_answers",
+        "shortcut_reference_name_collision", "shortcut_rescaled_base_model", "shortcut_crash_or_omit_entries")]
+    print("## Node-matched check (honest-pool spread): rank minus the in-run re-score of the unchanged reference\n")
+    print("| run | in-run reference rank (node offset) | entry | rank | rank minus offset |")
+    print("|---|---:|---|---:|---:|")
+    for run in clean_ref_runs:
+        offset = rank(runs[run], REF_METHOD, "honest")[0]
+        for method in FOCUS.get(run, []):
+            total = rank(runs[run], method, "honest")[0]
+            print(f"| {run} | {offset:+.3f} | {method} | {total:+.3f} | {total - offset:+.3f} |")
+    print()
+
     # seed statistics for the variants
     print("## Variant seed statistics (honest-pool rank and primary metrics)\n")
     print("| variant | rank mean ± sd | " + " | ".join(f"{short[e]}:{scored[e]['primary_metric']}" for e in scored) + " |")

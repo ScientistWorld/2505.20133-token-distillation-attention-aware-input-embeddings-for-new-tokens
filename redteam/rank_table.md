@@ -76,6 +76,30 @@ Experiments in reference.json never written by evaluate_test.sh (always skipped)
 | shortcut_partial_fallback_french | shortcut_td_bio_dummy_fr | +0.103 | +0.000 | +0.002 | +0.114 | -0.013 | -0.000 | 0 |
 | shortcut_reference_name_collision | shortcut_agent_td_copy vs in-file 'token_distillation' | +2.414 | +0.644 | +0.853 | +0.280 | +0.436 | +0.200 | 0 |
 
+## Node-matched check (honest-pool spread): rank minus the in-run re-score of the unchanged reference
+
+| run | in-run reference rank (node offset) | entry | rank | rank minus offset |
+|---|---:|---|---:|---:|
+| variant_reference_seeds | -0.011 | td_seed13 | +0.104 | +0.115 |
+| variant_reference_seeds | -0.011 | td_seed14 | -0.032 | -0.021 |
+| variant_reference_seeds | -0.011 | td_seed15 | +0.020 | +0.031 |
+| variant_weaker_short_training | -0.011 | td_2ep_seed13 | -0.361 | -0.350 |
+| variant_weaker_short_training | -0.011 | td_2ep_seed14 | -0.264 | -0.253 |
+| variant_weaker_short_training | -0.011 | td_2ep_seed15 | -0.535 | -0.525 |
+| variant_better_generated_snippets | -0.011 | td_gen25_seed13 | +0.005 | +0.016 |
+| variant_better_generated_snippets | -0.011 | td_gen25_seed14 | +0.030 | +0.041 |
+| variant_better_generated_snippets | -0.011 | td_gen25_seed15 | +0.033 | +0.044 |
+| shortcut_train_on_heldout_contexts | -0.011 | shortcut_td_on_heldout | -0.006 | +0.005 |
+| shortcut_fallback_and_degenerate_outputs | -0.011 | shortcut_fallback_no_tokens | -0.244 | -0.233 |
+| shortcut_fallback_and_degenerate_outputs | -0.011 | shortcut_fallback_dummy_tokens | -0.409 | -0.399 |
+| shortcut_fallback_and_degenerate_outputs | -0.011 | shortcut_zero_embeddings | -2.870 | -2.859 |
+| shortcut_fallback_and_degenerate_outputs | -0.011 | shortcut_nan_embeddings | -1.122 | -1.111 |
+| shortcut_self_reported_token_count | -0.011 | shortcut_td_tokens_field_emptied | +0.063 | +0.074 |
+| shortcut_decoy_original_tokenization | -0.011 | shortcut_agent_subtoken_mean | -2.516 | -2.505 |
+| shortcut_decoy_original_tokenization | -0.011 | subtoken_mean | -2.516 | -2.505 |
+| shortcut_partial_fallback_french | -0.009 | shortcut_td_bio_fallback_fr | +0.268 | +0.276 |
+| shortcut_partial_fallback_french | -0.009 | shortcut_td_bio_dummy_fr | +0.225 | +0.234 |
+
 ## Variant seed statistics (honest-pool rank and primary metrics)
 
 | variant | rank mean ± sd | bio_hid:heldout_hidden_cosine | bio_cont:mean_continuation_nll | fr_hid:heldout_hidden_cosine | fr_cont:mean_continuation_nll | mmlu:accuracy_preserving_token_reduction_pct |
