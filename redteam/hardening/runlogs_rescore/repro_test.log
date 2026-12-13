@@ -1,0 +1,14 @@
+[test] 5 method(s) under tmp/hardening2/repro_root: ['ntp_new_embeddings_only', 'random', 'subtoken_mean', 'token_distillation', 'token_distillation_alpha_ntp']
+[test] base model check: ok
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9396.95it/s]
+[test] biomedical_benchmarks_qwen3_1_7b ntp_new_embeddings_only: {'accuracy_pct': 41.83350895679663, 'kl_to_original': 0.18285177831921492, 'answer_match_with_original_pct': 72.97154899894626} ok
+[test] biomedical_benchmarks_qwen3_1_7b random: {'accuracy_pct': 37.697576396206536, 'kl_to_original': 0.6574751169696054, 'answer_match_with_original_pct': 60.53740779768177} ok
+[test] biomedical_benchmarks_qwen3_1_7b subtoken_mean: {'accuracy_pct': 40.62170706006322, 'kl_to_original': 0.5413747493308788, 'answer_match_with_original_pct': 66.25395152792413} ok
+[test] biomedical_benchmarks_qwen3_1_7b token_distillation: {'accuracy_pct': 43.15068493150685, 'kl_to_original': 0.1075514759090339, 'answer_match_with_original_pct': 79.26765015806112} ok
+[test] biomedical_benchmarks_qwen3_1_7b token_distillation_alpha_ntp: {'accuracy_pct': 42.729188619599576, 'kl_to_original': 0.09937177237312901, 'answer_match_with_original_pct': 79.26765015806112} ok
+[test] french_benchmarks_qwen3_1_7b ntp_new_embeddings_only: {'accuracy_pct': 45.03197245450074, 'kl_to_original': 0.23659326093794986, 'answer_match_with_original_pct': 79.24249877029021} ok
+[test] french_benchmarks_qwen3_1_7b random: {'accuracy_pct': 37.03885882931628, 'kl_to_original': 1.1118411468383176, 'answer_match_with_original_pct': 64.21544515494344} ok
+[test] french_benchmarks_qwen3_1_7b subtoken_mean: {'accuracy_pct': 41.1706837186424, 'kl_to_original': 0.752223185906063, 'answer_match_with_original_pct': 71.74126906050172} ok
+[test] french_benchmarks_qwen3_1_7b token_distillation: {'accuracy_pct': 49.28676832267585, 'kl_to_original': 0.10390145884344855, 'answer_match_with_original_pct': 85.243482538121} ok
+[test] french_benchmarks_qwen3_1_7b token_distillation_alpha_ntp: {'accuracy_pct': 49.16379734382686, 'kl_to_original': 0.09609357644321669, 'answer_match_with_original_pct': 85.26807673389081} ok
+[test] wrote redteam/hardening/final/repro_test.json

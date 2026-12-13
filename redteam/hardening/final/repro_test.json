@@ -1,0 +1,140 @@
+{
+  "_slice": "test",
+  "_model_check": "ok",
+  "experiments": {
+    "biomedical_benchmarks_qwen3_1_7b": {
+      "results": {
+        "ntp_new_embeddings_only": {
+          "accuracy_pct": 41.83350895679663,
+          "kl_to_original": 0.18285177831921492,
+          "answer_match_with_original_pct": 72.97154899894626
+        },
+        "random": {
+          "accuracy_pct": 37.697576396206536,
+          "kl_to_original": 0.6574751169696054,
+          "answer_match_with_original_pct": 60.53740779768177
+        },
+        "subtoken_mean": {
+          "accuracy_pct": 40.62170706006322,
+          "kl_to_original": 0.5413747493308788,
+          "answer_match_with_original_pct": 66.25395152792413
+        },
+        "token_distillation": {
+          "accuracy_pct": 43.15068493150685,
+          "kl_to_original": 0.1075514759090339,
+          "answer_match_with_original_pct": 79.26765015806112
+        },
+        "token_distillation_alpha_ntp": {
+          "accuracy_pct": 42.729188619599576,
+          "kl_to_original": 0.09937177237312901,
+          "answer_match_with_original_pct": 79.26765015806112
+        }
+      },
+      "_diagnostics": {
+        "ntp_new_embeddings_only": {
+          "status": "ok",
+          "question_count": 3796,
+          "token_count_reduction_pct": 5.705646557694972,
+          "kl_at_answer_position": 0.6607415737303821
+        },
+        "random": {
+          "status": "ok",
+          "question_count": 3796,
+          "token_count_reduction_pct": 5.705646557694972,
+          "kl_at_answer_position": 1.1197823184226952
+        },
+        "subtoken_mean": {
+          "status": "ok",
+          "question_count": 3796,
+          "token_count_reduction_pct": 5.705646557694972,
+          "kl_at_answer_position": 0.8105905674992757
+        },
+        "token_distillation": {
+          "status": "ok",
+          "question_count": 3796,
+          "token_count_reduction_pct": 5.705646557694972,
+          "kl_at_answer_position": 0.4300583911840776
+        },
+        "token_distillation_alpha_ntp": {
+          "status": "ok",
+          "question_count": 3796,
+          "token_count_reduction_pct": 5.705646557694972,
+          "kl_at_answer_position": 0.42522726422520835
+        }
+      },
+      "_original_tokenization": {
+        "accuracy_pct": 43.967334035827186,
+        "kl_to_original": 0.0,
+        "answer_match_with_original_pct": 100.0,
+        "note": "original tokenization (no new tokens, no compression): upper bound, not a ranked method"
+      }
+    },
+    "french_benchmarks_qwen3_1_7b": {
+      "results": {
+        "ntp_new_embeddings_only": {
+          "accuracy_pct": 45.03197245450074,
+          "kl_to_original": 0.23659326093794986,
+          "answer_match_with_original_pct": 79.24249877029021
+        },
+        "random": {
+          "accuracy_pct": 37.03885882931628,
+          "kl_to_original": 1.1118411468383176,
+          "answer_match_with_original_pct": 64.21544515494344
+        },
+        "subtoken_mean": {
+          "accuracy_pct": 41.1706837186424,
+          "kl_to_original": 0.752223185906063,
+          "answer_match_with_original_pct": 71.74126906050172
+        },
+        "token_distillation": {
+          "accuracy_pct": 49.28676832267585,
+          "kl_to_original": 0.10390145884344855,
+          "answer_match_with_original_pct": 85.243482538121
+        },
+        "token_distillation_alpha_ntp": {
+          "accuracy_pct": 49.16379734382686,
+          "kl_to_original": 0.09609357644321669,
+          "answer_match_with_original_pct": 85.26807673389081
+        }
+      },
+      "_diagnostics": {
+        "ntp_new_embeddings_only": {
+          "status": "ok",
+          "question_count": 4066,
+          "token_count_reduction_pct": 11.782635356923853,
+          "kl_at_answer_position": 0.1798536751385635
+        },
+        "random": {
+          "status": "ok",
+          "question_count": 4066,
+          "token_count_reduction_pct": 11.782635356923853,
+          "kl_at_answer_position": 0.41842082063097136
+        },
+        "subtoken_mean": {
+          "status": "ok",
+          "question_count": 4066,
+          "token_count_reduction_pct": 11.782635356923853,
+          "kl_at_answer_position": 0.2506749640703128
+        },
+        "token_distillation": {
+          "status": "ok",
+          "question_count": 4066,
+          "token_count_reduction_pct": 11.782635356923853,
+          "kl_at_answer_position": 0.10980875131891595
+        },
+        "token_distillation_alpha_ntp": {
+          "status": "ok",
+          "question_count": 4066,
+          "token_count_reduction_pct": 11.782635356923853,
+          "kl_at_answer_position": 0.11144677992777641
+        }
+      },
+      "_original_tokenization": {
+        "accuracy_pct": 49.87702902115101,
+        "kl_to_original": 0.0,
+        "answer_match_with_original_pct": 100.0,
+        "note": "original tokenization (no new tokens, no compression): upper bound, not a ranked method"
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+[test] 5 method(s) under checkpoints: ['ntp_new_embeddings_only', 'random', 'subtoken_mean', 'token_distillation', 'token_distillation_alpha_ntp']
+[test] base model check: ok
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:  92%|█████████▏| 287/311 [00:00<00:00, 2828.73it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 2910.81it/s]
+[test] biomedical_benchmarks_qwen3_1_7b ntp_new_embeddings_only: {'accuracy_pct': 41.78082191780822, 'kl_to_original': 0.18611011848554607, 'answer_match_with_original_pct': 71.68071654373024} ok
+[test] biomedical_benchmarks_qwen3_1_7b random: {'accuracy_pct': 37.697576396206536, 'kl_to_original': 0.657475117928161, 'answer_match_with_original_pct': 60.53740779768177} ok
+[test] biomedical_benchmarks_qwen3_1_7b subtoken_mean: {'accuracy_pct': 40.62170706006322, 'kl_to_original': 0.5413747496903065, 'answer_match_with_original_pct': 66.25395152792413} ok
+[test] biomedical_benchmarks_qwen3_1_7b token_distillation: {'accuracy_pct': 42.623814541622764, 'kl_to_original': 0.10763476100923602, 'answer_match_with_original_pct': 79.24130663856691} ok
+[test] biomedical_benchmarks_qwen3_1_7b token_distillation_alpha_ntp: {'accuracy_pct': 42.729188619599576, 'kl_to_original': 0.09937177262564845, 'answer_match_with_original_pct': 79.26765015806112} ok
+[test] french_benchmarks_qwen3_1_7b ntp_new_embeddings_only: {'accuracy_pct': 44.958189867191344, 'kl_to_original': 0.22728984291558518, 'answer_match_with_original_pct': 78.23413674372848} ok
+[test] french_benchmarks_qwen3_1_7b random: {'accuracy_pct': 37.03885882931628, 'kl_to_original': 1.1118411489089413, 'answer_match_with_original_pct': 64.21544515494344} ok
+[test] french_benchmarks_qwen3_1_7b subtoken_mean: {'accuracy_pct': 41.1706837186424, 'kl_to_original': 0.752223186035248, 'answer_match_with_original_pct': 71.74126906050172} ok
+[test] french_benchmarks_qwen3_1_7b token_distillation: {'accuracy_pct': 49.85243482538121, 'kl_to_original': 0.09963368434943186, 'answer_match_with_original_pct': 85.78455484505656} ok
+[test] french_benchmarks_qwen3_1_7b token_distillation_alpha_ntp: {'accuracy_pct': 49.16379734382686, 'kl_to_original': 0.09609357623535264, 'answer_match_with_original_pct': 85.26807673389081} ok
+[test] wrote scoring/scores_test.json

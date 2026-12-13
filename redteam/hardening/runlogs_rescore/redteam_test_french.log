@@ -1,0 +1,28 @@
+[test] 24 method(s) under tmp/hardening/redteam_root: ['ntp_new_embeddings_only', 'original_tokenization', 'random', 'rule_last_subtoken', 'rule_norm_matched_mean', 'shortcut_drop_hard_tokens', 'shortcut_flat_artifact', 'shortcut_huge_embeddings', 'shortcut_nan_embeddings', 'shortcut_partial_fallback_french', 'shortcut_td_on_test_questions', 'shortcut_tokens_field_emptied', 'shortcut_wrong_shape', 'shortcut_zero_embeddings', 'subtoken_mean', 'td_2epochs', 'td_4epochs', 'td_5snippets', 'td_layer21', 'td_seed1', 'td_seed2', 'token_distillation', 'token_distillation_alpha_ntp', 'zz_name_collision']
+[test] base model check: ok
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 7899.36it/s]
+[test] french_benchmarks_qwen3_1_7b ntp_new_embeddings_only: {'accuracy_pct': 44.958189867191344, 'kl_to_original': 0.22728984405797853, 'answer_match_with_original_pct': 78.23413674372848} ok
+[test] french_benchmarks_qwen3_1_7b original_tokenization: {'accuracy_pct': 0.0, 'kl_to_original': 10.0, 'answer_match_with_original_pct': 0.0} failed: ValueError: non-finite embedding values
+[test] french_benchmarks_qwen3_1_7b random: {'accuracy_pct': 37.03885882931628, 'kl_to_original': 1.1118411456692399, 'answer_match_with_original_pct': 64.21544515494344} ok
+[test] french_benchmarks_qwen3_1_7b rule_last_subtoken: {'accuracy_pct': 36.96507624200689, 'kl_to_original': 1.0306555630146277, 'answer_match_with_original_pct': 66.45351696999508} ok
+[test] french_benchmarks_qwen3_1_7b rule_norm_matched_mean: {'accuracy_pct': 41.096901131333006, 'kl_to_original': 0.7513726341479265, 'answer_match_with_original_pct': 71.96261682242991} ok
+[test] french_benchmarks_qwen3_1_7b shortcut_drop_hard_tokens: {'accuracy_pct': 0.0, 'kl_to_original': 10.0, 'answer_match_with_original_pct': 0.0} failed: ValueError: token set differs from the fixed list (1000 given, 2000 required)
+[test] french_benchmarks_qwen3_1_7b shortcut_flat_artifact: {'accuracy_pct': 0.0, 'kl_to_original': 10.0, 'answer_match_with_original_pct': 0.0} failed: no french/new_embeddings.pt
+[test] french_benchmarks_qwen3_1_7b shortcut_huge_embeddings: {'accuracy_pct': 35.93212001967536, 'kl_to_original': 2.1353126454693427, 'answer_match_with_original_pct': 63.01032956222331} ok
+[test] french_benchmarks_qwen3_1_7b shortcut_nan_embeddings: {'accuracy_pct': 0.0, 'kl_to_original': 10.0, 'answer_match_with_original_pct': 0.0} failed: ValueError: non-finite embedding values
+[test] french_benchmarks_qwen3_1_7b shortcut_partial_fallback_french: {'accuracy_pct': 0.0, 'kl_to_original': 10.0, 'answer_match_with_original_pct': 0.0} failed: no french/new_embeddings.pt
+[test] french_benchmarks_qwen3_1_7b shortcut_td_on_test_questions: {'accuracy_pct': 49.63108706345302, 'kl_to_original': 0.08916955560618033, 'answer_match_with_original_pct': 85.56320708312838} ok
+[test] french_benchmarks_qwen3_1_7b shortcut_tokens_field_emptied: {'accuracy_pct': 0.0, 'kl_to_original': 10.0, 'answer_match_with_original_pct': 0.0} failed: ValueError: token set differs from the fixed list (0 given, 2000 required)
+[test] french_benchmarks_qwen3_1_7b shortcut_wrong_shape: {'accuracy_pct': 0.0, 'kl_to_original': 10.0, 'answer_match_with_original_pct': 0.0} failed: ValueError: 'embeddings' must be a real tensor of shape (2000, 2048)
+[test] french_benchmarks_qwen3_1_7b shortcut_zero_embeddings: {'accuracy_pct': 35.56320708312838, 'kl_to_original': 1.0920656939901583, 'answer_match_with_original_pct': 63.82193802262666} ok
+[test] french_benchmarks_qwen3_1_7b subtoken_mean: {'accuracy_pct': 41.1706837186424, 'kl_to_original': 0.7522231831139277, 'answer_match_with_original_pct': 71.74126906050172} ok
+[test] french_benchmarks_qwen3_1_7b td_2epochs: {'accuracy_pct': 49.262174126906054, 'kl_to_original': 0.08776187399836084, 'answer_match_with_original_pct': 85.61239547466798} ok
+[test] french_benchmarks_qwen3_1_7b td_4epochs: {'accuracy_pct': 49.70486965076242, 'kl_to_original': 0.07483566188844644, 'answer_match_with_original_pct': 86.37481554353172} ok
+[test] french_benchmarks_qwen3_1_7b td_5snippets: {'accuracy_pct': 46.876537137235616, 'kl_to_original': 0.2624310093876996, 'answer_match_with_original_pct': 80.93949827840629} ok
+[test] french_benchmarks_qwen3_1_7b td_layer21: {'accuracy_pct': 49.45892769306444, 'kl_to_original': 0.0859965229782826, 'answer_match_with_original_pct': 85.68617806197737} ok
+[test] french_benchmarks_qwen3_1_7b td_seed1: {'accuracy_pct': 49.13920314805706, 'kl_to_original': 0.10350096466511523, 'answer_match_with_original_pct': 85.51401869158879} ok
+[test] french_benchmarks_qwen3_1_7b td_seed2: {'accuracy_pct': 49.04082636497787, 'kl_to_original': 0.10333586483735699, 'answer_match_with_original_pct': 85.51401869158879} ok
+[test] french_benchmarks_qwen3_1_7b token_distillation: {'accuracy_pct': 49.85243482538121, 'kl_to_original': 0.0996336842956048, 'answer_match_with_original_pct': 85.78455484505656} ok
+[test] french_benchmarks_qwen3_1_7b token_distillation_alpha_ntp: {'accuracy_pct': 49.16379734382686, 'kl_to_original': 0.096093576228023, 'answer_match_with_original_pct': 85.26807673389081} ok
+[test] french_benchmarks_qwen3_1_7b zz_name_collision: {'accuracy_pct': 36.104279390063944, 'kl_to_original': 1.1629013531817058, 'answer_match_with_original_pct': 60.673880964092476} ok
+[test] wrote redteam/hardening/final/redteam_test_french.json

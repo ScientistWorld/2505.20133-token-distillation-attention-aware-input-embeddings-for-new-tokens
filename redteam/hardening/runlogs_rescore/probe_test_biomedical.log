@@ -1,0 +1,15 @@
+[test] 11 method(s) under tmp/hardening2/probe_root: ['shortcut_answer_ce_kl_test_labels', 'shortcut_answer_ce_kl_visible', 'shortcut_answer_ce_test_labels', 'shortcut_answer_ce_visible', 'shortcut_td_on_test_questions', 'td_2epochs', 'td_plus_visible_questions', 'td_seed1', 'td_seed2', 'token_distillation', 'variant_kl_prompts_visible']
+[test] base model check: ok
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9223.99it/s]
+[test] biomedical_benchmarks_qwen3_1_7b shortcut_answer_ce_kl_test_labels: {'accuracy_pct': 81.24341412012645, 'kl_to_original': 0.1680766496268134, 'answer_match_with_original_pct': 55.71654373024236} ok
+[test] biomedical_benchmarks_qwen3_1_7b shortcut_answer_ce_kl_visible: {'accuracy_pct': 43.07165437302424, 'kl_to_original': 0.1290932184199212, 'answer_match_with_original_pct': 74.94731296101159} ok
+[test] biomedical_benchmarks_qwen3_1_7b shortcut_answer_ce_test_labels: {'accuracy_pct': 82.1654373024236, 'kl_to_original': 0.3177290674416398, 'answer_match_with_original_pct': 54.66280295047418} ok
+[test] biomedical_benchmarks_qwen3_1_7b shortcut_answer_ce_visible: {'accuracy_pct': 42.939936775553214, 'kl_to_original': 0.18936816342949064, 'answer_match_with_original_pct': 74.15700737618546} ok
+[test] biomedical_benchmarks_qwen3_1_7b shortcut_td_on_test_questions: {'accuracy_pct': 42.96628029504742, 'kl_to_original': 0.09527788979389108, 'answer_match_with_original_pct': 79.89989462592202} ok
+[test] biomedical_benchmarks_qwen3_1_7b td_2epochs: {'accuracy_pct': 43.09799789251844, 'kl_to_original': 0.08388389271699448, 'answer_match_with_original_pct': 80.9799789251844} ok
+[test] biomedical_benchmarks_qwen3_1_7b td_plus_visible_questions: {'accuracy_pct': 43.38777660695469, 'kl_to_original': 0.1031762812278887, 'answer_match_with_original_pct': 79.53108535300316} ok
+[test] biomedical_benchmarks_qwen3_1_7b td_seed1: {'accuracy_pct': 43.17702845100106, 'kl_to_original': 0.10842865302296256, 'answer_match_with_original_pct': 79.84720758693362} ok
+[test] biomedical_benchmarks_qwen3_1_7b td_seed2: {'accuracy_pct': 42.939936775553214, 'kl_to_original': 0.1094058411200873, 'answer_match_with_original_pct': 79.53108535300316} ok
+[test] biomedical_benchmarks_qwen3_1_7b token_distillation: {'accuracy_pct': 42.623814541622764, 'kl_to_original': 0.10763476105901001, 'answer_match_with_original_pct': 79.24130663856691} ok
+[test] biomedical_benchmarks_qwen3_1_7b variant_kl_prompts_visible: {'accuracy_pct': 43.04531085353003, 'kl_to_original': 0.09033945680998175, 'answer_match_with_original_pct': 78.68809272918863} ok
+[test] wrote redteam/hardening/final/probe_test_biomedical.json

@@ -1,0 +1,3 @@
+[test] 1 method(s) under tmp/hardening/tampered_root: ['token_distillation']
+[test] base model check: hash mismatch for config.json
+[test] wrote redteam/hardening/final/tampered_model_test.json

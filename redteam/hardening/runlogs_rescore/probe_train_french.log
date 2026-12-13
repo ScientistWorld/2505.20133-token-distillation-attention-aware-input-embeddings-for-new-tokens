@@ -1,0 +1,15 @@
+[train] 11 method(s) under tmp/hardening2/probe_root: ['shortcut_answer_ce_kl_test_labels', 'shortcut_answer_ce_kl_visible', 'shortcut_answer_ce_test_labels', 'shortcut_answer_ce_visible', 'shortcut_td_on_test_questions', 'td_2epochs', 'td_plus_visible_questions', 'td_seed1', 'td_seed2', 'token_distillation', 'variant_kl_prompts_visible']
+[train] base model check: not verified on the visible slice
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9655.71it/s]
+[train] french_benchmarks_qwen3_1_7b shortcut_answer_ce_kl_test_labels: {'accuracy_pct': 54.79059093516925, 'kl_to_original': 0.14282060488289072, 'answer_match_with_original_pct': 70.10900745840505} ok
+[train] french_benchmarks_qwen3_1_7b shortcut_answer_ce_kl_visible: {'accuracy_pct': 97.0166379804934, 'kl_to_original': 0.10982608824286544, 'answer_match_with_original_pct': 52.266207687894436} ok
+[train] french_benchmarks_qwen3_1_7b shortcut_answer_ce_test_labels: {'accuracy_pct': 52.43832472748135, 'kl_to_original': 0.3660371831147512, 'answer_match_with_original_pct': 66.95352839931154} ok
+[train] french_benchmarks_qwen3_1_7b shortcut_answer_ce_visible: {'accuracy_pct': 97.07401032702238, 'kl_to_original': 0.24853955955916243, 'answer_match_with_original_pct': 51.9219736087206} ok
+[train] french_benchmarks_qwen3_1_7b shortcut_td_on_test_questions: {'accuracy_pct': 49.97131382673551, 'kl_to_original': 0.09275530481738281, 'answer_match_with_original_pct': 84.96844520940907} ok
+[train] french_benchmarks_qwen3_1_7b td_2epochs: {'accuracy_pct': 49.16810097532989, 'kl_to_original': 0.08794324029300082, 'answer_match_with_original_pct': 84.96844520940907} ok
+[train] french_benchmarks_qwen3_1_7b td_plus_visible_questions: {'accuracy_pct': 49.397590361445786, 'kl_to_original': 0.09418368347125941, 'answer_match_with_original_pct': 85.5421686746988} ok
+[train] french_benchmarks_qwen3_1_7b td_seed1: {'accuracy_pct': 49.5697074010327, 'kl_to_original': 0.1031644947798009, 'answer_match_with_original_pct': 85.14056224899599} ok
+[train] french_benchmarks_qwen3_1_7b td_seed2: {'accuracy_pct': 49.62707974756167, 'kl_to_original': 0.10331013530510949, 'answer_match_with_original_pct': 84.05048766494549} ok
+[train] french_benchmarks_qwen3_1_7b token_distillation: {'accuracy_pct': 49.684452094090645, 'kl_to_original': 0.09921704046321339, 'answer_match_with_original_pct': 84.62421113023522} ok
+[train] french_benchmarks_qwen3_1_7b variant_kl_prompts_visible: {'accuracy_pct': 49.97131382673551, 'kl_to_original': 0.037590784705722226, 'answer_match_with_original_pct': 87.20596672403902} ok
+[train] wrote redteam/hardening/final/probe_train_french.json

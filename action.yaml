@@ -5,4 +5,4 @@ action: submit
 gpus: 2
 test: false
 milestone: core_claim_plus
-notes: "Final hardening job: re-score stored reference on this node; reproduce reference set from scratch via scripts/baseline.sh+method.sh (swept LR 3e-4); probes (answer-label tuning on visible/hidden labels, KL distillation on visible prompts, TD + visible question contexts); score all on hidden test and visible slice."
+notes: "Rescore only (no training): evaluators now also score answer_match_with_original_pct. Official scores_test/train from the reference runs alone, then all saved shortcut/variant/probe/repro roots and the tampered-model check through the final evaluator."
