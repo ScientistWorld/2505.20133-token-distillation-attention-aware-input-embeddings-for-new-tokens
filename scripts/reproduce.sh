@@ -1,7 +1,7 @@
 #!/bin/bash
 # Reproduce the reference end to end: baselines, the paper's method (and its alpha-NTP
 # variant), then both evaluation slices. Learning rates are the swept values recorded in
-# HARDENING.md. Needs one GPU; about 1.5 h on an A100/H100.
+# HARDENING.md. Needs one GPU; about 1 h on an H100/H200.
 set -euo pipefail
 cd /home/user
 bash scripts/baseline.sh

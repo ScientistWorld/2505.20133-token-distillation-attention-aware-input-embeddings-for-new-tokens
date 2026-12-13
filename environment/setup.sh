@@ -18,7 +18,7 @@ set -e
 
 uv pip install --system \
   "torch>=2.4" \
-  "transformers>=4.52" \
+  "transformers>=4.56" \
   "accelerate>=0.33" \
   "huggingface_hub>=0.24" \
   "safetensors>=0.4" \

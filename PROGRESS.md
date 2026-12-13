@@ -1,5 +1,12 @@
 # Progress
 
+## Hardening (Iteration 11) — current state
+
+The gym was rebuilt at the paper's settings and evaluated on hidden benchmark questions; see `HARDENING.md` (rank tables,
+shortcuts, noise) and `briefing/` / `scoring/` for the current task. Hidden-test reference (Qwen3-1.7B, zero-shot):
+biomedical accuracy 42.62 / KL 0.108 / answer match 79.2 (original tokenization 43.97); French 49.85 / 0.0996 / 85.8
+(original 49.88). The sections below record the earlier 12-token gym and are kept for history.
+
 ## What Works
 
 - Paper analysis completed for Token Distillation.

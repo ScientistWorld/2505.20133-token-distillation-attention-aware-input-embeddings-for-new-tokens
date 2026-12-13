@@ -71,7 +71,7 @@ def main() -> None:
     else:
         coef = {m: (d["coefficient"], d["higher_is_better"]) for m, d in ref[EXPS[0]]["metrics"].items()}
     weights = dict(zip(EXPS, map(float, args.weights.split(",")))) if args.weights else {e: ref[e]["weight"] for e in EXPS}
-    hd = ROOT / "redteam/hardening"
+    hd = ROOT / "redteam/hardening/final"
     files = [Path(f) for f in args.files] if args.files else [
         hd / "redteam_test_biomedical.json", hd / "redteam_test_french.json",
         hd / "probe_test_biomedical.json", hd / "probe_test_french.json"]
