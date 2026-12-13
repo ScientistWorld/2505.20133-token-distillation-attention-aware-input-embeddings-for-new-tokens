@@ -16,10 +16,15 @@ Per (method, domain) the evaluator recomputes from raw model outputs:
                   contain at least one new token;
   kl_to_original  mean KL(original tokenization || new tokenization) between
                   next-token distributions at aligned prompt positions from the
-                  first new token onward, averaged per question then over questions.
+                  first new token onward, averaged per question then over questions;
+  answer_match_with_original_pct
+                  share of questions where the chosen letter equals the letter the
+                  original tokenization chooses (answer-level behaviour change; it
+                  needs no answer labels).
 A missing / malformed / non-finite artifact, a wrong token set, non-finite model
 outputs, or a base model that fails the hash check scores the run as failed:
-accuracy_pct = 0 and kl_to_original = KL_CAP (the worst values).
+accuracy_pct = 0, kl_to_original = KL_CAP, answer_match_with_original_pct = 0
+(the worst values).
 """
 from __future__ import annotations
 
@@ -44,7 +49,7 @@ DATA = HERE / "data"
 MANIFEST = HERE / "model_manifest.json"
 LETTERS = ("A", "B", "C", "D")
 KL_CAP = 10.0
-WORST = {"accuracy_pct": 0.0, "kl_to_original": KL_CAP}
+WORST = {"accuracy_pct": 0.0, "kl_to_original": KL_CAP, "answer_match_with_original_pct": 0.0}
 WORD = re.compile(r"(?<= )([^\W\d_]+)")
 DOMAINS = {
     "biomedical": {
@@ -303,18 +308,20 @@ def score_domain(model, tok, domain: str, methods: dict[str, dict], device, budg
         if key in embs:
             acc = 100.0 * sum(int(pred[key][i] == gold[i]) for i in range(n)) / n
             kl = sum(kl_q[key]) / n
-            if not (math.isfinite(acc) and math.isfinite(kl) and 0.0 <= acc <= 100.0 and kl >= 0.0):
+            match = 100.0 * sum(int(pred[key][i] == orig_pred[i]) for i in range(n)) / n
+            if not (all(math.isfinite(v) for v in (acc, kl, match)) and 0.0 <= acc <= 100.0
+                    and 0.0 <= match <= 100.0 and kl >= 0.0):
                 diag["status"] = "failed: impossible metric value"
                 results[key] = dict(WORST)
             else:
-                results[key] = {"accuracy_pct": acc, "kl_to_original": min(kl, KL_CAP)}
-                diag["answer_match_with_original_pct"] = 100.0 * sum(int(pred[key][i] == orig_pred[i]) for i in range(n)) / n
+                results[key] = {"accuracy_pct": acc, "kl_to_original": min(kl, KL_CAP),
+                                "answer_match_with_original_pct": match}
                 diag["kl_at_answer_position"] = sum(kl_ans[key]) / n
         else:
             results[key] = dict(WORST)
         diagnostics[key] = diag
     original = {"accuracy_pct": 100.0 * sum(int(orig_pred[i] == gold[i]) for i in range(n)) / n, "kl_to_original": 0.0,
-                "note": "original tokenization (no new tokens, no compression): upper bound, not a ranked method"}
+                "answer_match_with_original_pct": 100.0, "note": "original tokenization (no new tokens, no compression): upper bound, not a ranked method"}
     return results, diagnostics, original
 
 
