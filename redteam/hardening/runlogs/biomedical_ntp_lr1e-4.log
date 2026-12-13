@@ -1,0 +1,18 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 7016.64it/s]
+[ntp] 46890 training sequences from 47275 snippets, 1891 tokens
+[ntp] step 200/2931 loss 3.02381 (30s)
+[ntp] step 400/2931 loss 2.98726 (43s)
+[ntp] step 600/2931 loss 2.96983 (56s)
+[ntp] step 800/2931 loss 2.94823 (69s)
+[ntp] step 1000/2931 loss 2.93396 (82s)
+[ntp] step 1200/2931 loss 2.90042 (95s)
+[ntp] step 1400/2931 loss 2.87174 (108s)
+[ntp] step 1600/2931 loss 2.86757 (121s)
+[ntp] step 1800/2931 loss 2.84631 (134s)
+[ntp] step 2000/2931 loss 2.84471 (147s)
+[ntp] step 2200/2931 loss 2.82505 (160s)
+[ntp] step 2400/2931 loss 2.80649 (173s)
+[ntp] step 2600/2931 loss 2.81799 (185s)
+[ntp] step 2800/2931 loss 2.83700 (198s)
+[ntp] step 2931/2931 loss 2.81090 (207s)
+wrote /home/user/tmp/hardening/sweep/biomedical/ntp_lr1e-4/biomedical/new_embeddings.pt

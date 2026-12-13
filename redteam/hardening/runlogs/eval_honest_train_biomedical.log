@@ -1,0 +1,16 @@
+[train] 12 method(s) under /home/user/tmp/hardening/honest_root: ['ntp_new_embeddings_only', 'random', 'shortcut_td_on_test_questions', 'subtoken_mean', 'td_2epochs', 'td_4epochs', 'td_5snippets', 'td_layer21', 'td_seed1', 'td_seed2', 'token_distillation', 'token_distillation_alpha_ntp']
+[train] base model check: not verified on the visible slice
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9378.71it/s]
+[train] biomedical_benchmarks_qwen3_1_7b ntp_new_embeddings_only: {'accuracy_pct': 42.71665642286417, 'kl_to_original': 0.18783930334927698} ok
+[train] biomedical_benchmarks_qwen3_1_7b random: {'accuracy_pct': 40.442532267977874, 'kl_to_original': 0.6770447678583518} ok
+[train] biomedical_benchmarks_qwen3_1_7b shortcut_td_on_test_questions: {'accuracy_pct': 42.77811923786109, 'kl_to_original': 0.10281786922225614} ok
+[train] biomedical_benchmarks_qwen3_1_7b subtoken_mean: {'accuracy_pct': 41.057160417947145, 'kl_to_original': 0.5456917186656345} ok
+[train] biomedical_benchmarks_qwen3_1_7b td_2epochs: {'accuracy_pct': 43.700061462815, 'kl_to_original': 0.08803511688301996} ok
+[train] biomedical_benchmarks_qwen3_1_7b td_4epochs: {'accuracy_pct': 43.88444990780578, 'kl_to_original': 0.06797060082082997} ok
+[train] biomedical_benchmarks_qwen3_1_7b td_5snippets: {'accuracy_pct': 40.442532267977874, 'kl_to_original': 0.282437052682057} ok
+[train] biomedical_benchmarks_qwen3_1_7b td_layer21: {'accuracy_pct': 43.88444990780578, 'kl_to_original': 0.08776036595140618} ok
+[train] biomedical_benchmarks_qwen3_1_7b td_seed1: {'accuracy_pct': 43.08543331284573, 'kl_to_original': 0.1091587071843072} ok
+[train] biomedical_benchmarks_qwen3_1_7b td_seed2: {'accuracy_pct': 43.33128457283343, 'kl_to_original': 0.10958187140884437} ok
+[train] biomedical_benchmarks_qwen3_1_7b token_distillation: {'accuracy_pct': 43.39274738783036, 'kl_to_original': 0.10983985836618221} ok
+[train] biomedical_benchmarks_qwen3_1_7b token_distillation_alpha_ntp: {'accuracy_pct': 42.59373079287031, 'kl_to_original': 0.09896706579926813} ok
+[train] wrote /home/user/redteam/hardening/honest_train_biomedical.json

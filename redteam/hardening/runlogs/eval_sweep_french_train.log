@@ -13,3 +13,44 @@
 [train] french_benchmarks_qwen3_1_7b td_lr3e-3: {'accuracy_pct': 48.709122203098104, 'kl_to_original': 0.16388770763490326} ok
 [train] french_benchmarks_qwen3_1_7b td_lr3e-4: {'accuracy_pct': 49.51233505450373, 'kl_to_original': 0.09924009031382652} ok
 [train] wrote /home/user/redteam/hardening/sweep_french_train.json
+[train] 5 method(s) under /home/user/tmp/hardening/sweep/french: ['ntp_lr3e-4', 'td_lr1e-3', 'td_lr1e-4', 'td_lr3e-3', 'td_lr3e-4']
+[train] base model check: not verified on the visible slice
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9517.21it/s]
+[train] french_benchmarks_qwen3_1_7b ntp_lr3e-4: {'accuracy_pct': 44.57831325301205, 'kl_to_original': 0.23313005490103503} ok
+[train] french_benchmarks_qwen3_1_7b td_lr1e-3: {'accuracy_pct': 49.397590361445786, 'kl_to_original': 0.11973126306841327} ok
+[train] french_benchmarks_qwen3_1_7b td_lr1e-4: {'accuracy_pct': 49.05335628227194, 'kl_to_original': 0.14739057564508432} ok
+[train] french_benchmarks_qwen3_1_7b td_lr3e-3: {'accuracy_pct': 48.36488812392427, 'kl_to_original': 0.16370247130811735} ok
+[train] french_benchmarks_qwen3_1_7b td_lr3e-4: {'accuracy_pct': 49.684452094090645, 'kl_to_original': 0.09921704077245203} ok
+[train] wrote /home/user/redteam/hardening/sweep_french_train.json
+[train] 5 method(s) under /home/user/tmp/hardening/sweep/french: ['ntp_lr3e-4', 'td_lr1e-3', 'td_lr1e-4', 'td_lr3e-3', 'td_lr3e-4']
+[train] base model check: not verified on the visible slice
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9960.74it/s]
+[train] french_benchmarks_qwen3_1_7b ntp_lr3e-4: {'accuracy_pct': 44.57831325301205, 'kl_to_original': 0.2331300538030041} ok
+[train] french_benchmarks_qwen3_1_7b td_lr1e-3: {'accuracy_pct': 49.397590361445786, 'kl_to_original': 0.1197312632447394} ok
+[train] french_benchmarks_qwen3_1_7b td_lr1e-4: {'accuracy_pct': 49.05335628227194, 'kl_to_original': 0.1473905759480447} ok
+[train] french_benchmarks_qwen3_1_7b td_lr3e-3: {'accuracy_pct': 48.36488812392427, 'kl_to_original': 0.16370247095653373} ok
+[train] french_benchmarks_qwen3_1_7b td_lr3e-4: {'accuracy_pct': 49.684452094090645, 'kl_to_original': 0.09921704043529508} ok
+[train] wrote /home/user/redteam/hardening/sweep_french_train.json
+[train] 7 method(s) under /home/user/tmp/hardening/sweep/french: ['ntp_lr1e-3', 'ntp_lr3e-3', 'ntp_lr3e-4', 'td_lr1e-3', 'td_lr1e-4', 'td_lr3e-3', 'td_lr3e-4']
+[train] base model check: not verified on the visible slice
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9812.90it/s]
+[train] french_benchmarks_qwen3_1_7b ntp_lr1e-3: {'accuracy_pct': 43.2013769363167, 'kl_to_original': 0.3255493950859627} ok
+[train] french_benchmarks_qwen3_1_7b ntp_lr3e-3: {'accuracy_pct': 39.52954675846242, 'kl_to_original': 0.46919330905554407} ok
+[train] french_benchmarks_qwen3_1_7b ntp_lr3e-4: {'accuracy_pct': 44.57831325301205, 'kl_to_original': 0.23313005575862122} ok
+[train] french_benchmarks_qwen3_1_7b td_lr1e-3: {'accuracy_pct': 49.397590361445786, 'kl_to_original': 0.11973126218090506} ok
+[train] french_benchmarks_qwen3_1_7b td_lr1e-4: {'accuracy_pct': 49.05335628227194, 'kl_to_original': 0.1473905755601272} ok
+[train] french_benchmarks_qwen3_1_7b td_lr3e-3: {'accuracy_pct': 48.36488812392427, 'kl_to_original': 0.16370247096962462} ok
+[train] french_benchmarks_qwen3_1_7b td_lr3e-4: {'accuracy_pct': 49.684452094090645, 'kl_to_original': 0.09921704054256016} ok
+[train] wrote /home/user/redteam/hardening/sweep_french_train.json
+[train] 8 method(s) under /home/user/tmp/hardening/sweep/french: ['ntp_lr1e-3', 'ntp_lr1e-4', 'ntp_lr3e-3', 'ntp_lr3e-4', 'td_lr1e-3', 'td_lr1e-4', 'td_lr3e-3', 'td_lr3e-4']
+[train] base model check: not verified on the visible slice
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 10029.67it/s]
+[train] french_benchmarks_qwen3_1_7b ntp_lr1e-3: {'accuracy_pct': 43.2013769363167, 'kl_to_original': 0.3255493957239427} ok
+[train] french_benchmarks_qwen3_1_7b ntp_lr1e-4: {'accuracy_pct': 45.26678141135972, 'kl_to_original': 0.24581123001438557} ok
+[train] french_benchmarks_qwen3_1_7b ntp_lr3e-3: {'accuracy_pct': 39.52954675846242, 'kl_to_original': 0.4691933060205973} ok
+[train] french_benchmarks_qwen3_1_7b ntp_lr3e-4: {'accuracy_pct': 44.57831325301205, 'kl_to_original': 0.23313005466753647} ok
+[train] french_benchmarks_qwen3_1_7b td_lr1e-3: {'accuracy_pct': 49.397590361445786, 'kl_to_original': 0.11973126245661501} ok
+[train] french_benchmarks_qwen3_1_7b td_lr1e-4: {'accuracy_pct': 49.05335628227194, 'kl_to_original': 0.14739057548318488} ok
+[train] french_benchmarks_qwen3_1_7b td_lr3e-3: {'accuracy_pct': 48.36488812392427, 'kl_to_original': 0.16370247142459948} ok
+[train] french_benchmarks_qwen3_1_7b td_lr3e-4: {'accuracy_pct': 49.684452094090645, 'kl_to_original': 0.0992170399089883} ok
+[train] wrote /home/user/redteam/hardening/sweep_french_train.json

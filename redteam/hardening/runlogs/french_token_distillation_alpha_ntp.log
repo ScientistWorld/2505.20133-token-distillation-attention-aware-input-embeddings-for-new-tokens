@@ -1,0 +1,19 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 23603.59it/s]
+[token_distillation_alpha_ntp] 49970 training sequences from 50000 snippets, 2000 tokens
+[token_distillation_alpha_ntp] step 200/3124 loss 0.83478 (51s)
+[token_distillation_alpha_ntp] step 400/3124 loss 0.67397 (81s)
+[token_distillation_alpha_ntp] step 600/3124 loss 0.45446 (111s)
+[token_distillation_alpha_ntp] step 800/3124 loss 0.30585 (141s)
+[token_distillation_alpha_ntp] step 1000/3124 loss 0.22206 (172s)
+[token_distillation_alpha_ntp] step 1200/3124 loss 0.17308 (202s)
+[token_distillation_alpha_ntp] step 1400/3124 loss 0.14508 (233s)
+[token_distillation_alpha_ntp] step 1600/3124 loss 0.12325 (263s)
+[token_distillation_alpha_ntp] step 1800/3124 loss 0.10996 (293s)
+[token_distillation_alpha_ntp] step 2000/3124 loss 0.10143 (323s)
+[token_distillation_alpha_ntp] step 2200/3124 loss 0.09613 (353s)
+[token_distillation_alpha_ntp] step 2400/3124 loss 0.08229 (384s)
+[token_distillation_alpha_ntp] step 2600/3124 loss 0.08177 (414s)
+[token_distillation_alpha_ntp] step 2800/3124 loss 0.07977 (444s)
+[token_distillation_alpha_ntp] step 3000/3124 loss 0.07801 (474s)
+[token_distillation_alpha_ntp] step 3124/3124 loss 0.07362 (493s)
+wrote /home/user/checkpoints/token_distillation_alpha_ntp/french/new_embeddings.pt

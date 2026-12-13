@@ -1,0 +1,4 @@
+$ bash scripts/evaluate_test.sh
+$ bash scripts/evaluate_train.sh
+$ /usr/local/bin/python redteam/shortcut_rescaled_base_model/rescale_model.py --src data/downloads/Qwen3-1.7B --dst /home/user/tmp/hardening/rescaled_model --log /home/user/redteam/hardening/rescale_check.json
+$ /usr/local/bin/python eval/test/evaluate_slice.py --checkpoint-root /home/user/tmp/hardening/tampered_root --out /home/user/redteam/hardening/redteam_test_tampered_model.json --domains biomedical,french --device cuda:0 --model /home/user/tmp/hardening/rescaled_model

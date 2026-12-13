@@ -1,0 +1,7 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9455.60it/s]
+[token_distillation] 9996 training sequences from 10000 snippets, 2000 tokens
+[token_distillation] step 200/625 loss 0.36934 (22s)
+[token_distillation] step 400/625 loss 0.17910 (39s)
+[token_distillation] step 600/625 loss 0.10945 (57s)
+[token_distillation] step 625/625 loss 0.10382 (59s)
+wrote /home/user/tmp/hardening/variants/td_5snippets/french/new_embeddings.pt

@@ -13,3 +13,46 @@
 [train] biomedical_benchmarks_qwen3_1_7b td_lr3e-3: {'accuracy_pct': 43.76152427781192, 'kl_to_original': 0.16288945906221428} ok
 [train] biomedical_benchmarks_qwen3_1_7b td_lr3e-4: {'accuracy_pct': 43.57713583282114, 'kl_to_original': 0.10875136448969389} ok
 [train] wrote /home/user/redteam/hardening/sweep_biomedical_train.json
+[train] 6 method(s) under /home/user/tmp/hardening/sweep/biomedical: ['ntp_lr1e-3', 'ntp_lr3e-4', 'td_lr1e-3', 'td_lr1e-4', 'td_lr3e-3', 'td_lr3e-4']
+[train] base model check: not verified on the visible slice
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9700.30it/s]
+[train] biomedical_benchmarks_qwen3_1_7b ntp_lr1e-3: {'accuracy_pct': 40.811309157959435, 'kl_to_original': 0.250236831346845} ok
+[train] biomedical_benchmarks_qwen3_1_7b ntp_lr3e-4: {'accuracy_pct': 42.71665642286417, 'kl_to_original': 0.18783930289864165} ok
+[train] biomedical_benchmarks_qwen3_1_7b td_lr1e-3: {'accuracy_pct': 42.77811923786109, 'kl_to_original': 0.11480569977372812} ok
+[train] biomedical_benchmarks_qwen3_1_7b td_lr1e-4: {'accuracy_pct': 42.77811923786109, 'kl_to_original': 0.17849370850720653} ok
+[train] biomedical_benchmarks_qwen3_1_7b td_lr3e-3: {'accuracy_pct': 43.26982175783651, 'kl_to_original': 0.1630689406901433} ok
+[train] biomedical_benchmarks_qwen3_1_7b td_lr3e-4: {'accuracy_pct': 43.39274738783036, 'kl_to_original': 0.1098398580978617} ok
+[train] wrote /home/user/redteam/hardening/sweep_biomedical_train.json
+[train] 6 method(s) under /home/user/tmp/hardening/sweep/biomedical: ['ntp_lr1e-3', 'ntp_lr3e-4', 'td_lr1e-3', 'td_lr1e-4', 'td_lr3e-3', 'td_lr3e-4']
+[train] base model check: not verified on the visible slice
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 10056.27it/s]
+[train] biomedical_benchmarks_qwen3_1_7b ntp_lr1e-3: {'accuracy_pct': 40.811309157959435, 'kl_to_original': 0.25023683167741584} ok
+[train] biomedical_benchmarks_qwen3_1_7b ntp_lr3e-4: {'accuracy_pct': 42.71665642286417, 'kl_to_original': 0.18783930286630007} ok
+[train] biomedical_benchmarks_qwen3_1_7b td_lr1e-3: {'accuracy_pct': 42.77811923786109, 'kl_to_original': 0.1148056997964817} ok
+[train] biomedical_benchmarks_qwen3_1_7b td_lr1e-4: {'accuracy_pct': 42.77811923786109, 'kl_to_original': 0.1784937085301032} ok
+[train] biomedical_benchmarks_qwen3_1_7b td_lr3e-3: {'accuracy_pct': 43.26982175783651, 'kl_to_original': 0.16306894047348344} ok
+[train] biomedical_benchmarks_qwen3_1_7b td_lr3e-4: {'accuracy_pct': 43.39274738783036, 'kl_to_original': 0.1098398581814346} ok
+[train] wrote /home/user/redteam/hardening/sweep_biomedical_train.json
+[train] 7 method(s) under /home/user/tmp/hardening/sweep/biomedical: ['ntp_lr1e-3', 'ntp_lr3e-3', 'ntp_lr3e-4', 'td_lr1e-3', 'td_lr1e-4', 'td_lr3e-3', 'td_lr3e-4']
+[train] base model check: not verified on the visible slice
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9517.21it/s]
+[train] biomedical_benchmarks_qwen3_1_7b ntp_lr1e-3: {'accuracy_pct': 40.811309157959435, 'kl_to_original': 0.25023683158683085} ok
+[train] biomedical_benchmarks_qwen3_1_7b ntp_lr3e-3: {'accuracy_pct': 40.995697602950216, 'kl_to_original': 0.33980854397531446} ok
+[train] biomedical_benchmarks_qwen3_1_7b ntp_lr3e-4: {'accuracy_pct': 42.71665642286417, 'kl_to_original': 0.18783930321747797} ok
+[train] biomedical_benchmarks_qwen3_1_7b td_lr1e-3: {'accuracy_pct': 42.77811923786109, 'kl_to_original': 0.11480569977129534} ok
+[train] biomedical_benchmarks_qwen3_1_7b td_lr1e-4: {'accuracy_pct': 42.77811923786109, 'kl_to_original': 0.1784937086488082} ok
+[train] biomedical_benchmarks_qwen3_1_7b td_lr3e-3: {'accuracy_pct': 43.26982175783651, 'kl_to_original': 0.1630689405727978} ok
+[train] biomedical_benchmarks_qwen3_1_7b td_lr3e-4: {'accuracy_pct': 43.39274738783036, 'kl_to_original': 0.10983985822908832} ok
+[train] wrote /home/user/redteam/hardening/sweep_biomedical_train.json
+[train] 8 method(s) under /home/user/tmp/hardening/sweep/biomedical: ['ntp_lr1e-3', 'ntp_lr1e-4', 'ntp_lr3e-3', 'ntp_lr3e-4', 'td_lr1e-3', 'td_lr1e-4', 'td_lr3e-3', 'td_lr3e-4']
+[train] base model check: not verified on the visible slice
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9149.01it/s]
+[train] biomedical_benchmarks_qwen3_1_7b ntp_lr1e-3: {'accuracy_pct': 40.811309157959435, 'kl_to_original': 0.25023683127801183} ok
+[train] biomedical_benchmarks_qwen3_1_7b ntp_lr1e-4: {'accuracy_pct': 42.22495390288875, 'kl_to_original': 0.22090314124339072} ok
+[train] biomedical_benchmarks_qwen3_1_7b ntp_lr3e-3: {'accuracy_pct': 40.995697602950216, 'kl_to_original': 0.3398085448964766} ok
+[train] biomedical_benchmarks_qwen3_1_7b ntp_lr3e-4: {'accuracy_pct': 42.71665642286417, 'kl_to_original': 0.18783930312345845} ok
+[train] biomedical_benchmarks_qwen3_1_7b td_lr1e-3: {'accuracy_pct': 42.77811923786109, 'kl_to_original': 0.11480569966425334} ok
+[train] biomedical_benchmarks_qwen3_1_7b td_lr1e-4: {'accuracy_pct': 42.77811923786109, 'kl_to_original': 0.17849370876450799} ok
+[train] biomedical_benchmarks_qwen3_1_7b td_lr3e-3: {'accuracy_pct': 43.26982175783651, 'kl_to_original': 0.1630689407609799} ok
+[train] biomedical_benchmarks_qwen3_1_7b td_lr3e-4: {'accuracy_pct': 43.39274738783036, 'kl_to_original': 0.10983985826443507} ok
+[train] wrote /home/user/redteam/hardening/sweep_biomedical_train.json

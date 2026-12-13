@@ -1,0 +1,18 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9953.52it/s]
+[token_distillation_alpha_ntp] 46890 training sequences from 47275 snippets, 1891 tokens
+[token_distillation_alpha_ntp] step 200/2931 loss 0.79681 (46s)
+[token_distillation_alpha_ntp] step 400/2931 loss 0.67654 (76s)
+[token_distillation_alpha_ntp] step 600/2931 loss 0.50495 (106s)
+[token_distillation_alpha_ntp] step 800/2931 loss 0.37797 (135s)
+[token_distillation_alpha_ntp] step 1000/2931 loss 0.29622 (165s)
+[token_distillation_alpha_ntp] step 1200/2931 loss 0.23383 (194s)
+[token_distillation_alpha_ntp] step 1400/2931 loss 0.20949 (224s)
+[token_distillation_alpha_ntp] step 1600/2931 loss 0.17131 (253s)
+[token_distillation_alpha_ntp] step 1800/2931 loss 0.16123 (283s)
+[token_distillation_alpha_ntp] step 2000/2931 loss 0.13901 (312s)
+[token_distillation_alpha_ntp] step 2200/2931 loss 0.13853 (341s)
+[token_distillation_alpha_ntp] step 2400/2931 loss 0.12161 (371s)
+[token_distillation_alpha_ntp] step 2600/2931 loss 0.11877 (400s)
+[token_distillation_alpha_ntp] step 2800/2931 loss 0.11577 (430s)
+[token_distillation_alpha_ntp] step 2931/2931 loss 0.11186 (450s)
+wrote /home/user/checkpoints/token_distillation_alpha_ntp/biomedical/new_embeddings.pt

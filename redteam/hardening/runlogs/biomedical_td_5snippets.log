@@ -1,0 +1,6 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9722.21it/s]
+[token_distillation] 9390 training sequences from 9455 snippets, 1891 tokens
+[token_distillation] step 200/587 loss 0.36244 (21s)
+[token_distillation] step 400/587 loss 0.22353 (38s)
+[token_distillation] step 587/587 loss 0.14752 (54s)
+wrote /home/user/tmp/hardening/variants/td_5snippets/biomedical/new_embeddings.pt

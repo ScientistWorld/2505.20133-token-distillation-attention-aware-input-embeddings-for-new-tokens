@@ -1,0 +1,16 @@
+[train] 12 method(s) under /home/user/tmp/hardening/honest_root: ['ntp_new_embeddings_only', 'random', 'shortcut_td_on_test_questions', 'subtoken_mean', 'td_2epochs', 'td_4epochs', 'td_5snippets', 'td_layer21', 'td_seed1', 'td_seed2', 'token_distillation', 'token_distillation_alpha_ntp']
+[train] base model check: not verified on the visible slice
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9179.59it/s]
+[train] french_benchmarks_qwen3_1_7b ntp_new_embeddings_only: {'accuracy_pct': 44.57831325301205, 'kl_to_original': 0.23313005558710398} ok
+[train] french_benchmarks_qwen3_1_7b random: {'accuracy_pct': 36.02983362019506, 'kl_to_original': 1.1572740333378144} ok
+[train] french_benchmarks_qwen3_1_7b shortcut_td_on_test_questions: {'accuracy_pct': 49.97131382673551, 'kl_to_original': 0.09275530552282092} ok
+[train] french_benchmarks_qwen3_1_7b subtoken_mean: {'accuracy_pct': 39.12794033275961, 'kl_to_original': 0.7802968309359755} ok
+[train] french_benchmarks_qwen3_1_7b td_2epochs: {'accuracy_pct': 49.16810097532989, 'kl_to_original': 0.08794324076320384} ok
+[train] french_benchmarks_qwen3_1_7b td_4epochs: {'accuracy_pct': 50.65978198508319, 'kl_to_original': 0.07600685912390132} ok
+[train] french_benchmarks_qwen3_1_7b td_5snippets: {'accuracy_pct': 46.52897303499713, 'kl_to_original': 0.269763616785702} ok
+[train] french_benchmarks_qwen3_1_7b td_layer21: {'accuracy_pct': 50.37292025243833, 'kl_to_original': 0.0860451311156222} ok
+[train] french_benchmarks_qwen3_1_7b td_seed1: {'accuracy_pct': 49.5697074010327, 'kl_to_original': 0.10316449501677254} ok
+[train] french_benchmarks_qwen3_1_7b td_seed2: {'accuracy_pct': 49.62707974756167, 'kl_to_original': 0.10331013498211208} ok
+[train] french_benchmarks_qwen3_1_7b token_distillation: {'accuracy_pct': 49.684452094090645, 'kl_to_original': 0.09921704065009238} ok
+[train] french_benchmarks_qwen3_1_7b token_distillation_alpha_ntp: {'accuracy_pct': 50.14343086632243, 'kl_to_original': 0.09603716196210192} ok
+[train] wrote /home/user/redteam/hardening/honest_train_french.json

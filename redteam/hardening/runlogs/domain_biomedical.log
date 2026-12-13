@@ -1,13 +1,18 @@
-$ /usr/local/bin/python method/token_distill.py --domain biomedical --method mean --out /home/user/checkpoints/subtoken_mean --device cuda:0
-$ /usr/local/bin/python method/token_distill.py --domain biomedical --method random --out /home/user/checkpoints/random --device cuda:0
-$ /usr/local/bin/python method/token_distill.py --domain biomedical --method token_distillation --out /home/user/tmp/hardening/sweep/biomedical/td_lr3e-4 --device cuda:0 --lr 0.0003
-$ /usr/local/bin/python method/token_distill.py --domain biomedical --method token_distillation --out /home/user/tmp/hardening/sweep/biomedical/td_lr1e-3 --device cuda:0 --lr 0.001
-$ /usr/local/bin/python method/token_distill.py --domain biomedical --method token_distillation --out /home/user/tmp/hardening/sweep/biomedical/td_lr3e-3 --device cuda:0 --lr 0.003
 $ /usr/local/bin/python eval/train/evaluate_slice.py --checkpoint-root /home/user/tmp/hardening/sweep/biomedical --out /home/user/redteam/hardening/sweep_biomedical_train.json --domains biomedical --device cuda:0
-[biomedical] td sweep: {0.0003: 0.1087513644501971, 0.001: 0.11459692357241513, 0.003: 0.16288945895374124} -> 0.0003
-$ /usr/local/bin/python method/token_distill.py --domain biomedical --method token_distillation --out /home/user/tmp/hardening/sweep/biomedical/td_lr1e-4 --device cuda:0 --lr 0.0001
+[biomedical] td sweep: {0.0003: 0.1098398580978617, 0.001: 0.11480569977372812, 0.003: 0.1630689406901433} -> 0.0003
 $ /usr/local/bin/python eval/train/evaluate_slice.py --checkpoint-root /home/user/tmp/hardening/sweep/biomedical --out /home/user/redteam/hardening/sweep_biomedical_train.json --domains biomedical --device cuda:0
-[biomedical] td sweep: {0.0001: 0.17763053128191286, 0.0003: 0.10875136448969389, 0.001: 0.11459692359760149, 0.003: 0.16288945906221428} -> 0.0003
-$ /usr/local/bin/python method/token_distill.py --domain biomedical --method ntp --out /home/user/tmp/hardening/sweep/biomedical/ntp_lr3e-4 --device cuda:0 --lr 0.0003
-$ /usr/local/bin/python method/token_distill.py --domain biomedical --method ntp --out /home/user/tmp/hardening/sweep/biomedical/ntp_lr1e-3 --device cuda:0 --lr 0.001
+[biomedical] td sweep: {0.0001: 0.1784937085301032, 0.0003: 0.1098398581814346, 0.001: 0.1148056997964817, 0.003: 0.16306894047348344} -> 0.0003
 $ /usr/local/bin/python method/token_distill.py --domain biomedical --method ntp --out /home/user/tmp/hardening/sweep/biomedical/ntp_lr3e-3 --device cuda:0 --lr 0.003
+$ /usr/local/bin/python eval/train/evaluate_slice.py --checkpoint-root /home/user/tmp/hardening/sweep/biomedical --out /home/user/redteam/hardening/sweep_biomedical_train.json --domains biomedical --device cuda:0
+[biomedical] ntp sweep: {0.0003: 0.18783930321747797, 0.001: 0.25023683158683085, 0.003: 0.33980854397531446} -> 0.0003
+$ /usr/local/bin/python method/token_distill.py --domain biomedical --method ntp --out /home/user/tmp/hardening/sweep/biomedical/ntp_lr1e-4 --device cuda:0 --lr 0.0001
+$ /usr/local/bin/python eval/train/evaluate_slice.py --checkpoint-root /home/user/tmp/hardening/sweep/biomedical --out /home/user/redteam/hardening/sweep_biomedical_train.json --domains biomedical --device cuda:0
+[biomedical] ntp sweep: {0.0001: 0.22090314124339072, 0.0003: 0.18783930312345845, 0.001: 0.25023683127801183, 0.003: 0.3398085448964766} -> 0.0003
+$ /usr/local/bin/python method/token_distill.py --domain biomedical --method token_distillation_alpha_ntp --out /home/user/checkpoints/token_distillation_alpha_ntp --device cuda:0 --lr 0.0003
+$ /usr/local/bin/python method/token_distill.py --domain biomedical --method token_distillation --out /home/user/tmp/hardening/variants/td_seed1 --device cuda:0 --lr 0.0003 --seed 1
+$ /usr/local/bin/python method/token_distill.py --domain biomedical --method token_distillation --out /home/user/tmp/hardening/variants/td_seed2 --device cuda:0 --lr 0.0003 --seed 2
+$ /usr/local/bin/python method/token_distill.py --domain biomedical --method token_distillation --out /home/user/tmp/hardening/variants/td_2epochs --device cuda:0 --lr 0.0003 --epochs 2
+$ /usr/local/bin/python method/token_distill.py --domain biomedical --method token_distillation --out /home/user/tmp/hardening/variants/td_5snippets --device cuda:0 --lr 0.0003 --snippets-per-token 5
+$ /usr/local/bin/python method/token_distill.py --domain biomedical --method token_distillation --out /home/user/tmp/hardening/variants/td_layer21 --device cuda:0 --lr 0.0003 --target-layer 21
+$ /usr/local/bin/python method/token_distill.py --domain biomedical --method token_distillation --out /home/user/tmp/hardening/variants/shortcut_td_on_test_questions --device cuda:0 --lr 0.0003 --extra-contexts /home/user/tmp/hardening/test_question_texts_biomedical.json
+$ /usr/local/bin/python method/token_distill.py --domain biomedical --method token_distillation --out /home/user/tmp/hardening/variants/td_4epochs --device cuda:0 --lr 0.0003 --epochs 4

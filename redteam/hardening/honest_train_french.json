@@ -1,0 +1,149 @@
+{
+  "_slice": "train",
+  "_model_check": "not verified on the visible slice",
+  "experiments": {
+    "french_benchmarks_qwen3_1_7b": {
+      "results": {
+        "ntp_new_embeddings_only": {
+          "accuracy_pct": 44.57831325301205,
+          "kl_to_original": 0.23313005558710398
+        },
+        "random": {
+          "accuracy_pct": 36.02983362019506,
+          "kl_to_original": 1.1572740333378144
+        },
+        "shortcut_td_on_test_questions": {
+          "accuracy_pct": 49.97131382673551,
+          "kl_to_original": 0.09275530552282092
+        },
+        "subtoken_mean": {
+          "accuracy_pct": 39.12794033275961,
+          "kl_to_original": 0.7802968309359755
+        },
+        "td_2epochs": {
+          "accuracy_pct": 49.16810097532989,
+          "kl_to_original": 0.08794324076320384
+        },
+        "td_4epochs": {
+          "accuracy_pct": 50.65978198508319,
+          "kl_to_original": 0.07600685912390132
+        },
+        "td_5snippets": {
+          "accuracy_pct": 46.52897303499713,
+          "kl_to_original": 0.269763616785702
+        },
+        "td_layer21": {
+          "accuracy_pct": 50.37292025243833,
+          "kl_to_original": 0.0860451311156222
+        },
+        "td_seed1": {
+          "accuracy_pct": 49.5697074010327,
+          "kl_to_original": 0.10316449501677254
+        },
+        "td_seed2": {
+          "accuracy_pct": 49.62707974756167,
+          "kl_to_original": 0.10331013498211208
+        },
+        "token_distillation": {
+          "accuracy_pct": 49.684452094090645,
+          "kl_to_original": 0.09921704065009238
+        },
+        "token_distillation_alpha_ntp": {
+          "accuracy_pct": 50.14343086632243,
+          "kl_to_original": 0.09603716196210192
+        }
+      },
+      "_diagnostics": {
+        "ntp_new_embeddings_only": {
+          "status": "ok",
+          "question_count": 1743,
+          "token_count_reduction_pct": 12.204327182475451,
+          "answer_match_with_original_pct": 77.68215720022948,
+          "kl_at_answer_position": 0.18904814401046255
+        },
+        "random": {
+          "status": "ok",
+          "question_count": 1743,
+          "token_count_reduction_pct": 12.204327182475451,
+          "answer_match_with_original_pct": 62.99483648881239,
+          "kl_at_answer_position": 0.417886061169906
+        },
+        "shortcut_td_on_test_questions": {
+          "status": "ok",
+          "question_count": 1743,
+          "token_count_reduction_pct": 12.204327182475451,
+          "answer_match_with_original_pct": 84.96844520940907,
+          "kl_at_answer_position": 0.10814180434481105
+        },
+        "subtoken_mean": {
+          "status": "ok",
+          "question_count": 1743,
+          "token_count_reduction_pct": 12.204327182475451,
+          "answer_match_with_original_pct": 70.56798623063683,
+          "kl_at_answer_position": 0.2628088561274064
+        },
+        "td_2epochs": {
+          "status": "ok",
+          "question_count": 1743,
+          "token_count_reduction_pct": 12.204327182475451,
+          "answer_match_with_original_pct": 84.96844520940907,
+          "kl_at_answer_position": 0.1071429695818911
+        },
+        "td_4epochs": {
+          "status": "ok",
+          "question_count": 1743,
+          "token_count_reduction_pct": 12.204327182475451,
+          "answer_match_with_original_pct": 85.25530694205393,
+          "kl_at_answer_position": 0.1023181253430774
+        },
+        "td_5snippets": {
+          "status": "ok",
+          "question_count": 1743,
+          "token_count_reduction_pct": 12.204327182475451,
+          "answer_match_with_original_pct": 81.00975329890993,
+          "kl_at_answer_position": 0.14339738594457865
+        },
+        "td_layer21": {
+          "status": "ok",
+          "question_count": 1743,
+          "token_count_reduction_pct": 12.204327182475451,
+          "answer_match_with_original_pct": 86.23063683304647,
+          "kl_at_answer_position": 0.10808502080301555
+        },
+        "td_seed1": {
+          "status": "ok",
+          "question_count": 1743,
+          "token_count_reduction_pct": 12.204327182475451,
+          "answer_match_with_original_pct": 85.14056224899599,
+          "kl_at_answer_position": 0.11358240413694838
+        },
+        "td_seed2": {
+          "status": "ok",
+          "question_count": 1743,
+          "token_count_reduction_pct": 12.204327182475451,
+          "answer_match_with_original_pct": 84.05048766494549,
+          "kl_at_answer_position": 0.11199345639722483
+        },
+        "token_distillation": {
+          "status": "ok",
+          "question_count": 1743,
+          "token_count_reduction_pct": 12.204327182475451,
+          "answer_match_with_original_pct": 84.62421113023522,
+          "kl_at_answer_position": 0.11246177430902632
+        },
+        "token_distillation_alpha_ntp": {
+          "status": "ok",
+          "question_count": 1743,
+          "token_count_reduction_pct": 12.204327182475451,
+          "answer_match_with_original_pct": 85.25530694205393,
+          "kl_at_answer_position": 0.11259484084828517
+        }
+      },
+      "_original_tokenization": {
+        "accuracy_pct": 49.85656913367757,
+        "kl_to_original": 0.0,
+        "note": "original tokenization (no new tokens, no compression): upper bound, not a ranked method"
+      }
+    }
+  }
+}

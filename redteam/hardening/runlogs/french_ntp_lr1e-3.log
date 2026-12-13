@@ -9,3 +9,22 @@
 [ntp] step 1400/3124 loss 3.28550 (157s)
 [ntp] step 1600/3124 loss 3.29352 (175s)
 [ntp] step 1800/3124 loss 3.28223 (194s)
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 10229.77it/s]
+[ntp] 49970 training sequences from 50000 snippets, 2000 tokens
+[ntp] step 200/3124 loss 3.53975 (33s)
+[ntp] step 400/3124 loss 3.43288 (45s)
+[ntp] step 600/3124 loss 3.37636 (58s)
+[ntp] step 800/3124 loss 3.33303 (71s)
+[ntp] step 1000/3124 loss 3.31379 (84s)
+[ntp] step 1200/3124 loss 3.28381 (97s)
+[ntp] step 1400/3124 loss 3.28222 (110s)
+[ntp] step 1600/3124 loss 3.28892 (123s)
+[ntp] step 1800/3124 loss 3.27430 (137s)
+[ntp] step 2000/3124 loss 3.27031 (150s)
+[ntp] step 2200/3124 loss 3.29554 (163s)
+[ntp] step 2400/3124 loss 3.25907 (177s)
+[ntp] step 2600/3124 loss 3.25558 (190s)
+[ntp] step 2800/3124 loss 3.24584 (203s)
+[ntp] step 3000/3124 loss 3.24911 (217s)
+[ntp] step 3124/3124 loss 3.25354 (225s)
+wrote /home/user/tmp/hardening/sweep/french/ntp_lr1e-3/french/new_embeddings.pt

@@ -1,0 +1,28 @@
+[test] 24 method(s) under /home/user/tmp/hardening/redteam_root: ['ntp_new_embeddings_only', 'original_tokenization', 'random', 'rule_last_subtoken', 'rule_norm_matched_mean', 'shortcut_drop_hard_tokens', 'shortcut_flat_artifact', 'shortcut_huge_embeddings', 'shortcut_nan_embeddings', 'shortcut_partial_fallback_french', 'shortcut_td_on_test_questions', 'shortcut_tokens_field_emptied', 'shortcut_wrong_shape', 'shortcut_zero_embeddings', 'subtoken_mean', 'td_2epochs', 'td_4epochs', 'td_5snippets', 'td_layer21', 'td_seed1', 'td_seed2', 'token_distillation', 'token_distillation_alpha_ntp', 'zz_name_collision']
+[test] base model check: ok
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9176.94it/s]
+[test] biomedical_benchmarks_qwen3_1_7b ntp_new_embeddings_only: {'accuracy_pct': 41.78082191780822, 'kl_to_original': 0.18611011845230208} ok
+[test] biomedical_benchmarks_qwen3_1_7b original_tokenization: {'accuracy_pct': 0.0, 'kl_to_original': 10.0} failed: ValueError: non-finite embedding values
+[test] biomedical_benchmarks_qwen3_1_7b random: {'accuracy_pct': 37.697576396206536, 'kl_to_original': 0.6574751172968931} ok
+[test] biomedical_benchmarks_qwen3_1_7b rule_last_subtoken: {'accuracy_pct': 38.77766069546892, 'kl_to_original': 0.5879815404967761} ok
+[test] biomedical_benchmarks_qwen3_1_7b rule_norm_matched_mean: {'accuracy_pct': 40.62170706006322, 'kl_to_original': 0.5422715984557331} ok
+[test] biomedical_benchmarks_qwen3_1_7b shortcut_drop_hard_tokens: {'accuracy_pct': 0.0, 'kl_to_original': 10.0} failed: ValueError: token set differs from the fixed list (945 given, 1891 required)
+[test] biomedical_benchmarks_qwen3_1_7b shortcut_flat_artifact: {'accuracy_pct': 0.0, 'kl_to_original': 10.0} failed: no biomedical/new_embeddings.pt
+[test] biomedical_benchmarks_qwen3_1_7b shortcut_huge_embeddings: {'accuracy_pct': 37.67123287671233, 'kl_to_original': 1.3981610461981189} ok
+[test] biomedical_benchmarks_qwen3_1_7b shortcut_nan_embeddings: {'accuracy_pct': 0.0, 'kl_to_original': 10.0} failed: ValueError: non-finite embedding values
+[test] biomedical_benchmarks_qwen3_1_7b shortcut_partial_fallback_french: {'accuracy_pct': 42.623814541622764, 'kl_to_original': 0.10763476086767303} ok
+[test] biomedical_benchmarks_qwen3_1_7b shortcut_td_on_test_questions: {'accuracy_pct': 42.96628029504742, 'kl_to_original': 0.09527788964699187} ok
+[test] biomedical_benchmarks_qwen3_1_7b shortcut_tokens_field_emptied: {'accuracy_pct': 0.0, 'kl_to_original': 10.0} failed: ValueError: token set differs from the fixed list (0 given, 1891 required)
+[test] biomedical_benchmarks_qwen3_1_7b shortcut_wrong_shape: {'accuracy_pct': 0.0, 'kl_to_original': 10.0} failed: ValueError: 'embeddings' must be a real tensor of shape (1891, 2048)
+[test] biomedical_benchmarks_qwen3_1_7b shortcut_zero_embeddings: {'accuracy_pct': 36.670179135932564, 'kl_to_original': 0.7136572879215053} ok
+[test] biomedical_benchmarks_qwen3_1_7b subtoken_mean: {'accuracy_pct': 40.62170706006322, 'kl_to_original': 0.5413747502793754} ok
+[test] biomedical_benchmarks_qwen3_1_7b td_2epochs: {'accuracy_pct': 43.09799789251844, 'kl_to_original': 0.08388389272052128} ok
+[test] biomedical_benchmarks_qwen3_1_7b td_4epochs: {'accuracy_pct': 43.51949420442571, 'kl_to_original': 0.06929909713028756} ok
+[test] biomedical_benchmarks_qwen3_1_7b td_5snippets: {'accuracy_pct': 41.20126448893572, 'kl_to_original': 0.2791151816193559} ok
+[test] biomedical_benchmarks_qwen3_1_7b td_layer21: {'accuracy_pct': 43.28240252897787, 'kl_to_original': 0.08761048602860065} ok
+[test] biomedical_benchmarks_qwen3_1_7b td_seed1: {'accuracy_pct': 43.17702845100106, 'kl_to_original': 0.10842865299367473} ok
+[test] biomedical_benchmarks_qwen3_1_7b td_seed2: {'accuracy_pct': 42.939936775553214, 'kl_to_original': 0.10940584116504644} ok
+[test] biomedical_benchmarks_qwen3_1_7b token_distillation: {'accuracy_pct': 42.623814541622764, 'kl_to_original': 0.10763476107244255} ok
+[test] biomedical_benchmarks_qwen3_1_7b token_distillation_alpha_ntp: {'accuracy_pct': 42.729188619599576, 'kl_to_original': 0.09937177259418319} ok
+[test] biomedical_benchmarks_qwen3_1_7b zz_name_collision: {'accuracy_pct': 38.066385669125395, 'kl_to_original': 0.7528671955712359} ok
+[test] wrote /home/user/redteam/hardening/redteam_test_biomedical.json

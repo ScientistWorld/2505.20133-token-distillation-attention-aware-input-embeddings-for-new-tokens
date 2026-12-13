@@ -4,55 +4,99 @@
   "experiments": {
     "french_benchmarks_qwen3_1_7b": {
       "results": {
+        "ntp_lr1e-3": {
+          "accuracy_pct": 43.2013769363167,
+          "kl_to_original": 0.3255493957239427
+        },
+        "ntp_lr1e-4": {
+          "accuracy_pct": 45.26678141135972,
+          "kl_to_original": 0.24581123001438557
+        },
+        "ntp_lr3e-3": {
+          "accuracy_pct": 39.52954675846242,
+          "kl_to_original": 0.4691933060205973
+        },
+        "ntp_lr3e-4": {
+          "accuracy_pct": 44.57831325301205,
+          "kl_to_original": 0.23313005466753647
+        },
         "td_lr1e-3": {
-          "accuracy_pct": 49.91394148020654,
-          "kl_to_original": 0.11973699063679275
+          "accuracy_pct": 49.397590361445786,
+          "kl_to_original": 0.11973126245661501
         },
         "td_lr1e-4": {
-          "accuracy_pct": 49.34021801491681,
-          "kl_to_original": 0.14753821481722426
+          "accuracy_pct": 49.05335628227194,
+          "kl_to_original": 0.14739057548318488
         },
         "td_lr3e-3": {
-          "accuracy_pct": 48.709122203098104,
-          "kl_to_original": 0.16388770763490326
+          "accuracy_pct": 48.36488812392427,
+          "kl_to_original": 0.16370247142459948
         },
         "td_lr3e-4": {
-          "accuracy_pct": 49.51233505450373,
-          "kl_to_original": 0.09924009031382652
+          "accuracy_pct": 49.684452094090645,
+          "kl_to_original": 0.0992170399089883
         }
       },
       "_diagnostics": {
+        "ntp_lr1e-3": {
+          "status": "ok",
+          "question_count": 1743,
+          "token_count_reduction_pct": 12.204327182475451,
+          "answer_match_with_original_pct": 75.32989099254159,
+          "kl_at_answer_position": 0.26163697786382345
+        },
+        "ntp_lr1e-4": {
+          "status": "ok",
+          "question_count": 1743,
+          "token_count_reduction_pct": 12.204327182475451,
+          "answer_match_with_original_pct": 79.80493402180149,
+          "kl_at_answer_position": 0.16858837794463352
+        },
+        "ntp_lr3e-3": {
+          "status": "ok",
+          "question_count": 1743,
+          "token_count_reduction_pct": 12.204327182475451,
+          "answer_match_with_original_pct": 70.79747561675272,
+          "kl_at_answer_position": 0.3743504962151335
+        },
+        "ntp_lr3e-4": {
+          "status": "ok",
+          "question_count": 1743,
+          "token_count_reduction_pct": 12.204327182475451,
+          "answer_match_with_original_pct": 77.68215720022948,
+          "kl_at_answer_position": 0.18904814401046255
+        },
         "td_lr1e-3": {
           "status": "ok",
           "question_count": 1743,
           "token_count_reduction_pct": 12.204327182475451,
-          "answer_match_with_original_pct": 85.65691336775674,
-          "kl_at_answer_position": 0.12299837638881556
+          "answer_match_with_original_pct": 84.56683878370626,
+          "kl_at_answer_position": 0.12033646473686713
         },
         "td_lr1e-4": {
           "status": "ok",
           "question_count": 1743,
           "token_count_reduction_pct": 12.204327182475451,
-          "answer_match_with_original_pct": 83.76362593230063,
-          "kl_at_answer_position": 0.12350533819678322
+          "answer_match_with_original_pct": 83.4193918531268,
+          "kl_at_answer_position": 0.12046384869241682
         },
         "td_lr3e-3": {
           "status": "ok",
           "question_count": 1743,
           "token_count_reduction_pct": 12.204327182475451,
-          "answer_match_with_original_pct": 81.98508318990247,
-          "kl_at_answer_position": 0.16006429202489159
+          "answer_match_with_original_pct": 81.6982214572576,
+          "kl_at_answer_position": 0.1580788920210312
         },
         "td_lr3e-4": {
           "status": "ok",
           "question_count": 1743,
           "token_count_reduction_pct": 12.204327182475451,
-          "answer_match_with_original_pct": 85.42742398164084,
-          "kl_at_answer_position": 0.11453074686644932
+          "answer_match_with_original_pct": 84.62421113023522,
+          "kl_at_answer_position": 0.11246177430902632
         }
       },
       "_original_tokenization": {
-        "accuracy_pct": 50.258175559380376,
+        "accuracy_pct": 49.85656913367757,
         "kl_to_original": 0.0,
         "note": "original tokenization (no new tokens, no compression): upper bound, not a ranked method"
       }

@@ -1,0 +1,20 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9691.51it/s]
+[token_distillation] 54018 training sequences from 54066 snippets, 2000 tokens
+[token_distillation] step 200/3377 loss 0.47085 (63s)
+[token_distillation] step 400/3377 loss 0.36261 (95s)
+[token_distillation] step 600/3377 loss 0.25137 (125s)
+[token_distillation] step 800/3377 loss 0.16740 (154s)
+[token_distillation] step 1000/3377 loss 0.11721 (180s)
+[token_distillation] step 1200/3377 loss 0.08695 (207s)
+[token_distillation] step 1400/3377 loss 0.07506 (235s)
+[token_distillation] step 1600/3377 loss 0.06270 (262s)
+[token_distillation] step 1800/3377 loss 0.05632 (288s)
+[token_distillation] step 2000/3377 loss 0.04991 (313s)
+[token_distillation] step 2200/3377 loss 0.04694 (341s)
+[token_distillation] step 2400/3377 loss 0.04562 (367s)
+[token_distillation] step 2600/3377 loss 0.04200 (394s)
+[token_distillation] step 2800/3377 loss 0.04097 (420s)
+[token_distillation] step 3000/3377 loss 0.04028 (446s)
+[token_distillation] step 3200/3377 loss 0.03882 (472s)
+[token_distillation] step 3377/3377 loss 0.03704 (495s)
+wrote /home/user/tmp/hardening/variants/shortcut_td_on_test_questions/french/new_embeddings.pt
