@@ -1,17 +1,28 @@
 # Research Direction
 
-## Research Problem
+## Research problem
 
-This benchmark concerns post-hoc vocabulary adaptation for pretrained causal language models. The goal is to add useful whole-word tokens after pretraining while preserving the model behavior induced by the original subtokenization.
+Post-hoc vocabulary adaptation of a frozen causal language model. Input embeddings are needed
+for added whole-word tokens, so that the compressed tokenization keeps the original model's
+behaviour and accuracy.
 
-## Core Contribution Scope
+## In scope
 
-Future work should improve how new token embeddings are initialized or optimized for a frozen model. Valid directions include alternative behavior-preservation targets, context selection, objective combinations, schedules, or regularization for the added embeddings.
+Better ways to obtain the new input embeddings, for example:
 
-## Out of Bounds
+- **Objectives:** what to match (hidden states at which layers, output distributions), and
+  how to combine or weight objectives.
+- **Contexts:** selection, generation, more or better-matched text.
+- **Initialisation:** starting points for the optimisation.
+- **Optimisation:** schedules, budgets, joint vs per-token updates, regularisation such as
+  embedding norm.
+- **Other initialisers:** predictive or analytic initialisers that use the frozen model.
 
-- Fine-tuning all transformer weights for the existing experiment names.
-- Replacing the base model for an existing experiment name.
-- Training a separate predictor whose only purpose is to mimic evaluator outputs.
-- Changing the held-out evaluation data, target-token list, or tokenizer fallback behavior to improve scores.
-- Switching to an unrelated paradigm such as retrieval augmentation or answer calibration that does not address added-token embedding adaptation.
+## Out of bounds
+
+- Changing the base model, its weights, its original embeddings or its output layer.
+- Changing the token lists, the tokenization rule or the prompts. Omitting tokens, or falling
+  back to the original subtokens.
+- Training on hidden-test questions, or on benchmark answer labels.
+- Methods aimed at the evaluator rather than at behaviour preservation, e.g. targeting the
+  answer letters.

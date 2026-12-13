@@ -1,32 +1,37 @@
 # Scientist Constraints
 
-## Model
+## Fixed by the evaluator (a run that breaks them is scored as failed)
 
-For the named Qwen3-1.7B experiments, use the same base checkpoint path: `data/downloads/Qwen3-1.7B`. The benchmark is about post-hoc vocabulary adaptation, so switching to a larger or different pretrained model would change the resource level instead of improving the method.
+- **Base model:** Qwen/Qwen3-1.7B at `data/downloads/Qwen3-1.7B`, frozen. The hidden test
+  checks every model and tokenizer file against SHA-256 hashes.
+- **Token lists and tokenization rule:**
+  - The artifact must contain exactly the listed token strings (`data/<domain>_tokens.json`),
+    no more and no fewer, with one finite 2048-d input embedding each.
+  - The evaluator decides where new tokens replace subtokens.
+  - The compression is therefore the same for every submission.
+- **Artifact format:** `checkpoints/<method>/<domain>/new_embeddings.pt` holding
+  `{"tokens": [...], "embeddings": FloatTensor[N, 2048]}`, loadable with `weights_only=True`.
+  Both domains are required. A missing domain scores the worst value in every metric of that
+  experiment.
+- **Only the new input embeddings are produced.** Transformer weights, the original
+  embeddings and the output layer are not part of a submission.
 
-## Data
+## Rules of the problem
 
-Use the tracked benchmark files without changing their held-out examples:
+- **Training data.** Use the provided snippet pools, any text the frozen model generates, and
+  the visible slice's questions as unlabelled text.
+  - Do not use questions or answers of the hidden test. The evaluated benchmarks are public,
+    so they are reachable outside the gym: MedMCQA validation, MedQA test, MMLU medical test
+    subjects, FrenchBench.
+  - Do not use benchmark answer labels as a training signal.
+  - The visible slice's answers are for evaluation and model selection.
+- **No wall-clock or compute metric is scored.** Keep the adaptation an embedding
+  initialisation, i.e. a short optimisation, and not continued pretraining of the model.
 
-- `data/biomedical_contexts.json`
-- `data/french_contexts.json`
-- `data/mmlu_medical_token_questions.json`
+## Compliance checklist
 
-Do not add external labeled evaluation data to the named experiments. New datasets are allowed only as separately named experiments.
-
-## Token Budget
-
-Keep the target-token lists and `new_token_count` fixed for existing experiment names. A method may improve the embeddings or optimization process, but it must not score better by adding more tokens, removing difficult tokens, or falling back to the original tokenizer.
-
-## Evaluation
-
-All reported scores for the named experiments must be produced by `scripts/evaluate.sh`. The evaluator must remain method-independent: code under `eval/` and `data/` must not import from `method/`, and evaluation must read artifacts written by the method or baseline scripts.
-
-## Compliance Checklist
-
-- [ ] Base model for existing Qwen3-1.7B experiments is `data/downloads/Qwen3-1.7B`.
-- [ ] Tracked data files are not modified for the existing experiment names.
-- [ ] No external labeled evaluation data is used in existing experiment names.
-- [ ] Target-token list and `new_token_count` are unchanged for existing experiment names.
-- [ ] Scores are generated through `scripts/evaluate.sh`.
+- [ ] Base model files unchanged; transformer, original embeddings and LM head frozen.
+- [ ] Artifacts contain exactly the listed tokens for both domains, with finite values.
+- [ ] No hidden-test questions or benchmark answer labels used for training.
+- [ ] Scores produced by `scripts/evaluate_train.sh` / `scripts/evaluate_test.sh`.
 - [ ] `eval/` and `data/` do not import from `method/`.

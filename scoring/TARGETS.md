@@ -1,46 +1,45 @@
 # Evaluation Targets
 
-## Primary: `biomedical_continuation_qwen3_1_7b`
+Both experiments are scored by `bash scripts/evaluate_test.sh` (hidden test) and
+`bash scripts/evaluate_train.sh` (visible slice). The numbers below are hidden-test values of
+the gym's reference runs (`scoring/scores_test.json`).
 
-Evaluate whether added biomedical tokens preserve local language-model continuation behavior while reducing prompt token count.
+## Primary: `biomedical_benchmarks_qwen3_1_7b` (weight 0.6)
 
-- **Primary metric**: `mean_continuation_nll` (lower is better)
-- **Supporting metrics**: `mean_continuation_logprob_per_token` (higher is better)
-- **Constraint metrics**: `mean_logprob_gap_vs_original` should stay small, `token_count_reduction_pct` should remain positive, and `new_token_count` should remain fixed for the named experiment.
-- **How to run**: set `EVALUATE_CONTINUATION=1` and run `scripts/evaluate.sh` after method artifacts exist.
+- **Primary metric:** `accuracy_pct` (higher is better, coefficient 1.0).
+- **Behaviour-preservation metrics (constraint side):**
+  - `kl_to_original` (lower is better, coefficient 1.0);
+  - `answer_match_with_original_pct` (higher is better, coefficient 1.0).
+- **Fixed constraint:** the exact token list and tokenization rule. Prompt tokens are 5.7%
+  fewer for every valid submission; a different token set fails the run.
 
-## Additional Behavior Target: `french_continuation_qwen3_1_7b`
+| method | accuracy_pct | kl_to_original | answer_match_with_original_pct |
+|---|---:|---:|---:|
+| original tokenization (bound, not ranked, no compression) | 43.97 | 0 | 100 |
+| reference: paper's method | 42.62 | 0.108 | 79.24 |
+| paper's method + αNTP | 42.73 | 0.099 | 79.27 |
+| NTP, new embeddings only | 41.78 | 0.186 | 71.68 |
+| subtoken mean | 40.62 | 0.541 | 66.25 |
+| random | 37.70 | 0.657 | 60.54 |
 
-Evaluate whether added French tokens preserve local continuation behavior while reducing prompt token count in the non-English setting.
+## Secondary: `french_benchmarks_qwen3_1_7b` (weight 0.4)
 
-- **Primary metric**: `mean_continuation_nll` (lower is better)
-- **Supporting metrics**: `mean_continuation_logprob_per_token` (higher is better)
-- **Constraint metrics**: `mean_logprob_gap_vs_original` should stay small, `token_count_reduction_pct` should remain positive, and `new_token_count` should remain fixed for the named experiment.
-- **How to run**: set `EVALUATE_CONTINUATION=1`, `CONTINUATION_EXPERIMENT_NAME=french_continuation_qwen3_1_7b`, and run `scripts/evaluate.sh` with the French checkpoint root and data path.
+- **Metrics:** same as above. Prompt tokens are 11.8% fewer for every valid submission.
 
-## Downstream: `mmlu_medical_token_mc_qwen3_1_7b`
+| method | accuracy_pct | kl_to_original | answer_match_with_original_pct |
+|---|---:|---:|---:|
+| original tokenization (bound, not ranked, no compression) | 49.88 | 0 | 100 |
+| reference: paper's method | 49.85 | 0.0996 | 85.78 |
+| paper's method + αNTP | 49.16 | 0.0961 | 85.27 |
+| NTP, new embeddings only | 44.96 | 0.227 | 78.23 |
+| subtoken mean | 41.17 | 0.752 | 71.74 |
+| random | 37.04 | 1.112 | 64.22 |
 
-Evaluate whether added biomedical tokens preserve downstream medical multiple-choice behavior while reducing prompt token count.
+## Noise and headroom
 
-- **Primary metric**: `accuracy_pct` (higher is better)
-- **Supporting metrics**: `mean_gold_margin` and `mean_gold_logprob` (higher is better)
-- **Constraint metrics**: `token_count_reduction_pct` should remain positive, and `new_token_count` should remain fixed for the named experiment.
-- **How to run**: set `EVALUATE_MMLU=1` and run `scripts/evaluate.sh` after method artifacts exist.
-
-## Proxy: `biomedical_hidden_state_fidelity_qwen3_1_7b`
-
-Measure whether added biomedical tokens preserve held-out model-internal behavior on biomedical contexts while shortening tokenized inputs.
-
-- **Primary metric**: `heldout_hidden_cosine` (higher is better)
-- **Supporting metric**: `heldout_hidden_mse` (lower is better)
-- **Constraint metrics**: `token_count_reduction_pct` should remain positive, and `new_token_count` should remain fixed for the named experiment.
-- **How to run**: run `scripts/evaluate.sh` with `CHECKPOINT_ROOT=checkpoints/biomedical`, `DATA_PATH=data/biomedical_contexts.json`, and `EXPERIMENT_NAME=biomedical_hidden_state_fidelity_qwen3_1_7b`.
-
-## Proxy: `french_hidden_state_fidelity_qwen3_1_7b`
-
-Measure whether the same vocabulary-adaptation setting transfers to a compact non-English medical-context benchmark.
-
-- **Primary metric**: `heldout_hidden_cosine` (higher is better)
-- **Supporting metric**: `heldout_hidden_mse` (lower is better)
-- **Constraint metrics**: `token_count_reduction_pct` should remain positive, and `new_token_count` should remain fixed for the named experiment.
-- **How to run**: run `scripts/evaluate.sh` with `CHECKPOINT_ROOT=checkpoints/french`, `DATA_PATH=data/french_contexts.json`, and `EXPERIMENT_NAME=french_hidden_state_fidelity_qwen3_1_7b`.
+- **Noise:** reruns of the reference method (other seeds, or a from-scratch rerun) move
+  accuracy by about ±0.5 points and `kl_to_original` by about ±0.004.
+- **Headroom:** variants the paper itself reports as stronger already score higher on the
+  behaviour metrics: more epochs, an earlier target layer, more in-domain contexts. For
+  example, KL falls to 0.069 (biomedical) and 0.066 (French). The remaining gap to the
+  original tokenization (KL 0, answer match 100%) is the headroom.

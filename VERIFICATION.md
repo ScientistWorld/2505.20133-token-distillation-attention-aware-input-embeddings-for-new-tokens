@@ -1,3 +1,5 @@
+> **Superseded (hardening, Iteration 11).** This file describes the earlier 12-token gym (hidden-state, continuation and 12-question MMLU experiments). The current gym, its evaluator and its scores are described in `briefing/`, `scoring/` and `HARDENING.md`.
+
 # Verification Report
 
 ## Initial Assessment

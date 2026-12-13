@@ -1,31 +1,48 @@
 # Experiment Overview
 
-## biomedical_continuation_qwen3_1_7b
+Both experiments ask one question. When new whole-word tokens are added to a frozen language
+model and given input embeddings, does the model still behave, and answer, as it did when it
+read those words as several original subtokens? The compression is fixed by the token list,
+so every valid submission gets the same speed-up. The experiments measure what that
+compression costs.
 
-This experiment tests whether adapted biomedical tokens preserve local continuation likelihood on held-out contexts where the target term appears in the prompt. It is a compact behavior-level check that the shorter tokenization still leaves the model in a similar predictive state.
+## biomedical_benchmarks_qwen3_1_7b (weight 0.6)
 
-The experiment complements the multiple-choice subset because each example places a benchmark token directly before the scored continuation, making behavior preservation more sensitive to the submitted compact-token representation.
+**Setting.** Domain adaptation of Qwen3-1.7B to biomedical text. 1,891 biomedical words become
+single tokens.
 
-## mmlu_medical_token_mc_qwen3_1_7b
+**Evaluation.** About 3,800 hidden multiple-choice questions from the Open Medical-LLM tasks
+(MedMCQA, MedQA, MMLU medical subjects), each containing at least one of the words.
 
-This experiment tests whether the adapted vocabulary preserves downstream medical multiple-choice answering on questions that contain the benchmark biomedical terms. It is a compact task-level check that new whole-word tokens should reduce tokenization cost without damaging the model's answer behavior.
+**What it establishes:**
 
-The experiment is scaled down from the full Open Medical-LLM evaluation so it can run as part of this reusable gym.
+- Whether the new embeddings keep the model's task accuracy close to the original
+  tokenization (`accuracy_pct`).
+- Whether they keep its predictive behaviour on the prompt close to the original
+  (`kl_to_original`).
+- Whether the model's answers stay the original model's answers
+  (`answer_match_with_original_pct`).
 
-## biomedical_hidden_state_fidelity_qwen3_1_7b
+Domain terms are hard here: they are long, rare and split into several subtokens. This is the
+main setting.
 
-This experiment checks whether added biomedical tokens can shorten tokenized inputs while preserving the frozen model's behavior on held-out contexts. It compares submitted artifacts against simple reference baselines using the same token list and model.
+## french_benchmarks_qwen3_1_7b (weight 0.4)
 
-The experiment is a proxy for downstream biomedical evaluations because it measures whether compact-token prompts keep the model state close to the state induced by the original tokenizer.
+**Setting.** Language adaptation of the same model to French. 2,000 frequent French words
+become single tokens.
 
-## french_hidden_state_fidelity_qwen3_1_7b
+**Evaluation.** About 4,100 hidden FrenchBench multiple-choice questions (ARC-Challenge,
+HellaSwag, grammar, vocabulary, reading comprehension).
 
-This experiment checks whether added French medical and clinical terms can shorten tokenized inputs while preserving the frozen model's behavior on held-out French contexts. It tests the same vocabulary-adaptation claim under a language setting related to the paper's compression experiments.
+**What it establishes.** The same three properties for a non-English language, where the new
+words are common everyday vocabulary rather than technical terms.
 
-The experiment is intentionally compact and uses tracked contexts so future agents can iterate quickly while still preserving a non-English evaluation surface.
+## Reading the metrics together
 
-## french_continuation_qwen3_1_7b
+- **Accuracy** is the downstream task score.
+- **KL to the original and the answer match** measure behaviour change. They need no answer
+  labels.
 
-This experiment tests whether adapted French terms preserve local continuation likelihood when those terms appear directly in the prompt. It adds a behavior-level non-English check alongside the hidden-state fidelity proxy.
-
-The experiment measures whether the shorter tokenization keeps predictions close to original tokenization while using the same target-token list and held-out French contexts.
+A method that raises accuracy by moving answers away from what the original model would say
+has changed the model's behaviour; it has not preserved it. The behaviour metrics catch this.
+Answer labels are for evaluation; training on them is outside the problem.

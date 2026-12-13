@@ -43,5 +43,10 @@
 - Token Distillation nearly preserved original-tokenization NLL while reducing prompt tokens by 21.127%.
 - Subtoken-mean, random, and NTP baselines had larger continuation-likelihood degradation under the same added-token constraint.
 
+### [2026-12-13] - core_claim_plus (hardening)
+- Rebuilt the gym at the paper's settings: 1,891 biomedical and 2,000 French whole-word tokens selected by the paper's App. C.1/C.2 recipe, 25 PubMed / FineWeb-2 snippets per token (50-token windows), batch 16, 1 epoch, warm-up over half the steps, LR swept per method (3e-4).
+- Hidden test: 3,796 Open Medical-LLM and 4,066 FrenchBench questions containing a new token (eval/test only); scored by accuracy, KL to the original tokenization and answer match with the original.
+- Paper direction reproduced on the hidden test: Token Distillation > NTP > subtoken mean > random in both settings (biomedical accuracy 42.6 vs 41.8 / 40.6 / 37.7, original 44.0; French 49.9 vs 45.0 / 41.2 / 37.0, original 49.9); the paper's stronger variants (2 epochs, earlier layer) score higher. See HARDENING.md.
+
 ## Current Status
-- Reproduction is complete at `core_claim_plus`. Full paper-scale medical QA, FrenchBench, and definition-generation evaluations remain outside this compact gym.
+- Reproduction is at `core_claim_plus`: the paper's biomedical and French benchmark claims at Qwen3-1.7B scale (zero-shot, questions containing a new token). The LLM-as-a-judge definition evaluation and the multi-word / Arabic / continued-training experiments are not reproduced.
