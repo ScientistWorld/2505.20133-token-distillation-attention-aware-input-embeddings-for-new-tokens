@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 2
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Rescore only (no training): evaluators now also score answer_match_with_original_pct. Official scores_test/train from the reference runs alone, then all saved shortcut/variant/probe/repro roots and the tampered-model check through the final evaluator."
+notes: "Hardened: paper-scale tokens/snippets/settings, ~8k hidden benchmark questions in eval/test, hash-checked model, worst-value failures; accuracy + KL + label-free answer match (closes visible-label tuning); paper variants beat the reference beyond seed noise; all REDTEAM shortcuts closed; public-benchmark leaks left to grader (HARDENING.md)."

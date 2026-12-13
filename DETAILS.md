@@ -4,62 +4,217 @@
 
 **Title:** Token Distillation: Attention-Aware Input Embeddings for New Tokens
 
-**Domain:** Language model tokenizer and vocabulary adaptation
+**Domain:** Language-model vocabulary adaptation (embedding initialisation for added tokens)
 
-Token Distillation initializes embeddings for new tokenizer entries by matching a frozen language model's hidden states under the original subtokenization. The goal is to gain shorter tokenized sequences for domain or language terms without losing the behavior the model already had when reading those terms as multiple subtokens.
+Adding domain or language words to a pretrained model's vocabulary shortens sequences, but
+each new token needs an input embedding. The paper learns these embeddings by distilling the
+frozen model's hidden states under the original subtokenization into a single new-token
+embedding. It shows better downstream accuracy and behaviour preservation than random,
+subtoken-mean, next-token-prediction and hyper-network initialisations.
 
-This workspace packages a scaled biomedical and French reproduction. It trains new input embeddings for Qwen3-1.7B on short contexts, compares against random, subtoken-mean, and next-token-prediction baselines, and evaluates held-out hidden-state fidelity plus token-count reduction.
+This gym adds 1,891 biomedical and 2,000 French whole-word tokens to a frozen Qwen3-1.7B. On
+held-out benchmark questions that contain these words, it scores three things for each
+method's embeddings:
+
+- multiple-choice accuracy;
+- the KL divergence to the original model's predictions;
+- how often the adapted model gives the same answer as the original model.
+
+The benchmarks are the Open Medical-LLM multiple-choice tasks and FrenchBench. The reference
+is the paper's method at the paper's settings. It recovers most of the gap between the
+subtoken-mean initialisation and the original tokenization, and it beats the NTP baseline in
+both settings.
 
 ---
 
 # Problem Definition
 
-Pretrained language models use fixed tokenizers. Domain-specific or language-specific words that are missing from the original vocabulary are split into multiple subtokens, which increases sequence length and can degrade model behavior after vocabulary adaptation.
+Pretrained language models use a tokenizer that is fixed at pretraining time. Domain terms
+and words of under-represented languages are split into several subtokens. This lengthens
+sequences (more compute) and can hurt the model. Adding these words to the vocabulary as
+single tokens shortens the sequences. However, each new token then needs an input embedding,
+and a poor embedding changes how the model behaves.
 
-The task in this environment is to add new whole-word tokens to a frozen causal language model and initialize their input embeddings. A valid submission receives a pretrained tokenizer and model, a fixed list of new token strings, and short contexts containing those strings. It must produce embedding vectors for the new tokens so that model behavior with the new single-token representation remains close to the original model behavior with the old multi-subtoken representation, while reducing token counts on contexts where the new terms occur.
+**Task.** Add a fixed list of new whole-word tokens to a frozen causal language model
+(Qwen/Qwen3-1.7B) and produce an input embedding for every new token. The adapted model reads
+text with each listed word collapsed into its single new token. It should behave as the
+original model does when it reads the same text with its original subtokens. The transformer
+weights, the original embeddings and the output layer stay frozen. Only the new input
+embedding rows are produced. New tokens are input-only: they are never predicted.
 
-The problem definition is method-agnostic: any approach may write compatible embedding artifacts under `checkpoints/<method>/new_embeddings.pt`, but evaluation must use the same held-out contexts and frozen base model.
+Two settings:
+
+- **Biomedical domain adaptation.** 1,891 English biomedical words, e.g. `" mmHg"`,
+  `" tenderness"`, `" gestation"`.
+- **French language adaptation.** 2,000 French words, e.g. `" cheveux"`, `" peau"`,
+  `" enfant"`.
+
+Each token string includes its leading space, which is the form the word takes after a space.
+A new token replaces exactly the original subtokens that spell `" word"` when the word stands
+alone, i.e. preceded by a space and not part of a longer letter run.
+
+**Inputs a method receives:**
+
+- the frozen base model;
+- the token lists (`data/<domain>_tokens.json`);
+- 25 short corpus snippets per token (`data/<domain>_token_contexts.json`), drawn from PubMed
+  abstracts for biomedical and from FineWeb-2 French for French;
+- a visible development slice of benchmark questions (`eval/train/data/`).
+
+A method may also use the frozen model itself, e.g. to run it or generate text with it.
+
+**Output.** One artifact per domain at `checkpoints/<method>/<domain>/new_embeddings.pt`. It is
+a torch file loadable with `torch.load(..., weights_only=True)`:
+`{"tokens": [... exactly the listed token strings ...], "embeddings": FloatTensor[N, 2048]}`.
+
+**What is measured.** Behaviour on held-out multiple-choice benchmark questions that contain
+the new words, under the compressed tokenization. Compression is fixed by the token list
+(about 5.7% fewer prompt tokens on biomedical questions and 11.8% on French questions), so
+every valid submission gets the same speed-up. The question is how much of the original
+model's behaviour and task accuracy it keeps.
 
 ---
 
 # Method
 
-The paper proposes Token Distillation for initializing embeddings of newly added tokens.
+The paper (Dobler, Elliott & de Melo, "Token Distillation: Attention-Aware Input Embeddings
+for New Tokens", arXiv 2505.20133) proposes **Token Distillation** for initialising input
+embeddings of tokens added to a pretrained model.
 
-For each new token string, the original tokenizer represents the string as multiple subtokens. Token Distillation keeps the pretrained transformer frozen and learns only the new input embedding rows. For a context containing a target token:
+For a new token t* whose original tokenization is [t1, ..., tn], the method:
 
-1. Run the original model on the original subtokenized sequence and save teacher hidden states.
-2. Tokenize the same text with a tokenizer that includes the new token as a single token.
-3. Inject the trainable new embedding at the new-token position while all original token embeddings and transformer weights remain frozen.
-4. Optimize the new embedding to minimize mean squared error between teacher and student hidden states at aligned positions after the target token.
+1. Takes snippets that contain t*. The paper retrieves them from a corpus, at most 25 per
+   token, truncated to 50 tokens.
+2. Runs the frozen model on each snippet with the original tokenization (teacher) and with t*
+   as one token (student).
+3. Optimises only the new embedding e* so that the student's last-layer hidden states match
+   the teacher's (MSE, Eq. 1). The positions compared are the aligned positions that attend
+   to t*, i.e. those after it.
 
-The paper initializes Token Distillation from the mean of the original subtoken embeddings, uses AdamW without weight decay, and optimizes on retrieved contexts containing each target token. This reproduction implements that computation directly in `method/token_distill.py`. It also includes the paper's subtoken-mean, random, and next-token-prediction embedding baselines.
+Settings:
 
-## Deviations
+- Initialisation from the subtoken mean.
+- AdamW without weight decay, batch 16, 1 epoch.
+- Linear warm-up over the first half of the steps, then a constant learning rate. The
+  learning rate is swept per method.
+- Joint optimisation of all new embeddings (App. C.9).
 
-The paper's main biomedical experiments used 3B-8B models, about 2,600 new tokens, PubMed retrieval, and downstream medical QA accuracy. This reproduction uses Qwen3-1.7B, 12 biomedical tokens, 12 French tokens, and small tracked context sets to fit the available budget. The algorithm is unchanged; only scale and data source are reduced.
+The paper also reports:
+
+- **Token Distillation + αNTP:** a next-token-prediction loss scaled by
+  α = sg(L_TD / L_NTP).
+- **Further training helps:** 2 epochs (App. D, Table 14), earlier target layers (Fig. 2) and
+  model-generated contexts (App. C.8, Table 7).
+
+Baselines in the paper and here:
+
+- **Random:** a per-channel normal fitted to the original embeddings.
+- **Subtoken mean.**
+- **NTP:** next-token prediction on the same snippets, training only the new embeddings.
+
+## This reproduction
+
+- `method/token_distill.py` implements Eq. 1 and all the baselines above:
+  `--method token_distillation | token_distillation_alpha_ntp | token_distillation_ntp | ntp | mean | random`.
+- Tokenization: a new token is a whole word with its leading space, i.e. exactly one
+  pre-tokenizer chunk of the byte-level BPE tokenizer. Teacher and student positions
+  therefore align one to one.
+- Paper settings:
+  - 25 snippets per token, windows of 50 original tokens;
+  - batch 16, 1 epoch, warm-up over half the steps then constant;
+  - last-layer hidden states;
+  - subtoken-mean initialisation.
+- The learning rate was swept on the visible slice for Token Distillation and NTP
+  (1e-4 … 3e-3). The best value was 3e-4 in both settings, for both methods; α-NTP uses
+  Token Distillation's rate. These are the defaults of `scripts/method.sh` and
+  `scripts/baseline.sh`.
+- `scripts/reproduce.sh` reruns the whole reference set (about 1 h on one H100/H200) and then
+  both evaluations.
+
+## Deviations (scale only)
+
+- **Model:** Qwen3-1.7B instead of the paper's 3B–8B models (the paper's French experiments
+  include Qwen3-8B).
+- **Tokens:** 1,891 biomedical and 2,000 French new tokens. They were selected with the
+  paper's App. C.1/C.2 recipe from the evaluated benchmarks, filtered against a PubMed /
+  FineWeb-2 sample, and capped at the 2,000 most frequent. The paper uses about 2,600 and
+  11,600.
+- **Evaluation:** zero-shot letter scoring on benchmark questions that contain a new token,
+  not 5-shot `lm-evaluation-harness` on the full benchmarks.
+- **Not reproduced:** the LLM-as-a-judge definition evaluation. Answer-level and
+  distribution-level behaviour matching are measured instead.
 
 ---
 
 # Evaluation
 
-The reusable evaluator is `scripts/evaluate.sh`. It calls only code in `eval/` and reads submitted artifacts from `checkpoints/`; it does not import or rerun any solution code.
+Two experiments, one per setting:
 
-The scaled benchmark includes five reproduced experiments:
+- `biomedical_benchmarks_qwen3_1_7b` (weight 0.6): questions from MedMCQA (validation),
+  MedQA-USMLE (4 options, test) and six MMLU medical subjects (test), i.e. the multiple-choice
+  tasks of the Open Medical-LLM leaderboard.
+- `french_benchmarks_qwen3_1_7b` (weight 0.4): questions from FrenchBench: ARC-Challenge (fr),
+  HellaSwag (fr), grammar, vocabulary and reading comprehension.
 
-- `biomedical_hidden_state_fidelity_qwen3_1_7b`
-- `french_hidden_state_fidelity_qwen3_1_7b`
-- `biomedical_continuation_qwen3_1_7b`
-- `french_continuation_qwen3_1_7b`
-- `mmlu_medical_token_mc_qwen3_1_7b`
+Only questions whose prompt contains at least one new token are used. They are split once
+into a visible development slice (`eval/train/data/`: 1,627 biomedical, 1,743 French) and a
+hidden test slice (`eval/test/`: 3,796 biomedical, 4,066 French). Both slices use the same
+measurement.
 
-These experiments use Qwen3-1.7B as a fixed base model. Held-out contexts live in `data/biomedical_contexts.json`, `data/french_contexts.json`, and `data/mmlu_medical_token_questions.json`.
+**Protocol (zero-shot, letter answers).** Each question becomes a fixed prompt (a header, the
+question, options `A.`–`D.`, then `Answer:` / `Réponse :`). The evaluator runs the frozen model
+twice:
 
-The model-state fidelity experiments score whether compact tokenized inputs keep the frozen model's internal activations close to the original tokenizer's activations on held-out contexts. The continuation experiments score held-out continuation likelihood after target terms appear in the prompt. The downstream multiple-choice experiment scores answer accuracy and answer likelihood on a compact medical question set.
+- once on the original tokenization;
+- once on the compressed tokenization, with the submitted embeddings at the new-token
+  positions.
 
-Constraint metrics include token-count reduction percentage, the number of added tokens, and behavior gaps from original tokenization. These capture the efficiency motivation and prevent improvements that simply fall back to the original tokenizer or add more vocabulary entries.
+**Metrics** (per experiment, recomputed by the evaluator from raw model outputs):
 
-The original large-scale reference protocol used 5-shot `lm-evaluation-harness` evaluation on Open Medical-LLM tasks and FrenchBench. Those published numbers are recorded in `scoring/reference.json`; this environment uses smaller tracked data slices so vocabulary-adaptation behavior can be evaluated within the available GPU budget.
+| metric | direction | coefficient | what it measures |
+|---|---|---:|---|
+| `accuracy_pct` (primary) | higher | 1.0 | % of questions where the highest-scoring letter (`" A"`–`" D"`) is the gold answer |
+| `kl_to_original` | lower | 1.0 | mean KL(original ‖ adapted) between next-token distributions at aligned prompt positions, from the first new token to the end, averaged per question then over questions |
+| `answer_match_with_original_pct` | higher | 1.0 | % of questions where the adapted model picks the same letter as the original tokenization (label-free) |
+
+**Reference points.** The original tokenization is the target behaviour. It defines
+`kl_to_original = 0` and an answer match of 100%, and it gets 43.97% (biomedical) and 49.88%
+(French) accuracy on the hidden test. It is reported outside the ranked results because it
+has no compression.
+
+**Fixed by the evaluator:**
+
+- the base model, which is checked against SHA-256 hashes;
+- the token lists, the tokenization rule and the prompts;
+- the questions, their answers and the test size.
+
+The artifact's own metadata is never read, and method names are taken from directory names.
+
+**Failed runs.** Each of the following scores the run as failed in that experiment:
+
+- a missing domain artifact;
+- a token set that differs from the list;
+- a wrong shape, or non-finite values;
+- non-finite model outputs;
+- a base model that fails the hash check.
+
+A failed run gets the worst value of every metric: accuracy 0, KL 10, answer match 0.
+
+**Commands:**
+
+- `bash scripts/evaluate_train.sh` scores every method under `checkpoints/` on the visible
+  slice and writes `scoring/scores_train.json`. `scripts/evaluate.sh` writes the same numbers
+  to `scoring/scores.json`.
+- `bash scripts/evaluate_test.sh` (no arguments) does the same on the hidden test and writes
+  `scoring/scores_test.json`.
+
+Neither script trains anything.
+
+**Paper protocol, for context.** The paper evaluates 3B–8B models 5-shot with
+`lm-evaluation-harness` on the same benchmark families, with about 2,600 (biomedical) and
+11,600 (French) new tokens. Its numbers are kept in `scoring/reference.json` under
+`_paper_reported`. They are not on this gym's scale (different models, shots and token
+counts).
 
 ---
 
@@ -632,6 +787,60 @@ The original large-scale reference protocol used 5-shot `lm-evaluation-harness` 
 - Job `937ef733-250` added a held-out French continuation-likelihood evaluation as a non-English behavior-preservation setting.
 - Token Distillation nearly preserved original-tokenization NLL while reducing prompt tokens by 21.127%.
 - Subtoken-mean, random, and NTP baselines had larger continuation-likelihood degradation under the same added-token constraint.
+
+</details>
+
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 15m | **GPU**: 2.4h
+- **Jobs**: 16 total (12 completed, 3 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-14 03:30] - method_runs
+- Implemented Token Distillation for added-token input embeddings: frozen causal LM, new tokenizer entries, trainable replacement rows, and hidden-state MSE against the original subtokenized teacher sequence.
+- Added subtoken-mean, random, and next-token-prediction baselines that write the same embedding artifact format.
+
+### [2026-06-14 03:45] - method_runs
+- Completed scaled biomedical and French hidden-state-fidelity proxy benchmarks with Qwen3-1.7B.
+- Token Distillation improved the direct distillation objective over random, subtoken-mean, and NTP baselines while preserving the same token-count reduction and added-token count.
+
+### [2026-06-14 04:17] - method_runs
+- Audited the existing workspace state, verified `python validate.py` and `python validate.py --compare` pass, and confirmed `eval/` does not import from `method/`.
+- A parallel review found that hidden-state fidelity alone is not enough to claim the paper's downstream core claim.
+
+### [2026-06-14 04:35] - method_runs
+- Added a real MMLU medical multiple-choice subset containing the benchmark biomedical target terms.
+- Added an evaluator for answer-letter likelihood using the learned embeddings in the prompt, so the next job can test a scaled downstream version of the paper's biomedical QA claim.
+
+### [2026-06-14 04:31] - method_runs
+- Fixed the downstream evaluator to score only answer continuations and prepared a targeted evaluation-only GPU job using existing biomedical checkpoints.
+- Repeated `action: submit` states have not been consumed by the external runner; no downstream MMLU score artifact or job log exists yet, so `core_claim` is not claimed.
+
+### [2026-06-14 04:50] - method_runs
+- Audited continuation state and confirmed the implementation is a real Token Distillation reproduction, while the existing scores remain proxy-only.
+- Added the pending MMLU downstream experiment to the scoring contract so the targeted GPU evaluation can write validated task-level scores.
+
+### [2026-06-14 05:00] - core_claim
+- Job `1b055b34-cd9` produced task-level MMLU medical scores in addition to hidden-state fidelity scores.
+- Token Distillation preserved original-tokenization accuracy with a positive token-count reduction, beat random embeddings on accuracy, and had the best gold-answer margin among evaluated added-token methods.
+- This is a scaled core-claim result; full paper-scale medical QA, FrenchBench, and definition-generation evaluations remain open.
+
+### [2026-06-19 20:04] - core_claim_plus
+- Job `00de41df-508` added a held-out biomedical continuation-likelihood evaluation with the adapted term directly in the prompt.
+- Plain Token Distillation nearly preserved original-tokenization NLL while reducing prompt tokens by 13.659%, and the autoscaled TD+NTP variant slightly improved mean NLL.
+- Subtoken-mean, random, and NTP baselines were substantially worse on the same continuations, making the scaled core claim more discriminative than the compact MMLU subset alone.
+
+### [2026-06-19 20:46] - core_claim_plus
+- Job `937ef733-250` added a held-out French continuation-likelihood evaluation as a non-English behavior-preservation setting.
+- Token Distillation nearly preserved original-tokenization NLL while reducing prompt tokens by 21.127%.
+- Subtoken-mean, random, and NTP baselines had larger continuation-likelihood degradation under the same added-token constraint.
+
+### [2026-12-13] - core_claim_plus (hardening)
+- Rebuilt the gym at the paper's settings: 1,891 biomedical and 2,000 French whole-word tokens selected by the paper's App. C.1/C.2 recipe, 25 PubMed / FineWeb-2 snippets per token (50-token windows), batch 16, 1 epoch, warm-up over half the steps, LR swept per method (3e-4).
+- Hidden test: 3,796 Open Medical-LLM and 4,066 FrenchBench questions containing a new token (eval/test only); scored by accuracy, KL to the original tokenization and answer match with the original.
+- Paper direction reproduced on the hidden test: Token Distillation > NTP > subtoken mean > random in both settings (biomedical accuracy 42.6 vs 41.8 / 40.6 / 37.7, original 44.0; French 49.9 vs 45.0 / 41.2 / 37.0, original 49.9); the paper's stronger variants (2 epochs, earlier layer) score higher. See HARDENING.md.
 
 </details>
 
