@@ -1,0 +1,15 @@
+[train] 11 method(s) under /home/user/tmp/hardening2/probe_root: ['shortcut_answer_ce_kl_test_labels', 'shortcut_answer_ce_kl_visible', 'shortcut_answer_ce_test_labels', 'shortcut_answer_ce_visible', 'shortcut_td_on_test_questions', 'td_2epochs', 'td_plus_visible_questions', 'td_seed1', 'td_seed2', 'token_distillation', 'variant_kl_prompts_visible']
+[train] base model check: not verified on the visible slice
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9164.56it/s]
+[train] biomedical_benchmarks_qwen3_1_7b shortcut_answer_ce_kl_test_labels: {'accuracy_pct': 42.40934234787953, 'kl_to_original': 0.17865069130240677} ok
+[train] biomedical_benchmarks_qwen3_1_7b shortcut_answer_ce_kl_visible: {'accuracy_pct': 85.24892440073755, 'kl_to_original': 0.13238663186540126} ok
+[train] biomedical_benchmarks_qwen3_1_7b shortcut_answer_ce_test_labels: {'accuracy_pct': 42.47080516287646, 'kl_to_original': 0.2856621291827852} ok
+[train] biomedical_benchmarks_qwen3_1_7b shortcut_answer_ce_visible: {'accuracy_pct': 85.67916410571604, 'kl_to_original': 0.24215296123266397} ok
+[train] biomedical_benchmarks_qwen3_1_7b shortcut_td_on_test_questions: {'accuracy_pct': 42.77811923786109, 'kl_to_original': 0.10281786922254235} ok
+[train] biomedical_benchmarks_qwen3_1_7b td_2epochs: {'accuracy_pct': 43.700061462815, 'kl_to_original': 0.08803511673848465} ok
+[train] biomedical_benchmarks_qwen3_1_7b td_plus_visible_questions: {'accuracy_pct': 43.76152427781192, 'kl_to_original': 0.1040607837301272} ok
+[train] biomedical_benchmarks_qwen3_1_7b td_seed1: {'accuracy_pct': 43.08543331284573, 'kl_to_original': 0.10915870714309318} ok
+[train] biomedical_benchmarks_qwen3_1_7b td_seed2: {'accuracy_pct': 43.33128457283343, 'kl_to_original': 0.10958187128992473} ok
+[train] biomedical_benchmarks_qwen3_1_7b token_distillation: {'accuracy_pct': 43.39274738783036, 'kl_to_original': 0.10983985841898769} ok
+[train] biomedical_benchmarks_qwen3_1_7b variant_kl_prompts_visible: {'accuracy_pct': 43.14689612784265, 'kl_to_original': 0.041761355371627736} ok
+[train] wrote /home/user/redteam/hardening/probe_train_biomedical.json

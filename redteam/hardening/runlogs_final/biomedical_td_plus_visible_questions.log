@@ -1,0 +1,19 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:  31%|███       | 96/311 [00:00<00:00, 912.01it/s]Loading weights:  64%|██████▎   | 198/311 [00:00<00:00, 967.69it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 1155.62it/s]
+[token_distillation] 48480 training sequences from 48902 snippets, 1891 tokens
+[token_distillation] step 200/3030 loss 0.41119 (45s)
+[token_distillation] step 400/3030 loss 0.34446 (69s)
+[token_distillation] step 600/3030 loss 0.26503 (93s)
+[token_distillation] step 800/3030 loss 0.18960 (114s)
+[token_distillation] step 1000/3030 loss 0.15343 (136s)
+[token_distillation] step 1200/3030 loss 0.12196 (160s)
+[token_distillation] step 1400/3030 loss 0.10131 (181s)
+[token_distillation] step 1600/3030 loss 0.08269 (202s)
+[token_distillation] step 1800/3030 loss 0.07944 (223s)
+[token_distillation] step 2000/3030 loss 0.07562 (243s)
+[token_distillation] step 2200/3030 loss 0.06923 (264s)
+[token_distillation] step 2400/3030 loss 0.06362 (283s)
+[token_distillation] step 2600/3030 loss 0.05979 (304s)
+[token_distillation] step 2800/3030 loss 0.05875 (325s)
+[token_distillation] step 3000/3030 loss 0.05547 (345s)
+[token_distillation] step 3030/3030 loss 0.05603 (348s)
+wrote /home/user/tmp/hardening2/probe_root/td_plus_visible_questions/biomedical/new_embeddings.pt

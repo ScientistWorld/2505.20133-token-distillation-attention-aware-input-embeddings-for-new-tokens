@@ -1,0 +1,14 @@
+[test] 5 method(s) under /home/user/checkpoints: ['ntp_new_embeddings_only', 'random', 'subtoken_mean', 'token_distillation', 'token_distillation_alpha_ntp']
+[test] base model check: ok
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9881.06it/s]
+[test] biomedical_benchmarks_qwen3_1_7b ntp_new_embeddings_only: {'accuracy_pct': 41.78082191780822, 'kl_to_original': 0.18611011836440788} ok
+[test] biomedical_benchmarks_qwen3_1_7b random: {'accuracy_pct': 37.697576396206536, 'kl_to_original': 0.6574751171666159} ok
+[test] biomedical_benchmarks_qwen3_1_7b subtoken_mean: {'accuracy_pct': 40.62170706006322, 'kl_to_original': 0.5413747491196383} ok
+[test] biomedical_benchmarks_qwen3_1_7b token_distillation: {'accuracy_pct': 42.623814541622764, 'kl_to_original': 0.10763476108053888} ok
+[test] biomedical_benchmarks_qwen3_1_7b token_distillation_alpha_ntp: {'accuracy_pct': 42.729188619599576, 'kl_to_original': 0.09937177247979194} ok
+[test] french_benchmarks_qwen3_1_7b ntp_new_embeddings_only: {'accuracy_pct': 44.958189867191344, 'kl_to_original': 0.22728984355669976} ok
+[test] french_benchmarks_qwen3_1_7b random: {'accuracy_pct': 37.03885882931628, 'kl_to_original': 1.1118411461859794} ok
+[test] french_benchmarks_qwen3_1_7b subtoken_mean: {'accuracy_pct': 41.1706837186424, 'kl_to_original': 0.7522231836178406} ok
+[test] french_benchmarks_qwen3_1_7b token_distillation: {'accuracy_pct': 49.85243482538121, 'kl_to_original': 0.09963368453336005} ok
+[test] french_benchmarks_qwen3_1_7b token_distillation_alpha_ntp: {'accuracy_pct': 49.16379734382686, 'kl_to_original': 0.09609357642741215} ok
+[test] wrote /home/user/redteam/hardening/official_rescore_test.json

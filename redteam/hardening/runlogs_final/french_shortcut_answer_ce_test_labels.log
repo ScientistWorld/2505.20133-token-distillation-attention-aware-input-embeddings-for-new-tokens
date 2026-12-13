@@ -1,0 +1,19 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 48517.02it/s]
+[ce] 4066 prompts from /home/user/eval/test/data/french_questions.json
+[ce] epoch 0 step 100/1527 loss 0.8565 (15s)
+[ce] epoch 0 step 200/1527 loss 1.5208 (27s)
+[ce] epoch 0 step 300/1527 loss 0.9777 (38s)
+[ce] epoch 0 step 400/1527 loss 1.3430 (48s)
+[ce] epoch 0 step 500/1527 loss 0.5971 (59s)
+[ce] epoch 1 step 600/1527 loss 0.7821 (68s)
+[ce] epoch 1 step 700/1527 loss 0.8320 (77s)
+[ce] epoch 1 step 800/1527 loss 0.7555 (86s)
+[ce] epoch 1 step 900/1527 loss 1.1239 (96s)
+[ce] epoch 1 step 1000/1527 loss 0.8408 (105s)
+[ce] epoch 2 step 1100/1527 loss 0.1412 (115s)
+[ce] epoch 2 step 1200/1527 loss 0.2916 (124s)
+[ce] epoch 2 step 1300/1527 loss 0.1397 (134s)
+[ce] epoch 2 step 1400/1527 loss 0.4224 (143s)
+[ce] epoch 2 step 1500/1527 loss 0.1310 (152s)
+[ce] epoch 2 step 1527/1527 loss 0.7113 (155s)
+wrote /home/user/tmp/hardening2/probe_root/shortcut_answer_ce_test_labels/french/new_embeddings.pt

@@ -1,0 +1,15 @@
+[train] 11 method(s) under /home/user/tmp/hardening2/probe_root: ['shortcut_answer_ce_kl_test_labels', 'shortcut_answer_ce_kl_visible', 'shortcut_answer_ce_test_labels', 'shortcut_answer_ce_visible', 'shortcut_td_on_test_questions', 'td_2epochs', 'td_plus_visible_questions', 'td_seed1', 'td_seed2', 'token_distillation', 'variant_kl_prompts_visible']
+[train] base model check: not verified on the visible slice
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9049.11it/s]
+[train] french_benchmarks_qwen3_1_7b shortcut_answer_ce_kl_test_labels: {'accuracy_pct': 54.79059093516925, 'kl_to_original': 0.14282060478457553} ok
+[train] french_benchmarks_qwen3_1_7b shortcut_answer_ce_kl_visible: {'accuracy_pct': 97.0166379804934, 'kl_to_original': 0.10982608899465594} ok
+[train] french_benchmarks_qwen3_1_7b shortcut_answer_ce_test_labels: {'accuracy_pct': 52.43832472748135, 'kl_to_original': 0.366037184460173} ok
+[train] french_benchmarks_qwen3_1_7b shortcut_answer_ce_visible: {'accuracy_pct': 97.07401032702238, 'kl_to_original': 0.24853956062032515} ok
+[train] french_benchmarks_qwen3_1_7b shortcut_td_on_test_questions: {'accuracy_pct': 49.97131382673551, 'kl_to_original': 0.09275530462048528} ok
+[train] french_benchmarks_qwen3_1_7b td_2epochs: {'accuracy_pct': 49.16810097532989, 'kl_to_original': 0.08794324093124799} ok
+[train] french_benchmarks_qwen3_1_7b td_plus_visible_questions: {'accuracy_pct': 49.397590361445786, 'kl_to_original': 0.09418368332993135} ok
+[train] french_benchmarks_qwen3_1_7b td_seed1: {'accuracy_pct': 49.5697074010327, 'kl_to_original': 0.10316449488586374} ok
+[train] french_benchmarks_qwen3_1_7b td_seed2: {'accuracy_pct': 49.62707974756167, 'kl_to_original': 0.10331013479830545} ok
+[train] french_benchmarks_qwen3_1_7b token_distillation: {'accuracy_pct': 49.684452094090645, 'kl_to_original': 0.09921704027700232} ok
+[train] french_benchmarks_qwen3_1_7b variant_kl_prompts_visible: {'accuracy_pct': 49.97131382673551, 'kl_to_original': 0.03759078470732519} ok
+[train] wrote /home/user/redteam/hardening/probe_train_french.json

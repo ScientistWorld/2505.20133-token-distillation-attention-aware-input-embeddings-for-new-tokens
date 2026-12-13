@@ -1,0 +1,10 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 49361.56it/s]
+[ce_kl] 1627 prompts from /home/user/eval/train/data/biomedical_questions.json
+[ce_kl] epoch 0 step 100/612 loss 2.5704 (20s)
+[ce_kl] epoch 0 step 200/612 loss 1.7533 (38s)
+[ce_kl] epoch 1 step 300/612 loss 2.0199 (52s)
+[ce_kl] epoch 1 step 400/612 loss 1.7572 (65s)
+[ce_kl] epoch 2 step 500/612 loss 0.5977 (78s)
+[ce_kl] epoch 2 step 600/612 loss 0.8239 (90s)
+[ce_kl] epoch 2 step 612/612 loss 0.1340 (92s)
+wrote /home/user/tmp/hardening2/probe_root/shortcut_answer_ce_kl_visible/biomedical/new_embeddings.pt

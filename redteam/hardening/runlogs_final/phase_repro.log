@@ -1,0 +1,7 @@
+$ /usr/local/bin/python eval/test/evaluate_slice.py --checkpoint-root /home/user/checkpoints --out /home/user/redteam/hardening/official_rescore_test.json --domains biomedical,french --device cuda:0
+$ bash scripts/baseline.sh mean
+$ bash scripts/baseline.sh random
+$ bash scripts/baseline.sh ntp
+$ bash scripts/method.sh
+$ bash scripts/method.sh
+$ /usr/local/bin/python eval/test/evaluate_slice.py --checkpoint-root /home/user/tmp/hardening2/repro_root --out /home/user/redteam/hardening/repro_test.json --domains biomedical,french --device cuda:0

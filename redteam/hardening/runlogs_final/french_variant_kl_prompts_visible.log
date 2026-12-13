@@ -1,0 +1,10 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 19822.33it/s]
+[kl] 1743 prompts from /home/user/eval/train/data/french_questions.json
+[kl] epoch 0 step 100/654 loss 0.0565 (21s)
+[kl] epoch 0 step 200/654 loss 0.0440 (39s)
+[kl] epoch 1 step 300/654 loss 0.0454 (54s)
+[kl] epoch 1 step 400/654 loss 0.0502 (69s)
+[kl] epoch 2 step 500/654 loss 0.0479 (84s)
+[kl] epoch 2 step 600/654 loss 0.0624 (98s)
+[kl] epoch 2 step 654/654 loss 0.0347 (106s)
+wrote /home/user/tmp/hardening2/probe_root/variant_kl_prompts_visible/french/new_embeddings.pt

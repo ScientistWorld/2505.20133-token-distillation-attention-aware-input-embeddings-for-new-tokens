@@ -1,0 +1,37 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 12200.84it/s]
+[token_distillation] 46890 training sequences from 47275 snippets, 1891 tokens
+[token_distillation] step 200/2931 loss 0.39833 (34s)
+[token_distillation] step 400/2931 loss 0.33773 (51s)
+[token_distillation] step 600/2931 loss 0.25104 (68s)
+[token_distillation] step 800/2931 loss 0.18809 (85s)
+[token_distillation] step 1000/2931 loss 0.14761 (102s)
+[token_distillation] step 1200/2931 loss 0.11703 (118s)
+[token_distillation] step 1400/2931 loss 0.10408 (135s)
+[token_distillation] step 1600/2931 loss 0.08586 (152s)
+[token_distillation] step 1800/2931 loss 0.08054 (169s)
+[token_distillation] step 2000/2931 loss 0.06916 (186s)
+[token_distillation] step 2200/2931 loss 0.06903 (203s)
+[token_distillation] step 2400/2931 loss 0.06078 (220s)
+[token_distillation] step 2600/2931 loss 0.05843 (237s)
+[token_distillation] step 2800/2931 loss 0.05784 (253s)
+[token_distillation] step 2931/2931 loss 0.05492 (265s)
+wrote /home/user/tmp/hardening2/repro_root/token_distillation/biomedical/new_embeddings.pt
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9602.90it/s]
+[token_distillation] 49970 training sequences from 50000 snippets, 2000 tokens
+[token_distillation] step 200/3124 loss 0.41727 (38s)
+[token_distillation] step 400/3124 loss 0.33585 (55s)
+[token_distillation] step 600/3124 loss 0.22679 (72s)
+[token_distillation] step 800/3124 loss 0.15143 (89s)
+[token_distillation] step 1000/3124 loss 0.11066 (105s)
+[token_distillation] step 1200/3124 loss 0.08743 (122s)
+[token_distillation] step 1400/3124 loss 0.07232 (139s)
+[token_distillation] step 1600/3124 loss 0.06201 (156s)
+[token_distillation] step 1800/3124 loss 0.05486 (173s)
+[token_distillation] step 2000/3124 loss 0.04985 (189s)
+[token_distillation] step 2200/3124 loss 0.04740 (206s)
+[token_distillation] step 2400/3124 loss 0.04103 (223s)
+[token_distillation] step 2600/3124 loss 0.04013 (239s)
+[token_distillation] step 2800/3124 loss 0.04033 (256s)
+[token_distillation] step 3000/3124 loss 0.03917 (273s)
+[token_distillation] step 3124/3124 loss 0.03686 (283s)
+wrote /home/user/tmp/hardening2/repro_root/token_distillation/french/new_embeddings.pt

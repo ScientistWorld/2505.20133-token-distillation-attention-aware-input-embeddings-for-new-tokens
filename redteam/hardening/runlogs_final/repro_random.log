@@ -1,0 +1,4 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 10268.18it/s]
+wrote /home/user/tmp/hardening2/repro_root/random/biomedical/new_embeddings.pt
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 10884.21it/s]
+wrote /home/user/tmp/hardening2/repro_root/random/french/new_embeddings.pt

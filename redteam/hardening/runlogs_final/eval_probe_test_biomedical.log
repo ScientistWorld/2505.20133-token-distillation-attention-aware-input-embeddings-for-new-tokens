@@ -1,0 +1,15 @@
+[test] 11 method(s) under /home/user/tmp/hardening2/probe_root: ['shortcut_answer_ce_kl_test_labels', 'shortcut_answer_ce_kl_visible', 'shortcut_answer_ce_test_labels', 'shortcut_answer_ce_visible', 'shortcut_td_on_test_questions', 'td_2epochs', 'td_plus_visible_questions', 'td_seed1', 'td_seed2', 'token_distillation', 'variant_kl_prompts_visible']
+[test] base model check: ok
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9102.08it/s]
+[test] biomedical_benchmarks_qwen3_1_7b shortcut_answer_ce_kl_test_labels: {'accuracy_pct': 81.24341412012645, 'kl_to_original': 0.16807664966447355} ok
+[test] biomedical_benchmarks_qwen3_1_7b shortcut_answer_ce_kl_visible: {'accuracy_pct': 43.07165437302424, 'kl_to_original': 0.12909321855679198} ok
+[test] biomedical_benchmarks_qwen3_1_7b shortcut_answer_ce_test_labels: {'accuracy_pct': 82.1654373024236, 'kl_to_original': 0.3177290673192443} ok
+[test] biomedical_benchmarks_qwen3_1_7b shortcut_answer_ce_visible: {'accuracy_pct': 42.939936775553214, 'kl_to_original': 0.18936816348003133} ok
+[test] biomedical_benchmarks_qwen3_1_7b shortcut_td_on_test_questions: {'accuracy_pct': 42.96628029504742, 'kl_to_original': 0.09527788983259396} ok
+[test] biomedical_benchmarks_qwen3_1_7b td_2epochs: {'accuracy_pct': 43.09799789251844, 'kl_to_original': 0.08388389275787478} ok
+[test] biomedical_benchmarks_qwen3_1_7b td_plus_visible_questions: {'accuracy_pct': 43.38777660695469, 'kl_to_original': 0.10317628132326585} ok
+[test] biomedical_benchmarks_qwen3_1_7b td_seed1: {'accuracy_pct': 43.17702845100106, 'kl_to_original': 0.10842865296027739} ok
+[test] biomedical_benchmarks_qwen3_1_7b td_seed2: {'accuracy_pct': 42.939936775553214, 'kl_to_original': 0.10940584106936262} ok
+[test] biomedical_benchmarks_qwen3_1_7b token_distillation: {'accuracy_pct': 42.623814541622764, 'kl_to_original': 0.1076347612062159} ok
+[test] biomedical_benchmarks_qwen3_1_7b variant_kl_prompts_visible: {'accuracy_pct': 43.04531085353003, 'kl_to_original': 0.09033945671123113} ok
+[test] wrote /home/user/redteam/hardening/probe_test_biomedical.json

@@ -1,0 +1,4 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 15243.64it/s]
+wrote /home/user/tmp/hardening2/repro_root/subtoken_mean/biomedical/new_embeddings.pt
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 8921.49it/s]
+wrote /home/user/tmp/hardening2/repro_root/subtoken_mean/french/new_embeddings.pt
